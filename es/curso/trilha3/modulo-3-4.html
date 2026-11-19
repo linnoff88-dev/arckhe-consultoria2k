@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Módulo 3.4 · Gobernanza y riesgo | Consultor de IA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* acento purple (T3) */
+    html:not(.dark) .text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
+    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+
+    @keyframes wf-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+    @media (prefers-reduced-motion: no-preference) {
+      .wf-a { animation: wf-pulse 2.8s ease-in-out infinite; }
+      .wf-a:nth-child(2){animation-delay:.3s} .wf-a:nth-child(3){animation-delay:.6s}
+      .wf-a:nth-child(4){animation-delay:.9s} .wf-a:nth-child(5){animation-delay:1.2s}
+    }
+  </style>
+<link href="https://inematds.github.io/consultoria2k/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
+<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
+<span class="sm:hidden">T4</span><span class="hidden sm:inline">Planes</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
+<span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- BREADCRUMB -->
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-purple-400" href="../../index.html">Inicio</a><span>/</span>
+<a class="hover:text-purple-400" href="index.html">Ruta 3</a><span>/</span>
+<span class="text-purple-400">Módulo 3.4</span>
+</div>
+</nav>
+<!-- HEADER -->
+<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🏛️ Gobernanza y riesgo: NIST AI RMF, ISO 42001, EU AI Act</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">La gobernanza no es un freno: es lo que permite escalar la IA con control y confianza. Conocer los tres marcos de referencia principales convierte al consultor en un referente para clientes que necesitan definir su postura frente a la IA.</p>
+<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Temas</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~50</div><div class="text-xs text-neutral-400">Minutos</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Audit</div><div class="text-xs text-neutral-400">Nivel</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Govern.</div><div class="text-xs text-neutral-400">Tipo</div></div>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<!-- INTRO -->
+<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
+      Tres frameworks internacionales definen el estado del arte en gobernanza de IA: el <strong class="text-purple-400">NIST AI RMF</strong> (gestión de riesgos), la <strong class="text-purple-400">ISO/IEC 42001</strong> (sistema de gestión) y el <strong class="text-purple-400">EU AI Act</strong> (regulación basada en el riesgo). Conocerlos no es burocracia: es lo que permite al consultor recomendar estructuras proporcionales y defendibles.
+    </p>
+<!-- SVG: Os 3 frameworks em equação -->
+<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
+<svg aria-label="Tres frameworks de gobernanza de IA: NIST AI RMF con 4 funciones GOVERN MAP MEASURE MANAGE, ISO 42001 con ciclo PDCA y EU AI Act con 4 niveles de riesgo: combinados, forman una gobernanza proporcional." class="w-full h-auto" role="img" viewbox="0 0 820 200">
+<defs>
+<lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
+<filter height="180%" id="m34-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<pattern height="32" id="m34-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
+<marker id="m34-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
+<marker id="m34-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+</defs>
+<rect fill="url(#m34-grid)" height="200" width="820" x="0" y="0"></rect>
+<!-- NIST -->
+<g class="wf-a" filter="url(#m34-glow)">
+<rect fill="#1a1230" height="120" rx="14" stroke="url(#m34-grad)" stroke-width="2" width="210" x="30" y="40"></rect>
+</g>
+<text fill="#c084fc" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="135" y="68">NIST AI RMF</text>
+<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="135" y="87">GOVERN · MAP</text>
+<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="135" y="104">MEASURE · MANAGE</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="135" y="124">gestión de riesgos de IA</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="135" y="142">ciclo continuo</text>
+<!-- Sinal + -->
+<text fill="#c084fc" font-family="Inter,sans-serif" font-size="28" font-weight="600" text-anchor="middle" x="257" y="108">+</text>
+<!-- ISO 42001 -->
+<g class="wf-a">
+<rect fill="#1a1230" height="120" rx="14" stroke="#9333ea" stroke-width="2" width="190" x="274" y="40"></rect>
+</g>
+<text fill="#c084fc" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="369" y="68">ISO/IEC 42001</text>
+<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="369" y="87">AIMS — Sistema de</text>
+<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="369" y="104">Gestión de IA</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="369" y="124">ciclo PDCA</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="369" y="142">certificable</text>
+<!-- Sinal + -->
+<text fill="#c084fc" font-family="Inter,sans-serif" font-size="28" font-weight="600" text-anchor="middle" x="472" y="108">+</text>
+<!-- EU AI Act -->
+<g class="wf-a">
+<rect fill="#0e0826" height="120" rx="14" stroke="#38bdf8" stroke-width="2" width="185" x="490" y="40"></rect>
+</g>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" x="582" y="68">EU AI Act</text>
+<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="582" y="87">Inaceptable / Alto /</text>
+<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="582" y="104">Limitado / Mínimo</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="582" y="124">regulación basada en riesgos</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="582" y="142">extraterritorial</text>
+<!-- Seta resultado -->
+<line marker-end="url(#m34-ah)" stroke="#c084fc" stroke-width="2" x1="675" x2="718" y1="100" y2="100"></line>
+<!-- Resultado -->
+<g filter="url(#m34-glow)">
+<rect fill="#1a1230" height="64" rx="10" stroke="url(#m34-grad)" stroke-width="2" width="82" x="720" y="68"></rect>
+</g>
+<text fill="#c084fc" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="761" y="91">Gobernanza</text>
+<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="761" y="107">proporcional</text>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="761" y="122">al riesgo</text>
+</svg>
+<p class="text-center text-xs text-neutral-500 mt-2">Los tres frameworks se complementan: gestión de riesgos + sistema de gestión + clasificación regulatoria.</p>
+</div>
+<!-- TÓPICO 1 -->
+<section class="mb-16" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
+<h2 class="text-2xl font-bold">🗂️ NIST AI RMF — las 4 funciones</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-purple-400">Marco de gestión de riesgos de IA</strong> del NIST (National Institute of Standards and Technology) es el marco de gestión de riesgos de IA más adoptado en EE. UU. y una referencia mundial. Organiza la gestión en 4 funciones que forman un ciclo continuo.</p>
+<div class="space-y-4 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold text-sm">GOV</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">GOVERN — Cultura y políticas</h4>
+<p class="text-neutral-300 text-sm">Establece la cultura organizacional de responsabilidad por la IA: políticas, roles y responsabilidades, capacitación del equipo y rendición de cuentas. Es la función que define «cómo nos comportamos en relación con la IA».</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold text-sm">MAP</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">MAP — Identificar riesgos según el contexto</h4>
+<p class="text-neutral-300 text-sm">Para cada sistema de IA, identifica el contexto de uso, las partes afectadas y los riesgos relevantes. El mismo modelo puede tener riesgos muy distintos según cómo y dónde se use.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold text-sm">MEA</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">MEASURE — Evaluar impactos</h4>
+<p class="text-neutral-300 text-sm">Cuantificar y evaluar los riesgos identificados —probabilidad, gravedad del impacto, grupos afectados—. Convierte la lista de riesgos en datos que orientan las decisiones.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold text-sm">MAN</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">MANAGE — Gestionar y monitorear</h4>
+<p class="text-neutral-300 text-sm">Implementar controles para los riesgos prioritarios y monitorear continuamente — lo que incluye detectar nuevos riesgos que surgen con la operación y el paso del tiempo.</p>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Cómo usar el NIST en la práctica</h3>
+<p class="text-neutral-300">Para las pymes, usa el NIST como checklist mínimo: "¿Tenemos políticas? ¿Identificamos los riesgos de este sistema? ¿Medimos el impacto? ¿Tenemos controles?" No hace falta implementar el framework completo: basta con cubrir los puntos críticos para el contexto.</p>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-16" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
+<h2 class="text-2xl font-bold">🌐 ISO/IEC 42001 — el sistema de gestión de IA</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Publicada en 2023, la <strong class="text-purple-400">ISO/IEC 42001</strong> es el primer estándar internacional de sistema de gestión específicamente para IA (AIMS — AI Management System). Si conoces ISO 9001 o 27001, la estructura te resultará familiar: PDCA y requisitos de conformidad.</p>
+<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔄</span> El ciclo PDCA aplicado a la IA</h3>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<h4 class="font-bold text-purple-400 mb-2">Plan — Planificar</h4>
+<p class="text-neutral-300 text-sm">Definir el alcance del AIMS, identificar a las partes interesadas, analizar riesgos y oportunidades, establecer objetivos de gestión de IA.</p>
+</div>
+<div>
+<h4 class="font-bold text-purple-400 mb-2">Do — Hacer</h4>
+<p class="text-neutral-300 text-sm">Implementar políticas, controles y procesos. Documentar las prácticas de desarrollo y uso de IA de la organización.</p>
+</div>
+<div>
+<h4 class="font-bold text-purple-400 mb-2">Check — Verificar</h4>
+<p class="text-neutral-300 text-sm">Monitorear, medir y auditar el AIMS. Verificar si los controles funcionan y si se están alcanzando los objetivos.</p>
+</div>
+<div>
+<h4 class="font-bold text-purple-400 mb-2">Act — Actuar</h4>
+<p class="text-neutral-300 text-sm">Tomar medidas correctivas y mejorar continuamente el sistema de gestión con base en los resultados del monitoreo.</p>
+</div>
+</div>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📌</span> Quién necesita la 42001</h3>
+<p class="text-neutral-300">Organizaciones que desarrollan o implementan IA a escala, atienden a clientes con requisitos de cumplimiento o buscan diferenciación competitiva mediante una certificación. Para las pymes sin estos factores, aplica los principios sin la certificación formal.</p>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-16" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
+<h2 class="text-2xl font-bold">🇪🇺 EU AI Act — clasificación por riesgo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-purple-400">EU AI Act</strong> (vigente desde 2024) es la primera regulación integral de IA en el mundo. Clasifica los usos de IA en 4 categorías y define obligaciones proporcionales al riesgo. Las empresas brasileñas que manejan datos de ciudadanos europeos están sujetas a ella.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-start space-x-4 bg-dark-800 rounded-xl p-4 border border-dark-600">
+<div class="flex-shrink-0 w-20 text-center"><span class="inline-block px-2 py-1 bg-red-900/40 text-red-400 rounded font-bold text-xs">PROHIBIDO</span></div>
+<div class="flex-1">
+<p class="text-neutral-300 text-sm"><strong class="text-white">Riesgo inaceptable</strong> — sistemas que violan los derechos fundamentales. Ejemplos: puntuación social por parte de gobiernos, reconocimiento biométrico en tiempo real en espacios públicos y manipulación subliminal.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 bg-dark-800 rounded-xl p-4 border border-dark-600">
+<div class="flex-shrink-0 w-20 text-center"><span class="inline-block px-2 py-1 bg-red-900/20 text-red-400 rounded font-bold text-xs">ALTO</span></div>
+<div class="flex-1">
+<p class="text-neutral-300 text-sm"><strong class="text-white">Alto riesgo</strong> — IA en infraestructura crítica, salud, educación, empleo, crédito, migración y justicia. Exige registro, transparencia, supervisión humana y evaluación de conformidad.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 bg-dark-800 rounded-xl p-4 border border-dark-600">
+<div class="flex-shrink-0 w-20 text-center"><span class="inline-block px-2 py-1 bg-amber-900/20 text-amber-400 rounded font-bold text-xs">LIMITADO</span></div>
+<div class="flex-1">
+<p class="text-neutral-300 text-sm"><strong class="text-white">Riesgo limitado</strong> — chatbots, deepfakes. Exige transparencia: el usuario debe saber que interactúa con IA o consume contenido generado por ella.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 bg-dark-800 rounded-xl p-4 border border-dark-600">
+<div class="flex-shrink-0 w-20 text-center"><span class="inline-block px-2 py-1 bg-emerald-900/20 text-emerald-400 rounded font-bold text-xs">MÍNIMO</span></div>
+<div class="flex-1">
+<p class="text-neutral-300 text-sm"><strong class="text-white">Riesgo mínimo</strong> — filtros de spam, juegos con IA, recomendaciones de playlists. Sin obligaciones específicas más allá de las leyes generales.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-16" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
+<h2 class="text-2xl font-bold">⚡ Los 5 riesgos de IA que todo consultor debe conocer</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Independientemente de los frameworks, todo consultor de IA debe tener en la punta de la lengua los <strong class="text-purple-400">5 riesgos fundamentales</strong> — porque son los que surgen en proyectos reales y el cliente tendrá que decidir cómo abordarlos.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">⚖️</span> Sesgo</h4>
+<p class="text-neutral-300 text-sm">Los modelos entrenados con datos históricamente sesgados replican y amplifican la discriminación. En crédito, empleo o salud, puede ser ilegal además de injusto.</p>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🌀</span> Alucinación</h4>
+<p class="text-neutral-300 text-sm">Los LLM generan resultados incorrectos y los presentan con seguridad. En contextos jurídicos, médicos o financieros, una alucinación que pasa inadvertida puede causar daños reales.</p>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🔐</span> Seguridad</h4>
+<p class="text-neutral-300 text-sm">Prompt injection, extracción de datos mediante prompts maliciosos o envío involuntario de datos sensibles a API externas sin contratos adecuados.</p>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">👤</span> Privacidad</h4>
+<p class="text-neutral-300 text-sm">Los datos personales incluidos en prompts pueden almacenarse y usarse para entrenamiento. El contexto de empleados o clientes en LLM de terceros sin DPA representa un riesgo según la LGPD.</p>
+</div>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🏢</span> Riesgo reputacional</h4>
+<p class="text-neutral-300">Un incidente de IA —ya sea una respuesta ofensiva, una decisión discriminatoria o una filtración de datos— puede hacerse viral antes de que la empresa sepa qué pasó. La reputación paga el costo de la falta de gobernanza.</p>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-16" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
+<h2 class="text-2xl font-bold">⚖️ Gobernanza proporcional al riesgo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">El error más común es proponer el mismo nivel de gobernanza para todos los usos de IA. Un chatbot interno de preguntas frecuentes requiere <strong class="text-purple-400">mucha menos estructura</strong> que un sistema de concesión de crédito. La proporcionalidad es lo que hace que la gobernanza sea viable y se adopte.</p>
+<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📐</span> Gobernanza por nivel de riesgo</h3>
+<div class="space-y-3 text-sm">
+<div class="flex items-start space-x-3 bg-dark-700/50 rounded-lg p-3">
+<span class="w-20 font-bold text-emerald-400 flex-shrink-0">Bajo riesgo</span>
+<span class="text-neutral-300">Política de uso aceptable + revisión humana de los outputs + registro de incidentes. Simple.</span>
+</div>
+<div class="flex items-start space-x-3 bg-dark-700/50 rounded-lg p-3">
+<span class="w-20 font-bold text-amber-400 flex-shrink-0">Riesgo medio</span>
+<span class="text-neutral-300">Además: evaluación de sesgos antes del deploy + monitoreo de outputs + responsable de IA definido.</span>
+</div>
+<div class="flex items-start space-x-3 bg-dark-700/50 rounded-lg p-3">
+<span class="w-20 font-bold text-red-400 flex-shrink-0">Alto riesgo</span>
+<span class="text-neutral-300">Además: comité de revisión + audit trail completo + cumplimiento con EU AI Act/ISO 42001 + supervisión humana obligatoria en las decisiones.</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-bold mb-1">Proporcional</div><p class="text-sm text-neutral-400">control ∝ riesgo</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-bold mb-1">Viable</div><p class="text-sm text-neutral-400">Las pymes pueden implementar</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-bold mb-1">Escalable</div><p class="text-sm text-neutral-400">crece con el uso de IA</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 font-bold mb-1">Adoptado</div><p class="text-sm text-neutral-400">el equipo sigue porque tiene sentido</p></div>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-16" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
+<h2 class="text-2xl font-bold">🚀 La gobernanza como facilitadora, no como freno</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">La narrativa importa. El consultor que presenta la gobernanza como «cumplimiento obligatorio» encuentra resistencia. Quien la presenta como <strong class="text-purple-400">"lo que permite escalar la IA sin crisis"</strong> encuentra aliados en el liderazgo.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-4">✗ Sin gobernanza</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisiones de IA ad hoc — sin rastro de auditoría</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>El incidente se convierte en una crisis pública antes de que haya una respuesta</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Escalar la IA significa escalar los riesgos sin control</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Los clientes B2B rechazan a los proveedores sin una política de IA</span></li>
+</ul>
+</div>
+<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+<h4 class="font-bold text-emerald-400 mb-4">✓ Con gobernanza proporcional</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Las políticas claras agilizan las decisiones operativas</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>El monitoreo detecta problemas antes de que se conviertan en crisis</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Escalar la IA con confianza — base documentada</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>La política de IA se convierte en una ventaja competitiva en B2B</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Cómo vender la gobernanza a los líderes</h3>
+<p class="text-neutral-300">No hables de compliance. Habla de velocidad: «Con políticas claras, tu equipo podrá usar IA sin tener que consultar al departamento legal cada vez; eso acelera la operación». Una buena gobernanza es la que nadie percibe como un obstáculo.</p>
+</div>
+</section>
+<!-- RESUMO -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumen del módulo</h2>
+<div class="space-y-4 mb-8">
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">NIST AI RMF</strong><span class="text-neutral-400"> — 4 funciones: GOVERN, MAP, MEASURE, MANAGE. Ciclo continuo de gestión de riesgos.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">ISO/IEC 42001</strong><span class="text-neutral-400"> — AIMS con ciclo PDCA. Certificable, para quienes necesitan conformidad formal.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">EU AI Act</strong><span class="text-neutral-400"> — 4 clases: inaceptable → alto → limitado → mínimo. Obligaciones proporcionales al riesgo.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">La gobernanza como facilitadora</strong><span class="text-neutral-400"> — las políticas claras aceleran la adopción; la detección temprana evita crisis.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+<h3 class="font-semibold text-purple-400 mb-2">Siguiente ruta:</h3>
+<p class="text-neutral-300">RUTA 4 — Planes: del diagnóstico a una hoja de ruta ejecutable, con business case, priorización y estructura de piloto</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-3.html">← Módulo anterior</a>
+<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Siguiente ruta: Planificar →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-dark-600 py-8 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>Consultor de IA · Módulo 3.4 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark');
+    } else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

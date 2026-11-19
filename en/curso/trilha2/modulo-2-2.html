@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 2.2 · Processes and Bottlenecks | AI Consultant</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* acento blue (T2) */
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
+    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37,99,235,0.2); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+
+    @keyframes wf-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+    @media (prefers-reduced-motion: no-preference) {
+      .wf-a { animation: wf-pulse 2.8s ease-in-out infinite; }
+      .wf-a:nth-child(2){animation-delay:.4s} .wf-a:nth-child(3){animation-delay:.8s}
+    }
+  </style>
+<link href="https://inematds.github.io/consultoria2k/curso/trilha2/modulo-2-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha2/modulo-2-2.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha2/modulo-2-2.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha2/modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
+<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
+<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
+<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-blue-400" href="../../index.html">Start</a><span>/</span>
+<a class="hover:text-blue-400" href="index.html">Track 2</a><span>/</span>
+<span class="text-blue-400">Module 2.2</span>
+</div>
+</nav>
+<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULE 2.2</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🗺️ Process and bottleneck mapping</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">Map the actual end-to-end workflow, measure each step, and find the constraint that limits the whole system. Theory of Constraints applied to AI diagnostics.</p>
+<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Mapping.</div><div class="text-xs text-neutral-400">Level</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Analytical</div><div class="text-xs text-neutral-400">Type</div></div>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
+<strong class="text-blue-400">Without the map, any AI solution is a guess</strong>. Process mapping turns impressions about “where things are slow” into evidence of where the real bottleneck is—and only the real bottleneck is worth tackling first.
+    </p>
+<!-- SVG: value stream com gargalo destacado -->
+<div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
+<svg aria-label="Simplified value stream map: five sequential steps with times. Step 3 is the bottleneck (highlighted in cyan red), with the longest wait and processing times, limiting the throughput of the entire flow." class="w-full h-auto" role="img" viewbox="0 0 860 220">
+<defs>
+<lineargradient id="m22-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient>
+<filter height="180%" id="m22-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<pattern height="32" id="m22-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.12" r="1.3"></circle></pattern>
+<marker id="m22-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
+</defs>
+<rect fill="url(#m22-grid)" height="220" width="860" x="0" y="0"></rect>
+<!-- Etapa 1 -->
+<g class="wf-a"><rect fill="#0e1622" height="60" rx="10" stroke="#60a5fa" stroke-width="1.8" width="120" x="20" y="70"></rect></g>
+<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="80" y="97">Input</text>
+<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="80" y="115">5 min</text>
+<path d="M140,100 L175,100" marker-end="url(#m22-ah)" stroke="#60a5fa" stroke-width="1.5"></path>
+<!-- Etapa 2 -->
+<g class="wf-a"><rect fill="#0e1622" height="60" rx="10" stroke="#60a5fa" stroke-width="1.8" width="120" x="177" y="70"></rect></g>
+<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="237" y="97">Validation</text>
+<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="237" y="115">15 min</text>
+<path d="M297,100 L332,100" marker-end="url(#m22-ah)" stroke="#60a5fa" stroke-width="1.5"></path>
+<!-- Etapa 3: GARGALO -->
+<g filter="url(#m22-glow)"><rect fill="#0e1b26" height="88" rx="12" stroke="#38bdf8" stroke-width="3" width="148" x="334" y="56"></rect></g>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="408" y="86">⚠ Analysis</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="408" y="106">90 min — BOTTLENECK</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="408" y="126">queue: ~4h wait</text>
+<path d="M482,100 L518,100" marker-end="url(#m22-ah)" stroke="#60a5fa" stroke-width="1.5"></path>
+<!-- Etapa 4 -->
+<g class="wf-a"><rect fill="#0e1622" height="60" rx="10" stroke="#60a5fa" stroke-width="1.8" width="120" x="520" y="70"></rect></g>
+<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="580" y="97">Approval</text>
+<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="580" y="115">20 min</text>
+<path d="M640,100 L675,100" marker-end="url(#m22-ah)" stroke="#60a5fa" stroke-width="1.5"></path>
+<!-- Etapa 5 -->
+<g class="wf-a"><rect fill="#0e1622" height="60" rx="10" stroke="#60a5fa" stroke-width="1.8" width="120" x="677" y="70"></rect></g>
+<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="737" y="97">Output</text>
+<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="737" y="115">8 min</text>
+<!-- Label -->
+<text fill="#9aa4b2" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="430" y="185">improving any other step doesn’t speed up the result — only the bottleneck changes throughput</text>
+</svg>
+<p class="text-center text-xs text-neutral-500 mt-2">Illustrative diagram — simplified value stream map with an identified bottleneck.</p>
+</div>
+<!-- TÓPICO 1 -->
+<section class="mb-16" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
+<h2 class="text-2xl font-bold">🔗 Value stream mapping</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">VSM is a snapshot of the entire flow: from input (a customer request, a document received, data created) to output (delivery, response, decision). The goal isn't a pretty diagram — it's <strong class="text-blue-400">reveal where the time goes</strong>.</p>
+<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-4">How to build the VSM</h3>
+<ol class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">1.</span><span>Define the scope: which process marks the beginning and end of the map?</span></li>
+<li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">2.</span><span>List all the steps in sequence (use sticky notes or a whiteboard)</span></li>
+<li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">3.</span><span>For each step: who does it, which system they use, how long it takes</span></li>
+<li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">4.</span><span>Add wait times between stages (handoffs)</span></li>
+<li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">5.</span><span>Calculate the total lead time and compare it with the pure processing time</span></li>
+</ol>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600 text-center">
+<div class="text-blue-400 font-bold text-2xl mb-1">Lead time</div>
+<p class="text-sm text-neutral-400">Total process time (including wait time)</p>
+</div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600 text-center">
+<div class="text-blue-400 font-bold text-2xl mb-1">Cycle time</div>
+<p class="text-sm text-neutral-400">Actual work time at each step</p>
+</div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600 text-center">
+<div class="text-blue-400 font-bold text-2xl mb-1">Efficiency</div>
+<p class="text-sm text-neutral-400">cycle / lead = % of time that adds value</p>
+</div>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-16" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
+<h2 class="text-2xl font-bold">⏱️ Measure time, wait time, rework, and cost</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Data without measurement is anecdote. <strong class="text-blue-400">Every step needs a number</strong> — without this, prioritization is based on whoever shouts loudest in the meeting, not where the problem actually is.</p>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-4">Metrics by stage</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+<thead>
+<tr class="border-b border-dark-600 text-neutral-400">
+<th class="text-left py-2 pr-4">Metric</th>
+<th class="text-left py-2 pr-4">How to collect</th>
+<th class="text-left py-2">Why it matters</th>
+</tr>
+</thead>
+<tbody class="text-neutral-300">
+<tr class="border-b border-dark-700"><td class="py-2 pr-4 font-medium">Processing time</td><td class="py-2 pr-4">Time it / ask</td><td class="py-2">Where human work goes</td></tr>
+<tr class="border-b border-dark-700"><td class="py-2 pr-4 font-medium">Wait time (queue)</td><td class="py-2 pr-4">System log / observe</td><td class="py-2">Where time disappears without work</td></tr>
+<tr class="border-b border-dark-700"><td class="py-2 pr-4 font-medium">Rework rate</td><td class="py-2 pr-4">Correction history</td><td class="py-2">Hidden quality cost</td></tr>
+<tr><td class="py-2 pr-4 font-medium">Unit cost</td><td class="py-2 pr-4">Salary × time × people</td><td class="py-2">Business case foundation</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Tip: the annual cost formula</h3>
+<p class="text-neutral-300 mb-2">Annual cost of the stage = <strong>daily frequency × cost per occurrence × business days</strong></p>
+<p class="text-neutral-400 text-sm">Example: manual analysis of 50 documents/day × R$12 each × 250 days = R$150.000/year. This is the number that justifies investing in automation.</p>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-16" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
+<h2 class="text-2xl font-bold">🍾 Find the bottleneck (Theory of Constraints)</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Eliyahu Goldratt demonstrated that every system has exactly <strong class="text-blue-400">a bottleneck</strong> — the slowest step that determines the speed of the entire workflow. Improving any other step doesn’t change throughput: only the bottleneck can do that.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h4 class="font-bold text-blue-400 mb-4">How to identify the bottleneck</h4>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>It’s the step with the longest wait queue before it</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>The previous steps sit idle while waiting for her to clear them</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>The following steps wait for her to produce</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>The team at this stage is always busy / overloaded</span></li>
+</ul>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-bold text-white mb-4">The 5 TOC steps</h4>
+<ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
+<li>Identify the constraint (the bottleneck)</li>
+<li>Explore the constraint (get the most out of it without investing)</li>
+<li>Make everything subordinate to the bottleneck</li>
+<li>Raise the constraint (invest to expand capacity)</li>
+<li>Return to step 1 — the bottleneck has shifted</li>
+</ol>
+</div>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h3 class="text-lg font-semibold text-red-400 mb-3">The classic mistake: optimizing the wrong step</h3>
+<p class="text-neutral-300">Automating a step that isn’t the bottleneck just makes it produce faster while waiting in the bottleneck’s queue. The result is a system that’s faster in 80% of the steps, with the same final outcome. It’s the most common waste in AI projects.</p>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-16" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
+<h2 class="text-2xl font-bold">📊 Volume and Frequency Data</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Volume × frequency is the <strong class="text-blue-400">impact multiplier</strong>. A time-consuming process that happens 3 times a year rarely warrants automation. A quick process that happens 500 times a day usually does.</p>
+<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-4">Questions to collect volume data</h3>
+<ul class="space-y-2 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>How many times does this process happen per day/week/month?</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>What are the peaks? Is there seasonality?</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>How many people are involved in each occurrence?</span></li>
+<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span>Is this volume growing, stable, or declining?</span></li>
+</ul>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-dark-800 rounded-lg p-5 border border-dark-600">
+<div class="text-blue-400 font-bold text-lg mb-2">Low volume</div>
+<p class="text-sm text-neutral-400">Fewer than 20 occurrences/month. Automation is rarely worth the investment. Consider process optimization or a checklist.</p>
+</div>
+<div class="bg-dark-800 rounded-lg p-5 border border-dark-600">
+<div class="text-blue-400 font-bold text-lg mb-2">High volume</div>
+<p class="text-sm text-neutral-400">More than 100 occurrences/day. AI automation often has ROI within months. High priority on the matrix.</p>
+</div>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-16" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
+<h2 class="text-2xl font-bold">🧮 Repetitive work vs. judgment-based work</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Not all work can be automated in the same way. The key distinction: <strong class="text-blue-400">rule-based work</strong> (deterministic) vs. <strong class="text-blue-400">based on judgment</strong> (contextual). AI lives in the middle ground.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-5">
+<h4 class="font-bold text-blue-400 mb-3">Deterministic</h4>
+<p class="text-sm text-neutral-400 mb-3">Fixed rules, no variation</p>
+<ul class="space-y-1 text-neutral-300 text-sm">
+<li>• Send an email when X</li>
+<li>• Calculate tax according to the table</li>
+<li>• Route by document type</li>
+</ul>
+<p class="text-xs text-blue-400 mt-3">→ Classic automation (RPA, if/else)</p>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-white mb-3">Standard with variation</h4>
+<p class="text-sm text-neutral-400 mb-3">Recognizable but variable patterns</p>
+<ul class="space-y-1 text-neutral-300 text-sm">
+<li>• Classify ticket category</li>
+<li>• Summarize a lengthy document</li>
+<li>• Extract data from an invoice</li>
+</ul>
+<p class="text-xs text-blue-400 mt-3">→ AI/LLM (workflow or agent)</p>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
+<h4 class="font-bold text-white mb-3">Contextual judgment</h4>
+<p class="text-sm text-neutral-400 mb-3">Decision depends on broad context</p>
+<ul class="space-y-1 text-neutral-300 text-sm">
+<li>• Negotiate a complex contract</li>
+<li>• Legal decision involving risk</li>
+<li>• Differential medical diagnosis</li>
+</ul>
+<p class="text-xs text-neutral-400 mt-3">→ Human (AI can assist)</p>
+</div>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-16" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
+<h2 class="text-2xl font-bold">📝 Document and validate the map with the team</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The map you drew by yourself is always wrong. <strong class="text-blue-400">Validate with the people doing the work</strong> is required before turning the map into a diagnosis. The validation process itself is valuable: it generates buy-in.</p>
+<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-4">Map validation workshop</h3>
+<div class="space-y-3">
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold text-sm mt-1">1.</span>
+<div><strong class="text-white">Show the map on the projector</strong><p class="text-neutral-400 text-sm">Never send it beforehand — the reaction to seeing it live is more honest.</p></div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold text-sm mt-1">2.</span>
+<div><strong class="text-white">Ask them to make corrections out loud</strong><p class="text-neutral-400 text-sm">Keep a marker handy. Mistakes are expected—you don’t work there.</p></div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold text-sm mt-1">3.</span>
+<div><strong class="text-white">Validate the time figures</strong><p class="text-neutral-400 text-sm">"Do you agree this step takes ~X minutes?" — group estimates are more accurate than individual ones.</p></div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold text-sm mt-1">4.</span>
+<div><strong class="text-white">Ask: "What's missing from the map?"</strong><p class="text-neutral-400 text-sm">Informal stages, approvals over WhatsApp, checks that “everyone does but no one knows about.”</p></div>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> The valuable side effect</h3>
+<p class="text-neutral-300">When the team corrects and improves the map together, they become “owners” of the diagnosis. This drastically reduces resistance to change when you present the recommendation — because they built it with you; it wasn’t imposed on them.</p>
+</div>
+</section>
+<!-- RESUMO -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Module summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">VSM reveals where time disappears</strong><span class="text-neutral-400"> — lead time vs. cycle time reveals the real inefficiency.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Only the bottleneck matters first</strong><span class="text-neutral-400"> — optimizing another step doesn’t change the system’s throughput.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Volume × frequency = business case</strong><span class="text-neutral-400"> — without volume data, there is no defensible ROI.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Validate the map with the team</strong><span class="text-neutral-400"> — the diagram you made on your own always has errors.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+<h3 class="font-semibold text-blue-400 mb-2">Next module:</h3>
+<p class="text-neutral-300">2.3 — Catalog of AI opportunities by function</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-1.html">← Module 2.1</a>
+<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-3.html">Next Module →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-dark-600 py-8 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>AI Consultant · Module 2.2 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark');
+    } else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

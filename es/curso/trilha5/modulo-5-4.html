@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Módulo 5.4 · Adopción y escala | Consultor de IA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* acento teal (T5) */
+    html:not(.dark) .text-teal-400 { color: #0d9488; }
+    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
+    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .bg-teal-900\/20 { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+
+    @keyframes m54-flow { 0%,100%{opacity:.5} 50%{opacity:1} }
+    @media (prefers-reduced-motion: no-preference) {
+      .m54-a { animation: m54-flow 2.6s ease-in-out infinite; }
+      .m54-a:nth-child(2){animation-delay:.4s} .m54-a:nth-child(3){animation-delay:.8s}
+    }
+  </style>
+<link href="https://inematds.github.io/consultoria2k/curso/trilha5/modulo-5-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/modulo-5-4.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/modulo-5-4.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
+<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
+<span class="sm:hidden">T4</span><span class="hidden sm:inline">Planes</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html">
+<span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- BREADCRUMB -->
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-teal-400" href="../../index.html">Inicio</a><span>/</span>
+<a class="hover:text-teal-400" href="index.html">Ruta 5</a><span>/</span>
+<span class="text-teal-400">Módulo 5.4</span>
+</div>
+</nav>
+<!-- HEADER -->
+<header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.4</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">📈 Adopción, gestión del cambio y escalamiento de la práctica</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">El verdadero cuello de botella no es la tecnología, sino las personas. Cómo garantizar que la IA se use de verdad, medir el valor después de la entrega, construir un nicho y convertir proyectos en relaciones a largo plazo.</p>
+<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Temas</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~45</div><div class="text-xs text-neutral-400">Minutos</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Práctico</div><div class="text-xs text-neutral-400">Nivel</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Escala</div><div class="text-xs text-neutral-400">Tipo</div></div>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
+      La mayoría de los proyectos de IA fracasa después del deploy, no durante el build. La tecnología funciona. Las personas no cambian. El consultor que entiende esto entrega resultados reales, no solo código o informes.
+    </p>
+<!-- SVG: ciclo de adoção - do deploy ao relacionamento -->
+<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
+<svg aria-label="Ciclo de adopción: desde la entrega técnica, pasando por el cambio de comportamiento, las métricas de valor y la confianza consolidada, hasta llegar a la relación de largo plazo. Cada etapa alimenta la siguiente." class="w-full h-auto" role="img" viewbox="0 0 820 200">
+<defs>
+<lineargradient id="m54-g1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#38bdf8"></stop></lineargradient>
+<filter height="160%" id="m54-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<pattern height="32" id="m54-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.10" r="1.3"></circle></pattern>
+<marker id="m54-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker>
+<marker id="m54-ahc" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#38bdf8"></path></marker>
+</defs>
+<rect fill="url(#m54-grid)" height="200" width="820" x="0" y="0"></rect>
+<!-- nós do ciclo -->
+<g class="m54-a" filter="url(#m54-glow)">
+<rect fill="#0c1f1c" height="70" rx="10" stroke="#2dd4bf" stroke-width="2" width="115" x="20" y="65"></rect>
+</g>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="77" y="91">Entrega</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="77" y="107">técnica lista</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="77" y="123">deploy ≠ resultado</text>
+<line marker-end="url(#m54-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="135" x2="158" y1="100" y2="100"></line>
+<g class="m54-a">
+<rect fill="#0c1f1c" height="80" rx="10" stroke="#2dd4bf" stroke-width="2" width="125" x="160" y="60"></rect>
+</g>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="222" y="87">Change</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="222" y="103">Gestión</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="222" y="119">sponsor+campeones</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="222" y="133">capacitación en el flujo</text>
+<line marker-end="url(#m54-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="285" x2="308" y1="100" y2="100"></line>
+<g class="m54-a">
+<rect fill="#0c1f1c" height="80" rx="10" stroke="#2dd4bf" stroke-width="2" width="125" x="310" y="60"></rect>
+</g>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="372" y="87">Métricas</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="372" y="103">de adopción</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="372" y="119">30/60/90 días</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="372" y="133">valor medible</text>
+<line marker-end="url(#m54-ahc)" stroke="#38bdf8" stroke-width="1.5" x1="435" x2="458" y1="100" y2="100"></line>
+<g class="m54-a" filter="url(#m54-glow)">
+<rect fill="#0e1b26" height="90" rx="10" stroke="#38bdf8" stroke-width="2" width="135" x="460" y="55"></rect>
+</g>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="527" y="82">Confianza</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="527" y="98">consolidada</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="527" y="114">nicho + recomendación</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="527" y="130">próximo contrato</text>
+<line marker-end="url(#m54-ahc)" stroke="#38bdf8" stroke-width="1.5" x1="595" x2="618" y1="100" y2="100"></line>
+<g class="m54-a" filter="url(#m54-glow)">
+<rect fill="#0e1b26" height="80" rx="10" stroke="url(#m54-g1)" stroke-width="2" width="155" x="620" y="60"></rect>
+</g>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="697" y="87">Relación</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="697" y="103">a largo plazo</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="697" y="119">retainer / socio</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="697" y="133">activo real de la práctica</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="182">el deploy es solo el comienzo: la adopción es donde nace el resultado</text>
+</svg>
+<p class="text-center text-xs text-neutral-500 mt-2">Diagrama ilustrativo — del deploy a la relación a largo plazo.</p>
+</div>
+<!-- TÓPICO 1 -->
+<section class="mb-16" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
+<h2 class="text-2xl font-bold">🧠 La adopción es el verdadero cuello de botella</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">La estadística se repite desde hace años: la mayoría de los proyectos de IA y transformación digital fracasa en el uso, no en la construcción. El producto queda listo. Las personas siguen haciendo lo de siempre. El ROI nunca aparece porque <strong class="text-teal-400">el resultado depende de un cambio de comportamiento, no solo de la tecnología.</strong></p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-4">✗ El patrón de fracaso</h4>
+<ul class="space-y-3 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-red-400">1.</span><span>Solución construida y entregada técnicamente</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">2.</span><span>Capacitación genérica en el aula</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">3.</span><span>Nadie cobró por el uso, nadie midió la adopción</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">4.</span><span>6 meses después, el equipo volvió al proceso anterior</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">5.</span><span>"El proyecto fue un fracaso"</span></li>
+</ul>
+</div>
+<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
+<h4 class="font-bold text-teal-400 mb-4">✓ El patrón de éxito</h4>
+<ul class="space-y-3 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-teal-400">1.</span><span>Solución construida con los usuarios, no para los usuarios</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">2.</span><span>Sponsor y promotores identificados y comprometidos</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">3.</span><span>Capacitación en el flujo de trabajo real, no en el aula</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">4.</span><span>Métricas de adopción monitoreadas semanalmente</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">5.</span><span>Resultado comprobado, próximo proyecto aprobado</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 La pregunta correcta antes de empezar cualquier proyecto</h3>
+<p class="text-neutral-300"><em>"¿Quién va a usar esto todos los días? ¿Qué cambia en su trabajo? ¿Por qué preferirían lo nuevo a lo anterior?"</em> Si no tienes respuestas a estas preguntas antes de la implementación, el riesgo de que no se adopte es alto, sin importar lo buena que sea la solución técnica.</p>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-16" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
+<h2 class="text-2xl font-bold">👤 Sponsor, promotores y capacitación en el flujo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">La adopción no se logra por decreto: se logra mediante influencia y contexto. El <strong class="text-teal-400">el sponsor sostiene el cambio cuando hay resistencia</strong>; el referente inspira con la práctica; la capacitación durante el flujo elimina la excusa de «no sé usarlo».</p>
+<div class="space-y-4 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold text-sm">S</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Sponsor — quien tiene autoridad</h4>
+<p class="text-neutral-300 text-sm mb-2">Nivel gerencial o directivo. Resuelve conflictos de prioridades, libera tiempo del equipo y defiende el proyecto cuando encuentra resistencia. Sin un sponsor, cualquier obstáculo acaba con el proyecto.</p>
+<p class="text-sm text-teal-400">Criterio: ¿quién perderá el empleo si fracasa el proyecto?</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold text-sm">C</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Campeón: quien influye en sus pares</h4>
+<p class="text-neutral-300 text-sm mb-2">Usuario entusiasta que prueba antes que los demás, muestra los resultados a sus colegas y responde las dudas del día a día. La difusión entre colegas es más eficiente que la capacitación formal.</p>
+<p class="text-sm text-teal-400">Criterio: ¿quién será la persona del equipo que "sabe de IA"?</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold text-sm">T</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Capacitación en el flujo de trabajo, en el contexto adecuado</h4>
+<p class="text-neutral-300 text-sm mb-2">Enseña dentro de la tarea real, no en un aula genérica. «Ahora vas a hacer el informe: ábrelo aquí y hazlo conmigo» se retiene 5x más que una presentación de diapositivas.</p>
+<p class="text-sm text-teal-400">Criterio: ¿el usuario puede usarlo sin que esté presente el consultor?</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-16" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
+<h2 class="text-2xl font-bold">📊 Medir la adopción y el valor después de la entrega</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">El consultor que desaparece después del deploy pierde la oportunidad más valiosa: <strong class="text-teal-400">demostrar que el proyecto funcionó</strong>. La revisión posterior a la entrega es donde compruebas el ROI, identificas lo que no funcionó y abres la conversación sobre el siguiente paso.</p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">Métricas para monitorear después de la entrega</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Métricas de adopción</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• ¿Cuántos usuarios activos por semana?</li>
+<li>• ¿Frecuencia de uso por usuario?</li>
+<li>• ¿Qué funcionalidades se usan?</li>
+<li>• ¿Dónde se detienen o qué están evitando?</li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Métricas de valor</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• Tiempo ahorrado por tarea</li>
+<li>• Tasa de error antes × después</li>
+<li>• Ingresos o costos impactados</li>
+<li>• NPS interno de la herramienta</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 El ritmo de las revisitas</h3>
+<div class="space-y-3">
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold flex-shrink-0">30d</span>
+<p class="text-neutral-300 text-sm">Empiezan a aparecer los primeros problemas de adopción. Los usuarios aún recuerdan la capacitación. Es momento de corregir fricciones antes de que se conviertan en malos hábitos.</p>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold flex-shrink-0">60d</span>
+<p class="text-neutral-300 text-sm">Empiezan a aparecer los primeros números de valor. Revisión del ROI estimado frente al real. Identificar quién adoptó y quién no, y por qué.</p>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-blue-400 font-bold flex-shrink-0">90d</span>
+<p class="text-neutral-300 text-sm">Balance completo. Resultado comprobado. Conversación sobre expansión, siguiente etapa o retainer de acompañamiento continuo.</p>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 La reunión de 90 días es la mejor reunión de ventas</h3>
+<p class="text-neutral-300">No estás vendiendo — estás mostrando el resultado que el cliente ya tiene. "El proyecto generó R$180k de ahorro en 90 días. La próxima ola puede generar otros R$300k si hacemos X." Esta conversación no necesita argumentos — necesita cifras.</p>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-16" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
+<h2 class="text-2xl font-bold">🎯 Nicho — convertirse en referente de un sector o problema</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">"Consultor de IA para cualquier empresa" es difícil de vender y recordar. "Consultor de IA para clínicas médicas" o "para empresas de logística" es <strong class="text-teal-400">lo bastante específico para que te recuerden, te recomienden y construyas autoridad real</strong>.</p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">Por qué un nicho funciona mejor</h3>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Las referencias circulan</strong> — las empresas del mismo sector se conocen y conversan entre sí. Una recomendación puede generar muchas más.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Conocimiento acumulado</strong> — aprendes los procesos, sistemas, términos y problemas típicos del sector. Eso se convierte en una ventaja competitiva.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Mejores plantillas</strong> — tus entregables se ajustan cada vez más al nicho, lo que acelera los proyectos y mejora la calidad.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Autoridad percibida</strong> — quien habla específicamente de tu sector parece más competente que quien habla de todo.</span></li>
+</ul>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-semibold text-white mb-3">Cómo elegir el nicho</h4>
+<ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
+<li>¿Dónde ya tienes proyectos entregados?</li>
+<li>¿Dónde es más grave el problema de IA y hay presupuesto?</li>
+<li>¿Dónde te gusta trabajar y quieres profundizar?</li>
+<li>¿Dónde la competencia sigue siendo baja?</li>
+</ol>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-semibold text-white mb-3">Señales de que encontraste tu nicho</h4>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Los clientes del mismo sector llegan por recomendación</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Anticipas los problemas antes de preguntar</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Tus plantillas ya encajan sin mucha personalización</span></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-16" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
+<h2 class="text-2xl font-bold">🤝 Alianzas y cuándo tercerizar la ejecución</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">El consultor que intenta hacerlo todo solo tiene un límite natural de clientes. La alternativa es <strong class="text-teal-400">orquestar, no ejecutarlo todo</strong> — las alianzas con implementadores permiten asumir proyectos más grandes sin ampliar la estructura.</p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">El modelo de orquestación</h3>
+<div class="space-y-4">
+<div class="flex items-start space-x-4">
+<span class="text-teal-400 font-bold flex-shrink-0 mt-1">Tú</span>
+<div>
+<p class="text-neutral-300 text-sm">Diagnóstico, estrategia, gestión del cliente, definición de requisitos, validación de calidad. Lo que el cliente realmente compra.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="text-neutral-400 font-bold flex-shrink-0 mt-1">Socio</span>
+<div>
+<p class="text-neutral-300 text-sm">Implementación técnica, desarrollo, integración de sistemas. Lo que puedes especificar claramente y validar al final.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
+<h4 class="font-bold text-teal-400 mb-3">✓ Cuándo tiene sentido subcontratar</h4>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Proyecto que supera tu capacidad técnica individual</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Tienes la relación, falta la ejecución</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Especialidad técnica muy específica</span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-3">✗ Cuándo tener mucho cuidado</h4>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Socio sin trayectoria en ese tipo de proyecto</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>No puedes validar la calidad técnica</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>La comunicación con el cliente va directamente al socio</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 Regla de oro de la tercerización</h3>
+<p class="text-neutral-300">El cliente te contrató; la responsabilidad por el resultado es tuya, independientemente de quién lo ejecute. La intermediación funciona cuando puedes especificar con claridad qué quieres y validar lo que recibes. Si no puedes validarlo, no subcontrates esa parte.</p>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-16" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
+<h2 class="text-2xl font-bold">🔁 Del proyecto a la relación a largo plazo</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">El proyecto termina. La relación no. El consultor que trata cada proyecto como una transacción empieza de cero cada mes. El consultor que convierte los proyectos en relaciones <strong class="text-teal-400">tiene la base que sostiene la práctica sin prospección constante</strong>.</p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">Cómo cultivar la relación después del proyecto</h3>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Revisiones periódicas</strong> — 30/60/90 días después de la entrega y, luego, cada trimestre. No para vender, sino para mostrar valor y mantenerte presente.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Alertas de contexto</strong> — cuando surge una nueva regulación, tecnología o caso de uso relevante para el cliente, se lo envías. Te posiciona como un aliado que piensa en su negocio.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Indicaciones activas</strong> — conecta a los clientes con proveedores o profesionales que puedan ayudarlos, aunque no obtengas un beneficio directo. La confianza se construye con reciprocidad.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><strong>Propuesta de retainer</strong> — después de entregar bien un proyecto, ofrece acompañamiento mensual. La propuesta surge de forma natural porque ya existe confianza.</span></li>
+</ul>
+</div>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">El hilo conductor del curso</h3>
+<p class="text-neutral-300 mb-4">Al mirar atrás: cada recorrido construyó una parte de la misma verdad central.</p>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-teal-400">T1</span><span>Fundamentos — el trabajo no cambia: diagnosticar y prescribir con criterio.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">T2</span><span>Mapear: encontrar la restricción real antes de cualquier recomendación.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">T3</span><span>Auditar — preparación, datos y riesgo antes de prometer resultados.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">T4</span><span>Planes — secuenciar y priorizar con un ROI claro y un criterio defendible.</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 font-bold">T5</span><span><strong>Entrega y negocio — propuesta, precio, entregables y el recorrido del proyecto a la relación.</strong></span></li>
+</ul>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 Lo que queda cuando todo lo demás cambia</h3>
+<p class="text-neutral-300">Las herramientas cambian, los modelos evolucionan y, con el tiempo, la etiqueta «consultor de IA» pasa a ser simplemente «consultor». Lo que permanece es la confianza acumulada con cada cliente, construida proyecto a proyecto, entrega a entrega, revisión a revisión. <strong>Este es el activo real.</strong></p>
+</div>
+</section>
+<!-- RESUMO FINAL -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumen del módulo y del curso</h2>
+<div class="space-y-4 mb-8">
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">El cuello de botella es la adopción, no la tecnología</strong><span class="text-neutral-400"> — un deploy sin cambios de comportamiento no genera ROI.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Tríada: sponsor + campeón + capacitación en el flujo de trabajo</strong><span class="text-neutral-400"> — la fórmula de adopción que funciona.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Métricas a 30/60/90 días</strong><span class="text-neutral-400"> — la revisión muestra valor y abre el siguiente contrato.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">El nicho genera autoridad y recomendaciones</strong><span class="text-neutral-400"> — la especialización es más sostenible que el generalismo.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">El socio ejecuta, tú coordinas</strong><span class="text-neutral-400"> — la responsabilidad sigue siendo tuya.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Del proyecto a la relación</strong><span class="text-neutral-400"> — la confianza acumulada es el activo que sostiene la práctica.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8 border border-teal-500/20">
+<h3 class="font-semibold text-teal-400 mb-2">🎉 ¡Completaste el curso!</h3>
+<p class="text-neutral-300 text-sm">Cinco rutas, 24 módulos, un único hilo conductor: el consultor de IA que entrega resultados reales —no tecnología ni promesas— es quien perdurará mucho después de que desaparezca la etiqueta.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-3.html">← Módulo anterior</a>
+<a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="../../index.html">Completar el curso →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-dark-600 py-8 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>Consultor de IA · Módulo 5.4 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark');
+    } else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 5.3 · Deliverables Kit | AI Consultant</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* acento teal (T5) */
+    html:not(.dark) .text-teal-400 { color: #0d9488; }
+    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
+    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .bg-teal-900\/20 { background-color: rgba(13,148,136,0.08); }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+  </style>
+<link href="https://inematds.github.io/consultoria2k/curso/trilha5/modulo-5-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/modulo-5-3.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/modulo-5-3.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha5/modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
+<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
+<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html">
+<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- BREADCRUMB -->
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-teal-400" href="../../index.html">Start</a><span>/</span>
+<a class="hover:text-teal-400" href="index.html">Track 5</a><span>/</span>
+<span class="text-teal-400">Module 5.3</span>
+</div>
+</nav>
+<!-- HEADER -->
+<header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MODULE 5.3</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧰 Consultant's deliverables kit</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">Reusable templates that make each project a foundation for the next. The difference between being a craftsperson and having a scalable practice lies in the assets you build along the way.</p>
+<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Practical</div><div class="text-xs text-neutral-400">Level</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Templates</div><div class="text-xs text-neutral-400">Type</div></div>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
+      The artisan consultant recreates everything from scratch for every client. A consultant with a scalable practice enters the second project 30% faster and the third 50% faster because they have templates that work. Every deliverable you create well once can become an asset forever.
+    </p>
+<!-- SVG: kit de 5 entregáveis como caixas empilháveis -->
+<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
+<svg aria-label="Consultant's deliverables kit: 5 documents in sequence—readiness questionnaire, opportunity map, roadmap, executive one-pager, and risk log. Each one feeds into the next." class="w-full h-auto" role="img" viewbox="0 0 820 220">
+<defs>
+<lineargradient id="m53-g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient>
+<filter height="160%" id="m53-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<pattern height="32" id="m53-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.10" r="1.3"></circle></pattern>
+<marker id="m53-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker>
+</defs>
+<rect fill="url(#m53-grid)" height="220" width="820" x="0" y="0"></rect>
+<!-- documento 1 -->
+<g filter="url(#m53-glow)">
+<rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="130" x="20" y="60"></rect>
+<line opacity="0.4" stroke="#2dd4bf" stroke-width="1" x1="35" x2="135" y1="92" y2="92"></line>
+<line opacity="0.3" stroke="#2dd4bf" stroke-width="1" x1="35" x2="120" y1="107" y2="107"></line>
+<line opacity="0.25" stroke="#2dd4bf" stroke-width="1" x1="35" x2="110" y1="122" y2="122"></line>
+</g>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="85" y="78">Questionnaire</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="85" y="91">of Readiness</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="85" y="150">pre-meeting</text>
+<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="175" y1="110" y2="110"></line>
+<!-- documento 2 -->
+<rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="177" y="55"></rect>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="242" y="78">Map of</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="242" y="93">Opportunities</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="242" y="155">+ V×V matrix</text>
+<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="307" x2="332" y1="110" y2="110"></line>
+<!-- documento 3 -->
+<rect fill="#0e1b26" height="124" rx="10" stroke="#38bdf8" stroke-width="2" width="130" x="334" y="48"></rect>
+<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="399" y="71">Roadmap</text>
+<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="399" y="86">in waves</text>
+<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="399" y="160">+ business case</text>
+<line marker-end="url(#m53-ah)" stroke="#38bdf8" stroke-width="1.5" x1="464" x2="489" y1="110" y2="110"></line>
+<!-- documento 4 -->
+<rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="491" y="55"></rect>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="556" y="78">One-pager</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="556" y="93">Executive</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="556" y="155">C-level approves</text>
+<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="621" x2="646" y1="110" y2="110"></line>
+<!-- documento 5 -->
+<g filter="url(#m53-glow)">
+<rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="140" x="648" y="60"></rect>
+</g>
+<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="718" y="83">Record of</text>
+<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="718" y="98">Risk + Gov.</text>
+<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="718" y="150">safeguard the project</text>
+<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="198">each document is a reusable template — the first client pays, and the others benefit</text>
+</svg>
+<p class="text-center text-xs text-neutral-500 mt-2">Illustrative diagram — sequence of deliverables in the AI consulting kit.</p>
+</div>
+<!-- TÓPICO 1 -->
+<section class="mb-16" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
+<h2 class="text-2xl font-bold">📋 Readiness questionnaire</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The questionnaire is the first deliverable — sent before the first meeting. Arriving informed isn’t just about efficiency: <strong class="text-teal-400">is the first sign that you’re a professional</strong>. The client immediately realizes they’re not talking to someone winging it.</p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">What the questionnaire covers</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Data and infrastructure</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• Which systems are used (ERP, CRM, BI)?</li>
+<li>• Is the data structured or scattered?</li>
+<li>• Is historical data available? How many years?</li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Processes and pain points</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• Which process takes the most time?</li>
+<li>• Where do errors cost the most?</li>
+<li>• Have you tried AI before? What happened?</li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Culture and readiness</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• Does the team already use an AI tool?</li>
+<li>• Is there internal resistance to change?</li>
+<li>• Who are the decision-makers?</li>
+</ul>
+</div>
+<div>
+<p class="text-sm font-semibold text-neutral-300 mb-2">Expectations</p>
+<ul class="text-sm text-neutral-400 space-y-1">
+<li>• What is the ideal result in 6 months?</li>
+<li>• What budget is available?</li>
+<li>• What is the most critical deadline?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 The Golden Rule of Questionnaires</h3>
+<p class="text-neutral-300">Maximum 15 questions, answered in 20 minutes. If it takes longer, the client procrastinates and you lose momentum. Use open-ended questions for discovery and closed-ended questions for quick qualification.</p>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-16" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
+<h2 class="text-2xl font-bold">🗺️ Opportunity map + value×feasibility matrix</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The map lists all potential AI use cases identified during discovery. The matrix positions each one along two axes: <strong class="text-teal-400">business value × technical feasibility</strong>. The right quadrant is where you start.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-semibold text-white mb-4">The 4 quadrants</h4>
+<div class="space-y-3">
+<div class="flex items-start space-x-3">
+<span class="text-teal-400 font-bold flex-shrink-0">Q1</span>
+<div>
+<p class="font-medium text-sm text-teal-400">High value + High feasibility</p>
+<p class="text-xs text-neutral-400">→ Start here. Quick wins.</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-neutral-400 font-bold flex-shrink-0">Q2</span>
+<div>
+<p class="font-medium text-sm text-neutral-300">High value + Low feasibility</p>
+<p class="text-xs text-neutral-400">→ Medium-/long-term projects</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-neutral-400 font-bold flex-shrink-0">Q3</span>
+<div>
+<p class="font-medium text-sm text-neutral-300">Low value + High feasibility</p>
+<p class="text-xs text-neutral-400">→ Only if capacity allows</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<span class="text-red-400 font-bold flex-shrink-0">Q4</span>
+<div>
+<p class="font-medium text-sm text-red-400">Low value + Low feasibility</p>
+<p class="text-xs text-neutral-400">→ Don't do it. Don't even plan it.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
+<h4 class="font-semibold text-teal-400 mb-4">Why the matrix works</h4>
+<ul class="space-y-3 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Makes a decision that is often political objective</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Makes it easier for departments with different interests to align</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Documents the prioritization logic — protects you and the client</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>It’s visual—any executive can understand it in 30 seconds</span></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-16" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
+<h2 class="text-2xl font-bold">🌊 Wave-based roadmap + 1-page business case</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The roadmap turns the opportunity map into an execution plan with time windows. The one-page business case translates each wave into the language of the people who approve the budget. <strong class="text-teal-400">Executives approve projects that fit on one sheet of paper.</strong></p>
+<div class="space-y-4 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">🌊 Wave 1 — 90 days</h4>
+<p class="text-neutral-300 text-sm">Q1 matrix use cases: high value, high feasibility. Delivers visible results quickly and builds internal momentum.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">🌊 Wave 2 — 6 months</h4>
+<p class="text-neutral-300 text-sm">More complex cases or those that depend on the wave 1 infrastructure. Lay the groundwork while harvesting results from the first wave.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">🌊 Wave 3 — 12 months</h4>
+<p class="text-neutral-300 text-sm">Long-term vision. Projects that need cultural maturity and accumulated data. Anchors the ambition without committing to impossible timelines.</p>
+</div>
+</div>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 One-Page Business Case Structure</h3>
+<div class="grid grid-cols-2 gap-4 text-sm">
+<div><span class="text-blue-400 font-semibold">Problem:</span><p class="text-neutral-400 mt-1">what is costing or blocking us</p></div>
+<div><span class="text-blue-400 font-semibold">Solution:</span><p class="text-neutral-400 mt-1">what will change with AI</p></div>
+<div><span class="text-blue-400 font-semibold">Estimated ROI:</span><p class="text-neutral-400 mt-1">savings, revenue, or risk avoided</p></div>
+<div><span class="text-blue-400 font-semibold">Payback period:</span><p class="text-neutral-400 mt-1">how many months to pay for itself</p></div>
+<div><span class="text-blue-400 font-semibold">Risks:</span><p class="text-neutral-400 mt-1">what could go wrong and how to mitigate it</p></div>
+<div><span class="text-blue-400 font-semibold">Next step:</span><p class="text-neutral-400 mt-1">what needs approval now</p></div>
+</div>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-16" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
+<h2 class="text-2xl font-bold">📊 Executive One-Pager</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The one-pager is the document that travels without you — it’s sent to the CEO before a meeting, circulates among VPs, and reaches the board. <strong class="text-teal-400">It needs to be readable by someone looking at their phone between two meetings.</strong></p>
+<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-teal-400 mb-4">Executive one-pager template</h3>
+<div class="space-y-4">
+<div class="bg-dark-800/60 rounded-lg p-4">
+<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Current situation</p>
+<p class="text-sm text-neutral-300">What’s happening today — concrete numbers where possible.</p>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-4">
+<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Opportunity</p>
+<p class="text-sm text-neutral-300">What can be changed with AI — the expected outcome in business terms.</p>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-4">
+<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Approach</p>
+<p class="text-sm text-neutral-300">How it will be done — phases, timeline, owners. Maximum 5 lines.</p>
+</div>
+<div class="bg-dark-800/60 rounded-lg p-4">
+<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">ROI + next step</p>
+<p class="text-sm text-neutral-300">The expected return and the decision that needs to be made now.</p>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 The One-Pager Test</h3>
+<p class="text-neutral-300">Read it aloud. It should take less than 2 minutes. If it takes longer, it's too long. The executive reads between meetings—if it doesn't fit their pace, it won't get read.</p>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-16" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
+<h2 class="text-2xl font-bold">🛡️ Risk register and governance note</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">AI projects have specific risks that consultants in other fields often overlook: <strong class="text-teal-400">algorithmic bias, data privacy, silent failures, model drift</strong>. Documenting beforehand is more professional and less expensive than fixing things afterward.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-semibold text-white mb-4">📋 Risk register (5 columns)</h4>
+<div class="space-y-2 text-sm">
+<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Risk</span><span class="text-neutral-400">description of what may happen</span></div>
+<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Prob.</span><span class="text-neutral-400">low / medium / high</span></div>
+<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Impact</span><span class="text-neutral-400">low / medium / high</span></div>
+<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Mitigation</span><span class="text-neutral-400">what to do to reduce it</span></div>
+<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Owner</span><span class="text-neutral-400">who monitors it</span></div>
+</div>
+</div>
+<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+<h4 class="font-semibold text-white mb-4">⚖️ Governance note (3 sections)</h4>
+<div class="space-y-2 text-sm">
+<div><span class="text-teal-400 font-semibold">Who decides:</span><span class="text-neutral-400 ml-2">sponsor, committee, or consultant?</span></div>
+<div><span class="text-teal-400 font-semibold">Who executes:</span><span class="text-neutral-400 ml-2">internal team, consultant, partner?</span></div>
+<div><span class="text-teal-400 font-semibold">How to scale:</span><span class="text-neutral-400 ml-2">if something goes wrong, who do you call?</span></div>
+</div>
+</div>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> AI-specific risks every consultant should map</h3>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Data bias:</strong> model trained on historical data that reflects unfair practices</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Silent failure:</strong> model that degraded without anyone noticing</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Vendor dependency:</strong> API that changes pricing or policy without notice</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Privacy:</strong> customer data used to train models without consent</span></li>
+</ul>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-16" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
+<h2 class="text-2xl font-bold">♻️ Productize and reuse deliverables</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The difference between a craftsperson and a scalable practice isn’t talent—it’s assets. <strong class="text-teal-400">Each deliverable customized for a client is a potential template</strong>. The first project funds the setup; every other project benefits.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
+<h4 class="font-bold text-teal-400 mb-4">✓ Practice with assets</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Each project improves the existing template</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>New client onboarding: 30% faster</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Consistency across deliverables (fewer errors)</span></li>
+<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>You can outsource parts with clear instructions</span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-4">✗ Practice without assets</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Starts from scratch with every new client</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quality varies with fatigue and context</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Can’t delegate — it’s all in your head</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hours increase with the number of clients</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3">💡 How to Start Productizing Today</h3>
+<p class="text-neutral-300">When you finish a project, open each deliverable and remove the client-specific data. What remains is the template. Add comments explaining the logic behind each section. After 6 projects, you’ll have a complete kit that gives you a real competitive advantage.</p>
+</div>
+</section>
+<!-- RESUMO -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Module summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Readiness questionnaire</strong><span class="text-neutral-400"> — arrive informed before the meeting and demonstrate professionalism.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Value × feasibility matrix</strong><span class="text-neutral-400"> — objective, visual prioritization that aligns teams.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Roadmap by waves + business case</strong><span class="text-neutral-400"> — a sequential plan with ROI that executives approve.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Executive one-pager</strong><span class="text-neutral-400"> — travels without you, read in 2 minutes, makes decisions easier.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Risk register</strong><span class="text-neutral-400"> — documents risks upfront, protecting both consultant and client.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Productizing is the lever</strong><span class="text-neutral-400"> — the first client funds the template; all the others benefit.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+<h3 class="font-semibold text-teal-400 mb-2">Next module:</h3>
+<p class="text-neutral-300">5.4 — Adoption, change management, and scaling the practice: the real bottleneck isn’t technology, it’s people</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-2.html">← Previous Module</a>
+<a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="modulo-5-4.html">Next Module →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-dark-600 py-8 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>AI Consultant · Module 5.3 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark');
+    } else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

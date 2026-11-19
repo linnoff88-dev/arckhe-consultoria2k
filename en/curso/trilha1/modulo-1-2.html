@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 1.2 · The work that doesn’t change | AI Consultant</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
+    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
+    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
+    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
+  </style>
+<link href="https://inematds.github.io/consultoria2k/curso/trilha1/modulo-1-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha1/modulo-1-2.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha1/modulo-1-2.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">
+<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
+<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
+<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
+<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
+<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- BREADCRUMB -->
+<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<div class="flex items-center space-x-2 text-sm text-neutral-400">
+<a class="hover:text-emerald-400" href="../../index.html">Start</a><span>/</span>
+<a class="hover:text-emerald-400" href="index.html">Track 1</a><span>/</span>
+<span class="text-emerald-400">Module 1.2</span>
+</div>
+</nav>
+<!-- HEADER -->
+<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MODULE 1.2</span>
+<h1 class="text-3xl sm:text-4xl font-bold mb-4">🔧 The work that doesn't change: find the real constraint and prescribe a solution</h1>
+<p class="text-lg text-neutral-400 max-w-3xl">The title changed. The work didn’t. Consulting is diagnosis + prescription — and anyone who confuses a symptom with the real constraint delivers a solution to the wrong problem.</p>
+<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Base</div><div class="text-xs text-neutral-400">Level</div></div>
+<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Method</div><div class="text-xs text-neutral-400">Type</div></div>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<!-- INTRO + SVG -->
+<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
+      AI has changed the consultant’s toolbox, but it hasn’t changed the work itself: <strong class="text-emerald-400">come in, diagnose the real constraint, and prescribe the simplest solution that works</strong>. Anyone who skips diagnosis and goes straight to their favorite tool delivers the right answer to the wrong question.
+    </p>
+<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
+<svg aria-label="Consultant’s workflow: Input → Diagnosis (actual constraint) → Prescription (simplest solution) → Outcome. AI appears as a tool during diagnosis and prescription, not as the destination." class="w-full h-auto" role="img" viewbox="0 0 820 210">
+<defs>
+<lineargradient id="m12-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
+<filter height="180%" id="m12-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<pattern height="32" id="m12-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.11" r="1.3"></circle></pattern>
+<marker id="m12-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
+</defs>
+<rect fill="url(#m12-grid)" height="210" width="820" x="0" y="0"></rect>
+<!-- Boxes: Entrada → Diagnostico → Prescricao → Resultado -->
+<g filter="url(#m12-glow)">
+<rect fill="#0e2018" height="60" rx="10" stroke="url(#m12-grad)" stroke-width="2" width="140" x="30" y="75"></rect>
+</g>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="100" y="100">Input</text>
+<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="100" y="120">client, operations</text>
+<line marker-end="url(#m12-ah)" stroke="#34d399" stroke-width="1.8" x1="172" x2="205" y1="105" y2="105"></line>
+<g filter="url(#m12-glow)">
+<rect fill="#0e2018" height="90" rx="10" stroke="url(#m12-grad)" stroke-width="2" width="160" x="207" y="60"></rect>
+</g>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="287" y="90">Diagnosis</text>
+<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="287" y="110">real constraint</text>
+<text fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="287" y="128">(not the symptom)</text>
+<line marker-end="url(#m12-ah)" stroke="#34d399" stroke-width="1.8" x1="369" x2="403" y1="105" y2="105"></line>
+<rect fill="#0e1b26" height="90" rx="10" stroke="#38bdf8" stroke-width="2" width="160" x="405" y="60"></rect>
+<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="485" y="90">Prescription</text>
+<text fill="#bae6fd" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="485" y="110">simplest solution</text>
+<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="485" y="128">AI or no AI</text>
+<line marker-end="url(#m12-ah)" stroke="#34d399" stroke-width="1.8" x1="567" x2="600" y1="105" y2="105"></line>
+<g filter="url(#m12-glow)">
+<rect fill="#0e2018" height="60" rx="10" stroke="url(#m12-grad)" stroke-width="2" width="160" x="602" y="75"></rect>
+</g>
+<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="682" y="100">Result</text>
+<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="682" y="120">improved business</text>
+<!-- Label IA como ferramenta -->
+<rect fill="#1f1604" height="28" rx="8" stroke="#fbbf24" stroke-width="1.5" width="160" x="330" y="168"></rect>
+<text fill="#fbbf24" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="186">AI = a tool, not a destination</text>
+</svg>
+<p class="text-center text-xs text-neutral-500 mt-2">Illustrative diagram — the consultant’s workflow hasn’t changed with AI.</p>
+</div>
+<!-- TÓPICO 1 -->
+<section class="mb-16" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
+<h2 class="text-2xl font-bold">🩺 Consulting = diagnosis + prescription</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The most useful model for thinking about a consultant’s work is the <strong class="text-emerald-400">doctor</strong>: nobody hires a doctor to bring them a list of medications — they hire one to find out what’s wrong and recommend the right treatment. The tool (the medication) comes after the diagnosis.</p>
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">⚕️</span> The two halves of the work</h3>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Diagnosis</strong> — understand the operation, identify the real constraint, and separate symptoms from causes.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Prescription</strong> — recommend the simplest solution suited to the identified problem. That may or may not be AI.</span></li>
+</ul>
+<p class="text-neutral-400 text-sm mt-4">Consultants who skip diagnosis and go straight to prescribing (usually the tool they know best) deliver the right solution to the wrong problem.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-emerald-400 font-bold mb-1">Listen</div><p class="text-sm text-neutral-400">understand before proposing</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-emerald-400 font-bold mb-1">Identify</div><p class="text-sm text-neutral-400">the constraint, not the symptom</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-emerald-400 font-bold mb-1">Prescribe</div><p class="text-sm text-neutral-400">with the right tool</p></div>
+<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-emerald-400 font-bold mb-1">Validate</div><p class="text-sm text-neutral-400">result vs. problem</p></div>
+</div>
+</section>
+<!-- TÓPICO 2 -->
+<section class="mb-16" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
+<h2 class="text-2xl font-bold">🔍 Real constraint vs. symptom</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">What the client asks for is rarely the problem. It’s the <strong class="text-emerald-400">visible symptom</strong> of a deeper constraint. Treating the symptom delivers short-term results — and keeps the problem alive to come back and demand attention later.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+<h4 class="font-bold text-emerald-400 mb-4">✓ What the consultant is looking for</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Asks "why is this happening?" before proposing a solution</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Maps the process to find where the flow gets stuck</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Distinguishes what the client wants from what the client needs</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Validates the constraint hypothesis with data before taking action</span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-4">✗ Common pitfalls</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Accepting the client’s request as the problem definition</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Proposing a solution in the first meeting, before understanding the operation</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Solving the most visible symptom, which isn’t the bottleneck</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Confusing client urgency with problem importance</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Golden question</h3>
+<p class="text-neutral-300">Before any proposal, ask: <strong>"If we solve this, will the problem the client brought us actually go away?"</strong> If the answer is "probably not," you still haven’t found the constraint.</p>
+</div>
+</section>
+<!-- TÓPICO 3 -->
+<section class="mb-16" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
+<h2 class="text-2xl font-bold">🧩 Theory of Constraints applied to operations</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Goldratt’s Theory of Constraints (ToC) says what every consultant needs to internalize: <strong class="text-emerald-400">every operation has exactly one dominant constraint</strong> at any time. Improving anything other than the bottleneck doesn’t improve the system’s results.</p>
+<div class="space-y-6 mb-6">
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Identify the constraint</h4>
+<p class="text-sm text-neutral-400 mb-2">Step 1 of 5</p>
+<p class="text-neutral-300 text-sm">Where does the system stop? Which step builds up a queue, makes the next step wait, or has less capacity than demand?</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Explore before investing</h4>
+<p class="text-sm text-neutral-400 mb-2">Step 2 of 5</p>
+<p class="text-neutral-300 text-sm">Get the most out of the existing constraint without spending more. Eliminating waste at the bottleneck often solves the problem without any new system.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Make everything subordinate to the bottleneck</h4>
+<p class="text-sm text-neutral-400 mb-2">Step 3 of 5</p>
+<p class="text-neutral-300 text-sm">All other steps serve the bottleneck—not the other way around. Automating what isn’t the bottleneck creates waiting inventory, not results.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div>
+<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
+<h4 class="font-semibold text-white mb-2">Raise the constraint</h4>
+<p class="text-sm text-neutral-400 mb-2">Step 4 — only if necessary</p>
+<p class="text-neutral-300 text-sm">Now's the time: invest to increase the bottleneck's capacity. This is where AI, automation, or hiring comes in—after you understand the constraint, not before.</p>
+</div>
+</div>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Why this matters for the AI consultant</h3>
+<p class="text-neutral-300">Most AI proposals offer solutions for non-bottlenecks. Automating the wrong step doesn’t increase the system’s throughput—it just creates digital inventory in a queue no one reads. Identifying the real bottleneck is what separates the consultant from the tool salesperson.</p>
+</div>
+</section>
+<!-- TÓPICO 4 -->
+<section class="mb-16" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
+<h2 class="text-2xl font-bold">💬 Trust Is the Asset: You’re Hired for Your Judgment</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">No client hires a consultant to perform tasks they already know how to do. They hire one for <strong class="text-emerald-400">judgment</strong>: the ability to look at the operation and confidently say where the problem is and what the right solution is — even when the answer is inconvenient.</p>
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🤝</span> What builds trust</h3>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Ask uncomfortable questions</strong> — someone who never challenges the client is selling validation, not consulting.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Deliver honest assessments</strong> — even when the diagnosis doesn’t support the AI proposal.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Recommend what’s right, not what’s bigger</strong> — a smaller project done well is worth more than a large project delivered poorly.</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Admit what you don't know</strong> — clients recognize intellectual humility and value it.</span></li>
+</ul>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
+<p class="text-neutral-300">A consultant who delivers a diagnosis saying "this problem doesn’t need AI" rarely loses the client — almost always, they earn the client’s loyalty. The client sees they’re getting real judgment, not a tool pitch. And they’ll call you again when the next problem comes up.</p>
+</div>
+</section>
+<!-- TÓPICO 5 -->
+<section class="mb-16" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
+<h2 class="text-2xl font-bold">🛑 The hammer temptation: when the title distorts the diagnosis</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">Maslow said: if all you have is a hammer, every problem looks like a nail. The AI consultant risks seeing <strong class="text-emerald-400">AI for every problem</strong> — not because AI is the right answer, but because it’s the tool they identify with. That’s the most dangerous bias of the label.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+<h4 class="font-bold text-emerald-400 mb-4">✓ Neutral diagnosis</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Starts with the question: "What's the problem?"</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Assesses all possible solutions before choosing</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Chooses AI when it’s genuinely the best option</span></li>
+<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Justifies the choice with objective criteria</span></li>
+</ul>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h4 class="font-bold text-red-400 mb-4">✗ Hammer bias</h4>
+<ul class="space-y-3 text-neutral-300">
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Starts with the question: "Where can I use AI here?"</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Forces an AI narrative onto every situation</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Ignores simpler, cheaper solutions</span></li>
+<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sells complexity when simplicity would suffice</span></li>
+</ul>
+</div>
+</div>
+<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Attention</h3>
+<p class="text-neutral-300">Hammer bias isn’t malicious—it’s a natural cognitive distortion in people who specialize in a tool. The antidote is to always start the diagnosis by asking "what is the problem?"—not "how can I apply AI here?".</p>
+</div>
+</section>
+<!-- TÓPICO 6 -->
+<section class="mb-16" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
+<h2 class="text-2xl font-bold">🗣️ Translate technology into business results</h2>
+</div>
+<p class="text-neutral-300 mb-6 leading-relaxed">The client doesn’t buy a language model, embedding, or RAG pipeline. They buy <strong class="text-emerald-400">time saved, errors avoided, revenue generated, or risk reduced</strong>. A consultant who talks technology with the client is speaking the wrong language.</p>
+<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🔄</span> The two-way translator</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<p class="text-sm text-neutral-400 mb-2 font-semibold">Technical → Business</p>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li><span class="text-red-400">✗</span> "RAG with semantic embeddings"</li>
+<li><span class="text-emerald-400">✓</span> "Correct automatic answers instead of having to search the manual"</li>
+</ul>
+</div>
+<div>
+<p class="text-sm text-neutral-400 mb-2 font-semibold">Business → Technical</p>
+<ul class="space-y-2 text-neutral-300 text-sm">
+<li><span class="text-red-400">✗</span> "I want AI in my customer service"</li>
+<li><span class="text-emerald-400">✓</span> "Want to reduce response time for repeated questions by 60%?"</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> The boardroom test</h3>
+<p class="text-neutral-300">Before presenting any solution, run it through this filter: <strong>"If I remove all the technical words from this sentence, what's left?"</strong> What remains should be the business outcome the decision-maker cares about — and that’s what goes in the proposal.</p>
+</div>
+<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
+<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Metrics the client understands</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong>Time:</strong> hours/week recovered per person</li>
+<li><strong>Cost:</strong> operational cost reduction in R$/month</li>
+<li><strong>Error:</strong> % of rework or failures eliminated</li>
+<li><strong>Revenue:</strong> increased conversion or average order value</li>
+<li><strong>Risk:</strong> compliance incidents or fines avoided</li>
+</ul>
+</div>
+</section>
+<!-- RESUMO -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
+<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Module summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Diagnosis before prescription</strong><span class="text-neutral-400"> — the medical model: understand the problem before recommending a tool.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">The client asks for the symptom</strong><span class="text-neutral-400"> — the consultant finds the real constraint behind the request.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">ToC as a lens</strong><span class="text-neutral-400"> — every operation has a bottleneck; optimizing what isn't the bottleneck doesn't change the outcome.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Judgment is the product</strong><span class="text-neutral-400"> — trust is built by being honest, even when the answer isn’t AI.</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Speak the client's language</strong><span class="text-neutral-400"> — business outcome, not technical architecture.</span></div></div>
+</div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+<h3 class="font-semibold text-emerald-400 mb-2">Next module:</h3>
+<p class="text-neutral-300">1.3 — The solutions pyramid: deterministic → AI → agents</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to Track</a>
+<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-3.html">Next Module →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="border-t border-dark-600 py-8 mt-8">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>AI Consultant · Module 1.2 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> · 2026</p>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) {
+      themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark');
+    } else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
