@@ -1,4 +1,4 @@
-﻿# ðŸ§­ Consultor de IA â€” Do RÃ³tulo ao Resultado
+# ðŸ§­ Consultor de IA â€” Do RÃ³tulo ao Resultado
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,7 +6,7 @@
 </div>
 
 
-FormaÃ§Ã£o prÃ¡tica (formato INEMA.CLUB) para profissionais que querem atuar como **consultores de IA** em empresas.
+FormaÃ§Ã£o prÃ¡tica (formato ARCKHÉ AI) para profissionais que querem atuar como **consultores de IA** em empresas.
 
 > O trabalho do consultor nÃ£o mudou: entrar na empresa, achar a **restriÃ§Ã£o real** e prescrever a
 > soluÃ§Ã£o mais simples que funciona. A IA Ã© a **caixa de ferramentas**, nÃ£o a descriÃ§Ã£o do cargo.
@@ -45,16 +45,16 @@ Ancorado em fontes verificadas: **Anthropic** (Building Effective Agents), **McK
 wrong thing"), **NIST AI RMF 1.0** (Govern/Map/Measure/Manage), **MITRE AI Maturity Model**, **Gartner**
 (7 pilares), **ISO/IEC 42001**, **EU AI Act** e frameworks de priorizaÃ§Ã£o por valor Ã— viabilidade.
 
-Publicado em **[inematds.github.io/consultoria2k](https://inematds.github.io/consultoria2k/)** Â·
-[INEMA.CLUB](https://inema.club) Â· 2026
+Publicado em **[linnoff88-dev.github.io/ Â·
+[ARCKHÉ AI](https://ARCKHÉ AI) Â· 2026
 
-<!-- inema-backlink:v1 -->
-## Mais no INEMA.CLUB
+<!-- ARCKHÉ-backlink:v1 -->
+## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.inema.club/cursos/125-consultor-de-ia-do-rotulo-ao-resultado/)
-- [Guia: como aprender inteligÃªncia artificial](https://www.inema.club/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.inema.club/cursos/)
-<!-- /inema-backlink:v1 -->
+- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/125-consultor-de-ia-do-rotulo-ao-resultado/)
+- [Guia: como aprender inteligÃªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
+<!-- /ARCKHÉ-backlink:v1 -->
 
 ---
 
