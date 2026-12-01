@@ -1,64 +1,53 @@
-# ê°Å¸Â§Â­ Consultor de IA ê¢â¬â Do RêÂ³tulo ao Resultado
+[![arckhe-consultoria2k — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
-</div>
+# 🧭 Consultor de IA — Do Rótulo ao Resultado
 
+Formação prática (formato ARCKHÉ AI) para profissionais que querem atuar como **consultores de IA** em empresas.
 
-FormaêÂ§êÂ£o prêÂ¡tica (formato ARCKHê AI) para profissionais que querem atuar como **consultores de IA** em empresas.
+> O trabalho do consultor não mudou: entrar na empresa, achar a **restrição real** e prescrever a
+> solução mais simples que funciona. A IA é a **caixa de ferramentas**, não a descrição do cargo.
 
-> O trabalho do consultor nêÂ£o mudou: entrar na empresa, achar a **restriêÂ§êÂ£o real** e prescrever a
-> soluêÂ§êÂ£o mais simples que funciona. A IA êÂ© a **caixa de ferramentas**, nêÂ£o a descriêÂ§êÂ£o do cargo.
+## A pirâmide de soluções
 
-## A pirêÂ¢mide de soluêÂ§êÂµes
+- **Base** — workflows determinísticos (sem IA): baratos, rápidos, confiáveis.
+- **Meio** — workflows com IA: mais poder, mais custo, mais pontos de falha.
+- **Topo** — agentes de IA: capacidade e risco máximos, maior tempo de entrega.
 
-- **Base** ê¢â¬â workflows determinêÂ­sticos (sem IA): baratos, rêÂ¡pidos, confiêÂ¡veis.
-- **Meio** ê¢â¬â workflows com IA: mais poder, mais custo, mais pontos de falha.
-- **Topo** ê¢â¬â agentes de IA: capacidade e risco mêÂ¡ximos, maior tempo de entrega.
-
-Comece pela base. Suba sêÂ³ quando o problema realmente exigir.
+Comece pela base. Suba só quando o problema realmente exigir.
 
 ## Estrutura
 
-5 trilhas êÂ· 20 mêÂ³dulos êÂ· 120 têÂ³picos êÂ· ~16h
+5 trilhas · 20 módulos · 120 tópicos · ~16h
 
 | Trilha | Tema | Cor |
 |--------|------|-----|
-| T1 | Fundamentos ê¢â¬â o trabalho por trêÂ¡s do rêÂ³tulo | emerald |
-| T2 | Mapear ê¢â¬â descobrir a restriêÂ§êÂ£o real | blue |
-| T3 | Auditar ê¢â¬â prontidêÂ£o, dados e risco | purple |
-| T4 | Planos de execuêÂ§êÂ£o | amber |
-| T5 | Entrega & NegêÂ³cio da consultoria | teal |
+| T1 | Fundamentos — o trabalho por trás do rótulo | emerald |
+| T2 | Mapear — descobrir a restrição real | blue |
+| T3 | Auditar — prontidão, dados e risco | purple |
+| T4 | Planos de execução | amber |
+| T5 | Entrega & Negócio da consultoria | teal |
 
 ```
 index.html                 # Landing / hub das trilhas
-curso/trilhaN/index.html   # êÂndice da trilha (mapa + mêÂ³dulos com têÂ³picos)
+curso/trilhaN/index.html   # Índice da trilha (mapa + módulos com tópicos)
 curso/trilhaN/modulo-N-M.html
-doc/curriculo.md           # Backbone de conteêÂºdo
-doc/pesquisa.json          # RelatêÂ³rio de pesquisa (fontes verificadas)
+doc/curriculo.md           # Backbone de conteúdo
+doc/pesquisa.json          # Relatório de pesquisa (fontes verificadas)
 ```
 
 ## Fontes & frameworks
 
 Ancorado em fontes verificadas: **Anthropic** (Building Effective Agents), **McKinsey** ("Don't AI the
 wrong thing"), **NIST AI RMF 1.0** (Govern/Map/Measure/Manage), **MITRE AI Maturity Model**, **Gartner**
-(7 pilares), **ISO/IEC 42001**, **EU AI Act** e frameworks de priorizaêÂ§êÂ£o por valor êâ viabilidade.
+(7 pilares), **ISO/IEC 42001**, **EU AI Act** e frameworks de priorização por valor × viabilidade.
 
-Publicado em **[linnoff88-dev.github.io/ êÂ·
-[ARCKHê AI](https://ARCKHê AI) êÂ· 2026
+Publicado em **[https://linnoff88-dev.github.io/arckhe-consultoria2k/consultoria2k](https://linnoff88-dev.github.io/arckhe-consultoria2k/)** ·
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-consultoria2k) · 2026
 
-<!-- ARCKHê-backlink:v1 -->
-## Mais no ARCKHê AI
+<!-- arckhe-backlink:v1 -->
+## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.ARCKHê AI/cursos/125-consultor-de-ia-do-rotulo-ao-resultado/)
-- [Guia: como aprender inteligêÂªncia artificial](https://www.ARCKHê AI/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.ARCKHê AI/cursos/)
-<!-- /ARCKHê-backlink:v1 -->
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
-</div>
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-consultoria2k/cursos/125-consultor-de-ia-do-rotulo-ao-resultado/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-consultoria2k/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-consultoria2k/cursos/)
+<!-- /arckhe-backlink:v1 -->
