@@ -1,393 +1,36 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Module 5.1 Â· Scope and Proposal | AI Consultant</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento teal (T5) */
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .bg-teal-900\/20 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-5-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha5/modulo-5-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">ðŸ§­</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-teal-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-teal-400" href="index.html">Track 5</a><span>/</span>
-<span class="text-teal-400">Module 5.1</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MODULE 5.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸ“„ Scope and Proposal: SOW and Expectations</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">A proposal that sells outcomes, not hours. How to define scope, deliverables, whatâ€™s out of scope, and when to say noâ€”before the client asks for more than you agreed to.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Practical</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Business</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
-      The proposal is the first document that builds trust between consultant and client. A poor proposal â€” focused on hours, vague about deliverables, and open-ended without limits â€” is the main cause of projects that end in frustration. A good proposal aligns both sides before the work begins.
-    </p>
-<!-- SVG: estrutura da proposta como fluxo -->
-<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
-<svg aria-label="Flow for an effective proposal: start with the expected outcome, then scope and deliverables, then out of scope, then phases and milestones, and finish with acceptance criteria. Each block feeds into the next." class="w-full h-auto" role="img" viewbox="0 0 820 180">
-<defs>
-<lineargradient id="m51-g1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient>
-<filter height="160%" id="m51-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m51-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.11" r="1.3"></circle></pattern>
-<marker id="m51-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker>
-</defs>
-<rect fill="url(#m51-grid)" height="180" width="820" x="0" y="0"></rect>
-<!-- blocos -->
-<g filter="url(#m51-glow)"><rect fill="#0c1f1c" height="70" rx="10" stroke="url(#m51-g1)" stroke-width="2" width="130" x="20" y="55"></rect></g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="85" y="84">Result</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="85" y="101">expected</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="85" y="117">the why</text>
-<line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="172" y1="90" y2="90"></line>
-<rect fill="#0c1f1c" height="70" opacity="0.85" rx="10" stroke="#2dd4bf" stroke-width="1.8" width="130" x="174" y="55"></rect>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="239" y="84">Scope +</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="239" y="101">Deliverables</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="239" y="117">what goes in</text>
-<line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="304" x2="326" y1="90" y2="90"></line>
-<rect fill="#0e1b26" height="70" rx="10" stroke="#697B93" stroke-width="1.8" width="130" x="328" y="55"></rect>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="393" y="84">Out of-</text>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="393" y="101">scope</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="393" y="117">whatâ€™s out of scope</text>
-<line marker-end="url(#m51-ah)" stroke="#697B93" stroke-width="1.5" x1="458" x2="480" y1="90" y2="90"></line>
-<rect fill="#0c1f1c" height="70" opacity="0.85" rx="10" stroke="#2dd4bf" stroke-width="1.8" width="130" x="482" y="55"></rect>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="547" y="84">Phases and</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="547" y="101">milestones</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="547" y="117">the when</text>
-<line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="612" x2="634" y1="90" y2="90"></line>
-<g filter="url(#m51-glow)"><rect fill="#0c1f1c" height="70" rx="10" stroke="url(#m51-g1)" stroke-width="2" width="150" x="636" y="55"></rect></g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="711" y="84">Criteria for</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="711" y="101">acceptance</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="711" y="117">what â€œdoneâ€ means</text>
-<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="410" y="160">each block addresses a different question â€” together, they eliminate conflict</text>
-</svg>
-<p class="text-center text-xs text-neutral-500 mt-2">Illustrative diagram â€” anatomy of an unambiguous proposal.</p>
-</div>
-<!-- Tê“PICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">ðŸ§¾ Anatomy of a proposal that sells results</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Most proposals start with â€œIâ€™ll do X hours of Y.â€ The proposal that closes the deal starts with <strong class="text-teal-400">"your problem is Z, the expected outcome is W, here's how to get there"</strong>. Clients buy results, not hours.</p>
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">ðŸ“</span> Structure of an effective proposal</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">1.</span><span><strong>Context</strong> â€” the clientâ€™s problem in one sentence. It shows you understood.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">2.</span><span><strong>Expected result</strong> â€” what changes in the operation or the numbers. Concrete and measurable.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">3.</span><span><strong>Approach</strong> â€” how youâ€™ll get there. Phases, deliverables, methodology.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">4.</span><span><strong>Whatâ€™s included</strong> â€” fixed scope, named deliverables.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">5.</span><span><strong>Whatâ€™s not included</strong> â€” explicit out-of-scope items.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">6.</span><span><strong>Price and terms</strong> â€” per project, per phase, or on retainer. Never hourly only.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Practical tip</h3>
-<p class="text-neutral-300">Start the proposal with the outcome: <em>"By the end of this project, you'll have [concrete result]."</em> If you canâ€™t complete this sentence before you start writing, you donâ€™t understand the problem well enough yet.</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Context</div><p class="text-sm text-neutral-400">shows that you listened</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Result</div><p class="text-sm text-neutral-400">the why behind everything</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Approach</div><p class="text-sm text-neutral-400">the structured how</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Limits</div><p class="text-sm text-neutral-400">scope + out of scope</p></div>
-</div>
-</section>
-<!-- Tê“PICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">ðŸŽ¯ Scope, deliverables, and out of scope</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Scope creep isnâ€™t an eventâ€”itâ€™s a gradual process. It starts with a small request ("can you include this?") and keeps growing until the project becomes unfeasible. The antidote is in the proposal: <strong class="text-teal-400">writing down whatâ€™s out of scope is just as important as writing down whatâ€™s in scope</strong>.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
-<h4 class="font-bold text-teal-400 mb-4">âœ“ Well-defined scope</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Named deliverables with acceptance criteria</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Out of scope listed explicitly</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Documented change request process</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Both parties sign off on the understanding</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">âœ— Vague scope</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>"Help with AI" without specifying what</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Without out-of-scope items = anything can be requested</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Changes accepted verbally without being documented</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>A project with no defined end</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">ðŸ“Š</span> The out-of-scope rule</h3>
-<p class="text-neutral-300">Whenever the client asks for something that isnâ€™t in the proposal, you have two options: include it for free (and create the expectation that they can ask for anything) or treat it as a change request with separate pricing. The second option seems harderâ€”but itâ€™s what keeps the relationship healthy.</p>
-</div>
-</section>
-<!-- Tê“PICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">ðŸ—“ï¸ Phases and milestones â€” assessment, plan, execution</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Dividing the engagement into phases works for both sides: the client has checkpoints to assess whether to continue; you have natural opportunities to renew and expand. <strong class="text-teal-400">A phase completed successfully is the best way to sell the next phase.</strong></p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">ðŸ” Phase 1 â€” Assessment / diagnosis</h4>
-<p class="text-sm text-neutral-400 mb-3">~2 to 4 weeks Â· product: prioritization report</p>
-<p class="text-neutral-300 text-sm">Maps the current state, identifies opportunities, and prioritizes use cases. Small scope and affordable pricing reduce the client's perceived risk of hiring someone new.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">ðŸ—ºï¸ Phase 2 â€” Plan / roadmap</h4>
-<p class="text-sm text-neutral-400 mb-3">~2 to 3 weeks Â· product: roadmap + business case</p>
-<p class="text-neutral-300 text-sm">Turns the opportunities into an execution plan with phases, estimated ROI, and risks. Gives the client what they need to get internal budget approval.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">âš™ï¸ Phase 3 â€” Execution</h4>
-<p class="text-sm text-neutral-400 mb-3">~1 to 6 months Â· product: deployed and adopted solution</p>
-<p class="text-neutral-300 text-sm">Implements the prioritized use cases, tracking adoption and value metrics. The biggest project, made possible only because trust was built in the earlier phases.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Why the ladder works</h3>
-<p class="text-neutral-300">The client who completed the assessment with you has already paid to see you work. They have evidence of your method, not just a promise. Selling phase 2 to someone who approved phase 1 is infinitely easier than selling from scratch to a stranger.</p>
-</div>
-</section>
-<!-- Tê“PICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">ðŸ¤ Expectations: what the client also needs to do</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">The consultant delivers better when the client does their part. <strong class="text-teal-400">Projects donâ€™t fail because the consultant is incompetentâ€”they often fail because the client wasnâ€™t available</strong>: took too long to validate, didnâ€™t provide access, stakeholders didnâ€™t attend critical meetings.</p>
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-teal-400 mb-4">What to ask the client for in the proposal</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Access to data and systems</strong> â€” without this, the assessment is based on assumptions.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Stakeholder availability</strong> â€” at least 2h per week from someone with decision-making authority.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>On-time validations</strong> â€” a delay in the review delays delivery. Thatâ€™s on you too.</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Sponsor designated</strong> â€” someone with authority who advocates for the project internally.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">âš ï¸</span> Warning sign</h3>
-<p class="text-neutral-300">If the client doesnâ€™t want to name a sponsor or canâ€™t guarantee 2h of availability per week, the project will stall. This needs to be resolved before signing, not after the first month.</p>
-</div>
-</section>
-<!-- Tê“PICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">ðŸ“ SOW and acceptance criteria</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">The Statement of Work (SOW) turns the proposal into an operational agreement. The acceptance criterion answers a simple question: <strong class="text-teal-400">how do both of you know the deliverable is ready?</strong> Without an objective answer to this question, the project never ends.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">Examples of objective acceptance criteria</h3>
-<ul class="space-y-2 text-neutral-300">
-<li><strong>âœ“ Clear:</strong> "Report delivered and approved at a review meeting attended by the sponsor."</li>
-<li><strong>âœ“ Clear:</strong> "Model with â‰¥ 85% accuracy on the test set provided by the client."</li>
-<li><strong>âœ“ Clear:</strong> "Dashboard published with access for 5 users designated by the client."</li>
-<li class="mt-3"><strong>âœ— Vague:</strong> "Client satisfied with the result."</li>
-<li><strong>âœ— Vague:</strong> "Solution working as expected."</li>
-</ul>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Objective</div><p class="text-sm text-neutral-400">measurable or verifiable</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Binary</div><p class="text-sm text-neutral-400">yes or no, not "more or less"</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Agreed</div><p class="text-sm text-neutral-400">the client signs before work begins</p></div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Finite</div><p class="text-sm text-neutral-400">there is a defined "done"</p></div>
-</div>
-</section>
-<!-- Tê“PICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">ðŸš© Signs of a project or client to turn down</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Turning down a project feels counterintuitiveâ€”it seems like losing money. In practice, the wrong projects cost more than they bring in: they drain energy, take up capacity that could go to good projects, and, if they end badly, send the market the wrong signal. <strong class="text-teal-400">Knowing how to say no is part of positioning.</strong></p>
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-teal-400 mb-4">ðŸš© Red flags before signing</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Impossible scope</strong> â€” the promised outcome cannot be achieved with the available resources.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>No sponsor</strong> â€” no one internally has the authority or interest to lead the project.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Data unavailable or inaccessible</strong> â€” the project depends on data the client doesnâ€™t have or canâ€™t provide.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Client wants results without getting involved</strong> â€” â€œget everything ready for meâ€ without making time or decisions.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Price below the minimum</strong> â€” what the client is willing to pay doesnâ€™t cover the cost of the relationship.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Misalignment of values</strong> â€” you wouldn't be able to recommend the outcome the client wants to achieve.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> How to decline without damaging the relationship</h3>
-<p class="text-neutral-300">Be specific about why: "To deliver the result you expect, Iâ€™d need Xâ€”and you donâ€™t currently have that available. It wouldnâ€™t make sense to sign now." This keeps the door open for when the situation changesâ€”and positions you as honest, not as someone who lost interest.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">ðŸŽ’</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">The proposal starts with the outcome</strong><span class="text-neutral-400"> â€” hours are a consequence, not a starting point.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Out of scope is just as important as scope</strong><span class="text-neutral-400"> â€” it's where most conflicts arise.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Phases reduce perceived risk</strong><span class="text-neutral-400"> â€” and create natural opportunities to expand the relationship.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Objective acceptance criteria</strong><span class="text-neutral-400"> â€” without them, the project is never officially finished.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Knowing how to say no is positioning</strong><span class="text-neutral-400"> â€” bad projects cost more than not doing them.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-teal-400 mb-2">Next module:</h3>
-<p class="text-neutral-300">5.2 â€” Engagement pricing: pricing models, offer ladder, and how to charge for the assessment</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">â† Back to Track 5</a>
-<a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="modulo-5-2.html">Next Module â†’</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>AI Consultant Â· Module 5.1 Â· <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> Â· 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Module 5.1 Â· Scope and Proposal | AI Consultant</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.09)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-teal-900\/20{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-5-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha5/modulo-5-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">ðŸ§­</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-teal-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-teal-400" href="index.html">Track 5</a><span>/</span> <span class="text-teal-400">Module 5.1</span> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MODULE 5.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸ“„ Scope and Proposal: SOW and Expectations</h1> <p class="text-lg text-neutral-400 max-w-3xl">A proposal that sells outcomes, not hours. How to define scope, deliverables, whatâ€™s out of scope, and when to say noâ€”before the client asks for more than you agreed to.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Practical</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Business</div><div class="text-xs text-neutral-400">Type</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <p class="text-neutral-300 mb-8 leading-relaxed text-lg"> The proposal is the first document that builds trust between consultant and client. A poor proposal â€” focused on hours, vague about deliverables, and open-ended without limits â€” is the main cause of projects that end in frustration. A good proposal aligns both sides before the work begins. </p> <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden"> <svg aria-label="Flow for an effective proposal: start with the expected outcome, then scope and deliverables, then out of scope, then phases and milestones, and finish with acceptance criteria. Each block feeds into the next." class="w-full h-auto" role="img" viewbox="0 0 820 180"> <defs> <lineargradient id="m51-g1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient> <filter height="160%" id="m51-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m51-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.11" r="1.3"></circle></pattern> <marker id="m51-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker> </defs> <rect fill="url(#m51-grid)" height="180" width="820" x="0" y="0"></rect> <g filter="url(#m51-glow)"><rect fill="#0c1f1c" height="70" rx="10" stroke="url(#m51-g1)" stroke-width="2" width="130" x="20" y="55"></rect></g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="85" y="84">Result</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="85" y="101">expected</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="85" y="117">the why</text> <line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="172" y1="90" y2="90"></line> <rect fill="#0c1f1c" height="70" opacity="0.85" rx="10" stroke="#2dd4bf" stroke-width="1.8" width="130" x="174" y="55"></rect> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="239" y="84">Scope +</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="239" y="101">Deliverables</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="239" y="117">what goes in</text> <line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="304" x2="326" y1="90" y2="90"></line> <rect fill="#0e1b26" height="70" rx="10" stroke="#697B93" stroke-width="1.8" width="130" x="328" y="55"></rect> <text fill="#697B93" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="393" y="84">Out of-</text> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="393" y="101">scope</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="393" y="117">whatâ€™s out of scope</text> <line marker-end="url(#m51-ah)" stroke="#697B93" stroke-width="1.5" x1="458" x2="480" y1="90" y2="90"></line> <rect fill="#0c1f1c" height="70" opacity="0.85" rx="10" stroke="#2dd4bf" stroke-width="1.8" width="130" x="482" y="55"></rect> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="547" y="84">Phases and</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="547" y="101">milestones</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="547" y="117">the when</text> <line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="612" x2="634" y1="90" y2="90"></line> <g filter="url(#m51-glow)"><rect fill="#0c1f1c" height="70" rx="10" stroke="url(#m51-g1)" stroke-width="2" width="150" x="636" y="55"></rect></g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="711" y="84">Criteria for</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="711" y="101">acceptance</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="711" y="117">what â€œdoneâ€ means</text> <text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="410" y="160">each block addresses a different question â€” together, they eliminate conflict</text> </svg> <p class="text-center text-xs text-neutral-500 mt-2">Illustrative diagram â€” anatomy of an unambiguous proposal.</p> </div> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">ðŸ§¾ Anatomy of a proposal that sells results</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Most proposals start with â€œIâ€™ll do X hours of Y.â€ The proposal that closes the deal starts with <strong class="text-teal-400">"your problem is Z, the expected outcome is W, here's how to get there"</strong>. Clients buy results, not hours.</p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">ðŸ“</span> Structure of an effective proposal</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">1.</span><span><strong>Context</strong> â€” the clientâ€™s problem in one sentence. It shows you understood.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">2.</span><span><strong>Expected result</strong> â€” what changes in the operation or the numbers. Concrete and measurable.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">3.</span><span><strong>Approach</strong> â€” how youâ€™ll get there. Phases, deliverables, methodology.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">4.</span><span><strong>Whatâ€™s included</strong> â€” fixed scope, named deliverables.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">5.</span><span><strong>Whatâ€™s not included</strong> â€” explicit out-of-scope items.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">6.</span><span><strong>Price and terms</strong> â€” per project, per phase, or on retainer. Never hourly only.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Practical tip</h3> <p class="text-neutral-300">Start the proposal with the outcome: <em>"By the end of this project, you'll have [concrete result]."</em> If you canâ€™t complete this sentence before you start writing, you donâ€™t understand the problem well enough yet.</p> </div> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Context</div><p class="text-sm text-neutral-400">shows that you listened</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Result</div><p class="text-sm text-neutral-400">the why behind everything</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Approach</div><p class="text-sm text-neutral-400">the structured how</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Limits</div><p class="text-sm text-neutral-400">scope + out of scope</p></div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">ðŸŽ¯ Scope, deliverables, and out of scope</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Scope creep isnâ€™t an eventâ€”itâ€™s a gradual process. It starts with a small request ("can you include this?") and keeps growing until the project becomes unfeasible. The antidote is in the proposal: <strong class="text-teal-400">writing down whatâ€™s out of scope is just as important as writing down whatâ€™s in scope</strong>.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6"> <h4 class="font-bold text-teal-400 mb-4">âœ“ Well-defined scope</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Named deliverables with acceptance criteria</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Out of scope listed explicitly</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Documented change request process</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">âœ“</span><span>Both parties sign off on the understanding</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">âœ— Vague scope</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>"Help with AI" without specifying what</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Without out-of-scope items = anything can be requested</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Changes accepted verbally without being documented</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>A project with no defined end</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">ðŸ“Š</span> The out-of-scope rule</h3> <p class="text-neutral-300">Whenever the client asks for something that isnâ€™t in the proposal, you have two options: include it for free (and create the expectation that they can ask for anything) or treat it as a change request with separate pricing. The second option seems harderâ€”but itâ€™s what keeps the relationship healthy.</p> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">ðŸ—“ï¸ Phases and milestones â€” assessment, plan, execution</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Dividing the engagement into phases works for both sides: the client has checkpoints to assess whether to continue; you have natural opportunities to renew and expand. <strong class="text-teal-400">A phase completed successfully is the best way to sell the next phase.</strong></p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">ðŸ” Phase 1 â€” Assessment / diagnosis</h4> <p class="text-sm text-neutral-400 mb-3">~2 to 4 weeks Â· product: prioritization report</p> <p class="text-neutral-300 text-sm">Maps the current state, identifies opportunities, and prioritizes use cases. Small scope and affordable pricing reduce the client's perceived risk of hiring someone new.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">ðŸ—ºï¸ Phase 2 â€” Plan / roadmap</h4> <p class="text-sm text-neutral-400 mb-3">~2 to 3 weeks Â· product: roadmap + business case</p> <p class="text-neutral-300 text-sm">Turns the opportunities into an execution plan with phases, estimated ROI, and risks. Gives the client what they need to get internal budget approval.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">âš™ï¸ Phase 3 â€” Execution</h4> <p class="text-sm text-neutral-400 mb-3">~1 to 6 months Â· product: deployed and adopted solution</p> <p class="text-neutral-300 text-sm">Implements the prioritized use cases, tracking adoption and value metrics. The biggest project, made possible only because trust was built in the earlier phases.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Why the ladder works</h3> <p class="text-neutral-300">The client who completed the assessment with you has already paid to see you work. They have evidence of your method, not just a promise. Selling phase 2 to someone who approved phase 1 is infinitely easier than selling from scratch to a stranger.</p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">ðŸ¤ Expectations: what the client also needs to do</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">The consultant delivers better when the client does their part. <strong class="text-teal-400">Projects donâ€™t fail because the consultant is incompetentâ€”they often fail because the client wasnâ€™t available</strong>: took too long to validate, didnâ€™t provide access, stakeholders didnâ€™t attend critical meetings.</p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4">What to ask the client for in the proposal</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Access to data and systems</strong> â€” without this, the assessment is based on assumptions.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Stakeholder availability</strong> â€” at least 2h per week from someone with decision-making authority.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>On-time validations</strong> â€” a delay in the review delays delivery. Thatâ€™s on you too.</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">â€¢</span><span><strong>Sponsor designated</strong> â€” someone with authority who advocates for the project internally.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">âš ï¸</span> Warning sign</h3> <p class="text-neutral-300">If the client doesnâ€™t want to name a sponsor or canâ€™t guarantee 2h of availability per week, the project will stall. This needs to be resolved before signing, not after the first month.</p> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">ðŸ“ SOW and acceptance criteria</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">The Statement of Work (SOW) turns the proposal into an operational agreement. The acceptance criterion answers a simple question: <strong class="text-teal-400">how do both of you know the deliverable is ready?</strong> Without an objective answer to this question, the project never ends.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">Examples of objective acceptance criteria</h3> <ul class="space-y-2 text-neutral-300"> <li><strong>âœ“ Clear:</strong> "Report delivered and approved at a review meeting attended by the sponsor."</li> <li><strong>âœ“ Clear:</strong> "Model with â‰¥ 85% accuracy on the test set provided by the client."</li> <li><strong>âœ“ Clear:</strong> "Dashboard published with access for 5 users designated by the client."</li> <li class="mt-3"><strong>âœ— Vague:</strong> "Client satisfied with the result."</li> <li><strong>âœ— Vague:</strong> "Solution working as expected."</li> </ul> </div> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Objective</div><p class="text-sm text-neutral-400">measurable or verifiable</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Binary</div><p class="text-sm text-neutral-400">yes or no, not "more or less"</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Agreed</div><p class="text-sm text-neutral-400">the client signs before work begins</p></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-teal-400 font-bold mb-1">Finite</div><p class="text-sm text-neutral-400">there is a defined "done"</p></div> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">ðŸš© Signs of a project or client to turn down</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Turning down a project feels counterintuitiveâ€”it seems like losing money. In practice, the wrong projects cost more than they bring in: they drain energy, take up capacity that could go to good projects, and, if they end badly, send the market the wrong signal. <strong class="text-teal-400">Knowing how to say no is part of positioning.</strong></p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4">ðŸš© Red flags before signing</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Impossible scope</strong> â€” the promised outcome cannot be achieved with the available resources.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>No sponsor</strong> â€” no one internally has the authority or interest to lead the project.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Data unavailable or inaccessible</strong> â€” the project depends on data the client doesnâ€™t have or canâ€™t provide.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Client wants results without getting involved</strong> â€” â€œget everything ready for meâ€ without making time or decisions.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Price below the minimum</strong> â€” what the client is willing to pay doesnâ€™t cover the cost of the relationship.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âœ—</span><span><strong>Misalignment of values</strong> â€” you wouldn't be able to recommend the outcome the client wants to achieve.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> How to decline without damaging the relationship</h3> <p class="text-neutral-300">Be specific about why: "To deliver the result you expect, Iâ€™d need Xâ€”and you donâ€™t currently have that available. It wouldnâ€™t make sense to sign now." This keeps the door open for when the situation changesâ€”and positions you as honest, not as someone who lost interest.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">ðŸŽ’</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">The proposal starts with the outcome</strong><span class="text-neutral-400"> â€” hours are a consequence, not a starting point.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Out of scope is just as important as scope</strong><span class="text-neutral-400"> â€” it's where most conflicts arise.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Phases reduce perceived risk</strong><span class="text-neutral-400"> â€” and create natural opportunities to expand the relationship.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Objective acceptance criteria</strong><span class="text-neutral-400"> â€” without them, the project is never officially finished.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">âœ“</span><div><strong class="text-white">Knowing how to say no is positioning</strong><span class="text-neutral-400"> â€” bad projects cost more than not doing them.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-teal-400 mb-2">Next module:</h3> <p class="text-neutral-300">5.2 â€” Engagement pricing: pricing models, offer ladder, and how to charge for the assessment</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">â† Back to Track 5</a> <a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="modulo-5-2.html">Next Module â†’</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>AI Consultant Â· Module 5.1 Â· <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> Â· 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -399,7 +42,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

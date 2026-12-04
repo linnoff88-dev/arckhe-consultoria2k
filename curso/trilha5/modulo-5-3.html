@@ -1,453 +1,36 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 5.3 · Kit de entregáveis | Consultor de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento teal (T5) */
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .bg-teal-900\/20 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  </style>
-<link href="https://inematds.github.io/consultoria2k/curso/trilha5/modulo-5-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/modulo-5-3.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/modulo-5-3.html" hreflang="es" rel="alternate"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Planos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-teal-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-teal-400" href="index.html">Trilha 5</a><span>/</span>
-<span class="text-teal-400">Módulo 5.3</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧰 Kit de entregáveis do consultor</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Templates reutilizáveis que transformam cada projeto em base para o próximo. A diferença entre artesão e prática escalável está nos ativos que você constrói ao longo do caminho.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Prático</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Templates</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
-      O consultor artesão recria tudo do zero para cada cliente. O consultor com prática escalável entra no segundo projeto 30% mais rápido, no terceiro 50% mais, porque tem templates que funcionam. Cada entregável que você cria bem uma vez pode virar ativo para sempre.
-    </p>
-<!-- SVG: kit de 5 entregáveis como caixas empilháveis -->
-<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
-<svg aria-label="Kit de entregáveis do consultor: 5 documentos em sequência — questionário de readiness, mapa de oportunidades, roadmap, one-pager executivo e registro de risco. Cada um alimenta o seguinte." class="w-full h-auto" role="img" viewbox="0 0 820 220">
-<defs>
-<lineargradient id="m53-g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient>
-<filter height="160%" id="m53-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m53-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.10" r="1.3"></circle></pattern>
-<marker id="m53-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker>
-</defs>
-<rect fill="url(#m53-grid)" height="220" width="820" x="0" y="0"></rect>
-<!-- documento 1 -->
-<g filter="url(#m53-glow)">
-<rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="130" x="20" y="60"></rect>
-<line opacity="0.4" stroke="#2dd4bf" stroke-width="1" x1="35" x2="135" y1="92" y2="92"></line>
-<line opacity="0.3" stroke="#2dd4bf" stroke-width="1" x1="35" x2="120" y1="107" y2="107"></line>
-<line opacity="0.25" stroke="#2dd4bf" stroke-width="1" x1="35" x2="110" y1="122" y2="122"></line>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="85" y="78">Questionário</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="85" y="91">de Readiness</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="85" y="150">pré-reunião</text>
-<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="175" y1="110" y2="110"></line>
-<!-- documento 2 -->
-<rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="177" y="55"></rect>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="242" y="78">Mapa de</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="242" y="93">Oportunidades</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="242" y="155">+ matriz V×V</text>
-<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="307" x2="332" y1="110" y2="110"></line>
-<!-- documento 3 -->
-<rect fill="#0e1b26" height="124" rx="10" stroke="#38bdf8" stroke-width="2" width="130" x="334" y="48"></rect>
-<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="399" y="71">Roadmap</text>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="399" y="86">por ondas</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="399" y="160">+ business case</text>
-<line marker-end="url(#m53-ah)" stroke="#38bdf8" stroke-width="1.5" x1="464" x2="489" y1="110" y2="110"></line>
-<!-- documento 4 -->
-<rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="491" y="55"></rect>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="556" y="78">One-pager</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="556" y="93">Executivo</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="556" y="155">C-level aprova</text>
-<line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="621" x2="646" y1="110" y2="110"></line>
-<!-- documento 5 -->
-<g filter="url(#m53-glow)">
-<rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="140" x="648" y="60"></rect>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="718" y="83">Registro de</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="718" y="98">Risco + Gov.</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="718" y="150">blindar projeto</text>
-<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="198">cada documento é template reutilizável — primeiro cliente paga, os outros se beneficiam</text>
-</svg>
-<p class="text-center text-xs text-neutral-500 mt-2">Diagrama ilustrativo — sequência de entregáveis do kit de consultoria de IA.</p>
-</div>
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">📋 Questionário de readiness</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O questionário é o primeiro entregável — enviado antes da primeira reunião. Chegar informado não é só eficiência: <strong class="text-teal-400">é o primeiro sinal de que você é profissional</strong>. O cliente percebe imediatamente que não está conversando com alguém improvisando.</p>
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-teal-400 mb-4">O que o questionário cobre</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<p class="text-sm font-semibold text-neutral-300 mb-2">Dados e infraestrutura</p>
-<ul class="text-sm text-neutral-400 space-y-1">
-<li>• Quais sistemas usam (ERP, CRM, BI)?</li>
-<li>• Dados estão estruturados ou dispersos?</li>
-<li>• Histórico disponível? Quantos anos?</li>
-</ul>
-</div>
-<div>
-<p class="text-sm font-semibold text-neutral-300 mb-2">Processos e dores</p>
-<ul class="text-sm text-neutral-400 space-y-1">
-<li>• Qual processo consome mais tempo?</li>
-<li>• Onde os erros custam mais?</li>
-<li>• Já tentaram IA antes? O que aconteceu?</li>
-</ul>
-</div>
-<div>
-<p class="text-sm font-semibold text-neutral-300 mb-2">Cultura e prontidão</p>
-<ul class="text-sm text-neutral-400 space-y-1">
-<li>• Time já usa alguma ferramenta de IA?</li>
-<li>• Há resistência interna à mudança?</li>
-<li>• Quem são os decision makers?</li>
-</ul>
-</div>
-<div>
-<p class="text-sm font-semibold text-neutral-300 mb-2">Expectativas</p>
-<ul class="text-sm text-neutral-400 space-y-1">
-<li>• Qual resultado ideal em 6 meses?</li>
-<li>• Qual o orçamento disponível?</li>
-<li>• Qual o prazo mais crítico?</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3">💡 Regra de ouro do questionário</h3>
-<p class="text-neutral-300">Máximo 15 perguntas, respostas em 20 minutos. Se for mais longo, o cliente procrastina e você perde o momentum. Perguntas abertas para descoberta, fechadas para qualificação rápida.</p>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🗺️ Mapa de oportunidades + matriz valor×viabilidade</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O mapa lista todos os casos de uso potenciais de IA identificados na descoberta. A matriz posiciona cada um em dois eixos: <strong class="text-teal-400">valor para o negócio × viabilidade técnica</strong>. O quadrante certo é onde você começa.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h4 class="font-semibold text-white mb-4">Os 4 quadrantes</h4>
-<div class="space-y-3">
-<div class="flex items-start space-x-3">
-<span class="text-teal-400 font-bold flex-shrink-0">Q1</span>
-<div>
-<p class="font-medium text-sm text-teal-400">Alto valor + Alta viabilidade</p>
-<p class="text-xs text-neutral-400">→ Começa aqui. Quick wins.</p>
-</div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-neutral-400 font-bold flex-shrink-0">Q2</span>
-<div>
-<p class="font-medium text-sm text-neutral-300">Alto valor + Baixa viabilidade</p>
-<p class="text-xs text-neutral-400">→ Projetos de médio/longo prazo</p>
-</div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-neutral-400 font-bold flex-shrink-0">Q3</span>
-<div>
-<p class="font-medium text-sm text-neutral-300">Baixo valor + Alta viabilidade</p>
-<p class="text-xs text-neutral-400">→ Só se sobrar capacidade</p>
-</div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-red-400 font-bold flex-shrink-0">Q4</span>
-<div>
-<p class="font-medium text-sm text-red-400">Baixo valor + Baixa viabilidade</p>
-<p class="text-xs text-neutral-400">→ Não faça. Nem planeje.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
-<h4 class="font-semibold text-teal-400 mb-4">Por que a matriz funciona</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Torna objetiva uma decisão que muitas vezes é política</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Facilita alinhamento entre áreas com interesses diferentes</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Documenta a lógica da priorização — protege você e o cliente</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>É visual — qualquer executivo entende em 30 segundos</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🌊 Roadmap por ondas + business case 1 página</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O roadmap transforma o mapa de oportunidades em um plano de execução com janelas de tempo. O business case de uma página traduz cada onda para a linguagem de quem aprova orçamento. <strong class="text-teal-400">Executivos aprovam projetos que cabem em uma folha.</strong></p>
-<div class="space-y-4 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">🌊 Onda 1 — 90 dias</h4>
-<p class="text-neutral-300 text-sm">Casos de uso Q1 da matriz: alto valor, alta viabilidade. Entrega resultado visível rápido e constrói momentum interno.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">🌊 Onda 2 — 6 meses</h4>
-<p class="text-neutral-300 text-sm">Casos de maior complexidade ou que dependem da infraestrutura da onda 1. Plantar fundação enquanto colhe resultado da primeira onda.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">🌊 Onda 3 — 12 meses</h4>
-<p class="text-neutral-300 text-sm">Visão de longo prazo. Projetos que precisam de maturidade cultural e dado acumulado. Ancora a ambição sem comprometer com prazos impossíveis.</p>
-</div>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">📊 Estrutura do business case de 1 página</h3>
-<div class="grid grid-cols-2 gap-4 text-sm">
-<div><span class="text-blue-400 font-semibold">Problema:</span><p class="text-neutral-400 mt-1">o que está custando ou bloqueando</p></div>
-<div><span class="text-blue-400 font-semibold">Solução:</span><p class="text-neutral-400 mt-1">o que vai mudar com IA</p></div>
-<div><span class="text-blue-400 font-semibold">ROI estimado:</span><p class="text-neutral-400 mt-1">economia, receita ou risco evitado</p></div>
-<div><span class="text-blue-400 font-semibold">Prazo de payback:</span><p class="text-neutral-400 mt-1">quantos meses para se pagar</p></div>
-<div><span class="text-blue-400 font-semibold">Riscos:</span><p class="text-neutral-400 mt-1">o que pode dar errado e mitigação</p></div>
-<div><span class="text-blue-400 font-semibold">Próximo passo:</span><p class="text-neutral-400 mt-1">o que precisa de aprovação agora</p></div>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">📊 One-pager executivo</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O one-pager é o documento que viaja sem você — é enviado para o CEO antes de uma reunião, circula entre VPs, chega ao board. <strong class="text-teal-400">Precisa ser legível por alguém que lê no celular entre duas reuniões.</strong></p>
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-teal-400 mb-4">Template do one-pager executivo</h3>
-<div class="space-y-4">
-<div class="bg-dark-800/60 rounded-lg p-4">
-<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Situação atual</p>
-<p class="text-sm text-neutral-300">O que está acontecendo hoje — números concretos quando possível.</p>
-</div>
-<div class="bg-dark-800/60 rounded-lg p-4">
-<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Oportunidade</p>
-<p class="text-sm text-neutral-300">O que é possível mudar com IA — resultado esperado em linguagem de negócio.</p>
-</div>
-<div class="bg-dark-800/60 rounded-lg p-4">
-<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Abordagem</p>
-<p class="text-sm text-neutral-300">Como vai ser feito — fases, prazo, responsáveis. Máximo 5 linhas.</p>
-</div>
-<div class="bg-dark-800/60 rounded-lg p-4">
-<p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">ROI + próximo passo</p>
-<p class="text-sm text-neutral-300">O retorno esperado e a decisão que precisa ser tomada agora.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3">💡 Teste do one-pager</h3>
-<p class="text-neutral-300">Leia em voz alta. Deve levar menos de 2 minutos. Se demorar mais, está longo demais. O executivo lê entre reuniões — se não couber no ritmo dele, não vai ser lido.</p>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🛡️ Registro de risco e nota de governança</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Projetos de IA têm riscos específicos que consultores de outras áreas muitas vezes ignoram: <strong class="text-teal-400">viés algorítmico, privacidade de dados, falhas silenciosas, deriva de modelo</strong>. Documentar antes é mais profissional e mais barato que remediar depois.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h4 class="font-semibold text-white mb-4">📋 Registro de risco (5 colunas)</h4>
-<div class="space-y-2 text-sm">
-<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Risco</span><span class="text-neutral-400">descrição do que pode acontecer</span></div>
-<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Prob.</span><span class="text-neutral-400">baixa / média / alta</span></div>
-<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Impacto</span><span class="text-neutral-400">baixo / médio / alto</span></div>
-<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Mitigação</span><span class="text-neutral-400">o que fazer para reduzir</span></div>
-<div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Dono</span><span class="text-neutral-400">quem monitora</span></div>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h4 class="font-semibold text-white mb-4">⚖️ Nota de governança (3 seções)</h4>
-<div class="space-y-2 text-sm">
-<div><span class="text-teal-400 font-semibold">Quem decide:</span><span class="text-neutral-400 ml-2">sponsor, comitê, ou consultor?</span></div>
-<div><span class="text-teal-400 font-semibold">Quem executa:</span><span class="text-neutral-400 ml-2">time interno, consultor, parceiro?</span></div>
-<div><span class="text-teal-400 font-semibold">Como escalar:</span><span class="text-neutral-400 ml-2">se algo der errado, quem chama?</span></div>
-</div>
-</div>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Riscos específicos de IA que todo consultor deve mapear</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Viés de dados:</strong> modelo treinado em dados históricos que refletem práticas injustas</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Falha silenciosa:</strong> modelo que degradou e ninguém percebeu</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Dependência de fornecedor:</strong> API que muda preço ou política sem aviso</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Privacidade:</strong> dados de clientes usados para treinar modelos sem consentimento</span></li>
-</ul>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">♻️ Produtizar e reusar entregáveis</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A diferença entre artesão e prática escalável não é talento — é ativos. <strong class="text-teal-400">Cada entregável customizado para um cliente é um template em potencial</strong>. O primeiro projeto financia a criação; todos os outros se beneficiam.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
-<h4 class="font-bold text-teal-400 mb-4">✓ Prática com ativos</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Cada projeto melhora o template existente</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Onboarding de novo cliente: 30% mais rápido</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Consistência entre entregas (menos erro)</span></li>
-<li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Pode terceirizar partes com instrução clara</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Prática sem ativos</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Começa do zero em todo novo cliente</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Qualidade varia por cansaço e contexto</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não consegue delegar — sabe só na cabeça</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Horas aumentam com a quantidade de clientes</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3">💡 Como começar a produtizar hoje</h3>
-<p class="text-neutral-300">Ao terminar um projeto, abra cada entregável e remova os dados específicos do cliente. O que sobra é o template. Adicione comentários explicando a lógica de cada seção. Em 6 projetos você terá um kit completo que funciona como vantagem competitiva real.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Questionário de readiness</strong><span class="text-neutral-400"> — chega informado antes da reunião, demonstra profissionalismo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Matriz valor×viabilidade</strong><span class="text-neutral-400"> — priorização objetiva e visual que alinha equipes.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Roadmap por ondas + business case</strong><span class="text-neutral-400"> — plano sequencial com ROI que executivos aprovam.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">One-pager executivo</strong><span class="text-neutral-400"> — viaja sem você, lido em 2 minutos, decisão facilitada.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Registro de risco</strong><span class="text-neutral-400"> — documenta riscos antes, blinda consultor e cliente.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Produtizar é a alavanca</strong><span class="text-neutral-400"> — primeiro cliente financia o template, todos os outros se beneficiam.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-teal-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">5.4 — Adoção, change management e escalar a prática: o gargalo real não é tecnologia, é gente</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-2.html">← Módulo Anterior</a>
-<a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="modulo-5-4.html">Próximo Módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Consultor de IA · Módulo 5.3 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> · 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 5.3 · Kit de entregáveis | Consultor de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#92400e}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.09)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#a16207}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#0369a1}html:not(.dark) .text-yellow-400{color:#a16207}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-teal-900\/20{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-sky-300:hover{color:#0284c7}html:not(.dark) .hover\:text-yellow-300:hover{color:#854d0e}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://inematds.github.io/consultoria2k/curso/trilha5/modulo-5-3.html" hreflang="pt-BR" rel="alternate"><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/modulo-5-3.html" hreflang="en" rel="alternate"><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/modulo-5-3.html" hreflang="es" rel="alternate"></head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">PT</a><a href="../../en/curso/trilha5/modulo-5-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Planos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-teal-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-teal-400" href="index.html">Trilha 5</a><span>/</span> <span class="text-teal-400">Módulo 5.3</span> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧰 Kit de entregáveis do consultor</h1> <p class="text-lg text-neutral-400 max-w-3xl">Templates reutilizáveis que transformam cada projeto em base para o próximo. A diferença entre artesão e prática escalável está nos ativos que você constrói ao longo do caminho.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Prático</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Templates</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <p class="text-neutral-300 mb-8 leading-relaxed text-lg"> O consultor artesão recria tudo do zero para cada cliente. O consultor com prática escalável entra no segundo projeto 30% mais rápido, no terceiro 50% mais, porque tem templates que funcionam. Cada entregável que você cria bem uma vez pode virar ativo para sempre. </p> <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden"> <svg aria-label="Kit de entregáveis do consultor: 5 documentos em sequência — questionário de readiness, mapa de oportunidades, roadmap, one-pager executivo e registro de risco. Cada um alimenta o seguinte." class="w-full h-auto" role="img" viewbox="0 0 820 220"> <defs> <lineargradient id="m53-g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient> <filter height="160%" id="m53-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m53-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.10" r="1.3"></circle></pattern> <marker id="m53-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#2dd4bf"></path></marker> </defs> <rect fill="url(#m53-grid)" height="220" width="820" x="0" y="0"></rect> <g filter="url(#m53-glow)"> <rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="130" x="20" y="60"></rect> <line opacity="0.4" stroke="#2dd4bf" stroke-width="1" x1="35" x2="135" y1="92" y2="92"></line> <line opacity="0.3" stroke="#2dd4bf" stroke-width="1" x1="35" x2="120" y1="107" y2="107"></line> <line opacity="0.25" stroke="#2dd4bf" stroke-width="1" x1="35" x2="110" y1="122" y2="122"></line> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="85" y="78">Questionário</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="85" y="91">de Readiness</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="85" y="150">pré-reunião</text> <line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="175" y1="110" y2="110"></line> <rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="177" y="55"></rect> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="242" y="78">Mapa de</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="242" y="93">Oportunidades</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="242" y="155">+ matriz V×V</text> <line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="307" x2="332" y1="110" y2="110"></line> <rect fill="#0e1b26" height="124" rx="10" stroke="#697B93" stroke-width="2" width="130" x="334" y="48"></rect> <text fill="#697B93" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="399" y="71">Roadmap</text> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="399" y="86">por ondas</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="399" y="160">+ business case</text> <line marker-end="url(#m53-ah)" stroke="#697B93" stroke-width="1.5" x1="464" x2="489" y1="110" y2="110"></line> <rect fill="#0c1f1c" height="110" opacity="0.9" rx="10" stroke="#2dd4bf" stroke-width="2" width="130" x="491" y="55"></rect> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="556" y="78">One-pager</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="556" y="93">Executivo</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="556" y="155">C-level aprova</text> <line marker-end="url(#m53-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="621" x2="646" y1="110" y2="110"></line> <g filter="url(#m53-glow)"> <rect fill="#0c1f1c" height="100" rx="10" stroke="url(#m53-g1)" stroke-width="2" width="140" x="648" y="60"></rect> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" x="718" y="83">Registro de</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="718" y="98">Risco + Gov.</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="718" y="150">blindar projeto</text> <text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="198">cada documento é template reutilizável — primeiro cliente paga, os outros se beneficiam</text> </svg> <p class="text-center text-xs text-neutral-500 mt-2">Diagrama ilustrativo — sequência de entregáveis do kit de consultoria de IA.</p> </div> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📋 Questionário de readiness</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O questionário é o primeiro entregável — enviado antes da primeira reunião. Chegar informado não é só eficiência: <strong class="text-teal-400">é o primeiro sinal de que você é profissional</strong>. O cliente percebe imediatamente que não está conversando com alguém improvisando.</p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4">O que o questionário cobre</h3> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div> <p class="text-sm font-semibold text-neutral-300 mb-2">Dados e infraestrutura</p> <ul class="text-sm text-neutral-400 space-y-1"> <li>• Quais sistemas usam (ERP, CRM, BI)?</li> <li>• Dados estão estruturados ou dispersos?</li> <li>• Histórico disponível? Quantos anos?</li> </ul> </div> <div> <p class="text-sm font-semibold text-neutral-300 mb-2">Processos e dores</p> <ul class="text-sm text-neutral-400 space-y-1"> <li>• Qual processo consome mais tempo?</li> <li>• Onde os erros custam mais?</li> <li>• Já tentaram IA antes? O que aconteceu?</li> </ul> </div> <div> <p class="text-sm font-semibold text-neutral-300 mb-2">Cultura e prontidão</p> <ul class="text-sm text-neutral-400 space-y-1"> <li>• Time já usa alguma ferramenta de IA?</li> <li>• Há resistência interna à mudança?</li> <li>• Quem são os decision makers?</li> </ul> </div> <div> <p class="text-sm font-semibold text-neutral-300 mb-2">Expectativas</p> <ul class="text-sm text-neutral-400 space-y-1"> <li>• Qual resultado ideal em 6 meses?</li> <li>• Qual o orçamento disponível?</li> <li>• Qual o prazo mais crítico?</li> </ul> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Regra de ouro do questionário</h3> <p class="text-neutral-300">Máximo 15 perguntas, respostas em 20 minutos. Se for mais longo, o cliente procrastina e você perde o momentum. Perguntas abertas para descoberta, fechadas para qualificação rápida.</p> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🗺️ Mapa de oportunidades + matriz valor×viabilidade</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O mapa lista todos os casos de uso potenciais de IA identificados na descoberta. A matriz posiciona cada um em dois eixos: <strong class="text-teal-400">valor para o negócio × viabilidade técnica</strong>. O quadrante certo é onde você começa.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-white mb-4">Os 4 quadrantes</h4> <div class="space-y-3"> <div class="flex items-start space-x-3"> <span class="text-teal-400 font-bold flex-shrink-0">Q1</span> <div> <p class="font-medium text-sm text-teal-400">Alto valor + Alta viabilidade</p> <p class="text-xs text-neutral-400">→ Começa aqui. Quick wins.</p> </div> </div> <div class="flex items-start space-x-3"> <span class="text-neutral-400 font-bold flex-shrink-0">Q2</span> <div> <p class="font-medium text-sm text-neutral-300">Alto valor + Baixa viabilidade</p> <p class="text-xs text-neutral-400">→ Projetos de médio/longo prazo</p> </div> </div> <div class="flex items-start space-x-3"> <span class="text-neutral-400 font-bold flex-shrink-0">Q3</span> <div> <p class="font-medium text-sm text-neutral-300">Baixo valor + Alta viabilidade</p> <p class="text-xs text-neutral-400">→ Só se sobrar capacidade</p> </div> </div> <div class="flex items-start space-x-3"> <span class="text-red-400 font-bold flex-shrink-0">Q4</span> <div> <p class="font-medium text-sm text-red-400">Baixo valor + Baixa viabilidade</p> <p class="text-xs text-neutral-400">→ Não faça. Nem planeje.</p> </div> </div> </div> </div> <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6"> <h4 class="font-semibold text-teal-400 mb-4">Por que a matriz funciona</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Torna objetiva uma decisão que muitas vezes é política</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Facilita alinhamento entre áreas com interesses diferentes</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>Documenta a lógica da priorização — protege você e o cliente</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>É visual — qualquer executivo entende em 30 segundos</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🌊 Roadmap por ondas + business case 1 página</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O roadmap transforma o mapa de oportunidades em um plano de execução com janelas de tempo. O business case de uma página traduz cada onda para a linguagem de quem aprova orçamento. <strong class="text-teal-400">Executivos aprovam projetos que cabem em uma folha.</strong></p> <div class="space-y-4 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">🌊 Onda 1 — 90 dias</h4> <p class="text-neutral-300 text-sm">Casos de uso Q1 da matriz: alto valor, alta viabilidade. Entrega resultado visível rápido e constrói momentum interno.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">🌊 Onda 2 — 6 meses</h4> <p class="text-neutral-300 text-sm">Casos de maior complexidade ou que dependem da infraestrutura da onda 1. Plantar fundação enquanto colhe resultado da primeira onda.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center"><span class="text-teal-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">🌊 Onda 3 — 12 meses</h4> <p class="text-neutral-300 text-sm">Visão de longo prazo. Projetos que precisam de maturidade cultural e dado acumulado. Ancora a ambição sem comprometer com prazos impossíveis.</p> </div> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">📊 Estrutura do business case de 1 página</h3> <div class="grid grid-cols-2 gap-4 text-sm"> <div><span class="text-blue-400 font-semibold">Problema:</span><p class="text-neutral-400 mt-1">o que está custando ou bloqueando</p></div> <div><span class="text-blue-400 font-semibold">Solução:</span><p class="text-neutral-400 mt-1">o que vai mudar com IA</p></div> <div><span class="text-blue-400 font-semibold">ROI estimado:</span><p class="text-neutral-400 mt-1">economia, receita ou risco evitado</p></div> <div><span class="text-blue-400 font-semibold">Prazo de payback:</span><p class="text-neutral-400 mt-1">quantos meses para se pagar</p></div> <div><span class="text-blue-400 font-semibold">Riscos:</span><p class="text-neutral-400 mt-1">o que pode dar errado e mitigação</p></div> <div><span class="text-blue-400 font-semibold">Próximo passo:</span><p class="text-neutral-400 mt-1">o que precisa de aprovação agora</p></div> </div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">📊 One-pager executivo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O one-pager é o documento que viaja sem você — é enviado para o CEO antes de uma reunião, circula entre VPs, chega ao board. <strong class="text-teal-400">Precisa ser legível por alguém que lê no celular entre duas reuniões.</strong></p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4">Template do one-pager executivo</h3> <div class="space-y-4"> <div class="bg-dark-800/60 rounded-lg p-4"> <p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Situação atual</p> <p class="text-sm text-neutral-300">O que está acontecendo hoje — números concretos quando possível.</p> </div> <div class="bg-dark-800/60 rounded-lg p-4"> <p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Oportunidade</p> <p class="text-sm text-neutral-300">O que é possível mudar com IA — resultado esperado em linguagem de negócio.</p> </div> <div class="bg-dark-800/60 rounded-lg p-4"> <p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">Abordagem</p> <p class="text-sm text-neutral-300">Como vai ser feito — fases, prazo, responsáveis. Máximo 5 linhas.</p> </div> <div class="bg-dark-800/60 rounded-lg p-4"> <p class="text-xs text-teal-400 font-semibold uppercase tracking-wide mb-1">ROI + próximo passo</p> <p class="text-sm text-neutral-300">O retorno esperado e a decisão que precisa ser tomada agora.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Teste do one-pager</h3> <p class="text-neutral-300">Leia em voz alta. Deve levar menos de 2 minutos. Se demorar mais, está longo demais. O executivo lê entre reuniões — se não couber no ritmo dele, não vai ser lido.</p> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🛡️ Registro de risco e nota de governança</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Projetos de IA têm riscos específicos que consultores de outras áreas muitas vezes ignoram: <strong class="text-teal-400">viés algorítmico, privacidade de dados, falhas silenciosas, deriva de modelo</strong>. Documentar antes é mais profissional e mais barato que remediar depois.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-white mb-4">📋 Registro de risco (5 colunas)</h4> <div class="space-y-2 text-sm"> <div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Risco</span><span class="text-neutral-400">descrição do que pode acontecer</span></div> <div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Prob.</span><span class="text-neutral-400">baixa / média / alta</span></div> <div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Impacto</span><span class="text-neutral-400">baixo / médio / alto</span></div> <div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Mitigação</span><span class="text-neutral-400">o que fazer para reduzir</span></div> <div class="flex space-x-2"><span class="text-teal-400 font-semibold w-24 flex-shrink-0">Dono</span><span class="text-neutral-400">quem monitora</span></div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-white mb-4">⚖️ Nota de governança (3 seções)</h4> <div class="space-y-2 text-sm"> <div><span class="text-teal-400 font-semibold">Quem decide:</span><span class="text-neutral-400 ml-2">sponsor, comitê, ou consultor?</span></div> <div><span class="text-teal-400 font-semibold">Quem executa:</span><span class="text-neutral-400 ml-2">time interno, consultor, parceiro?</span></div> <div><span class="text-teal-400 font-semibold">Como escalar:</span><span class="text-neutral-400 ml-2">se algo der errado, quem chama?</span></div> </div> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Riscos específicos de IA que todo consultor deve mapear</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Viés de dados:</strong> modelo treinado em dados históricos que refletem práticas injustas</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Falha silenciosa:</strong> modelo que degradou e ninguém percebeu</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Dependência de fornecedor:</strong> API que muda preço ou política sem aviso</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">•</span><span><strong>Privacidade:</strong> dados de clientes usados para treinar modelos sem consentimento</span></li> </ul> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">♻️ Produtizar e reusar entregáveis</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">A diferença entre artesão e prática escalável não é talento — é ativos. <strong class="text-teal-400">Cada entregável customizado para um cliente é um template em potencial</strong>. O primeiro projeto financia a criação; todos os outros se beneficiam.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6"> <h4 class="font-bold text-teal-400 mb-4">✓ Prática com ativos</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Cada projeto melhora o template existente</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Onboarding de novo cliente: 30% mais rápido</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Consistência entre entregas (menos erro)</span></li> <li class="flex items-start space-x-2"><span class="text-teal-400">✓</span><span>Pode terceirizar partes com instrução clara</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Prática sem ativos</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Começa do zero em todo novo cliente</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Qualidade varia por cansaço e contexto</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não consegue delegar — sabe só na cabeça</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Horas aumentam com a quantidade de clientes</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Como começar a produtizar hoje</h3> <p class="text-neutral-300">Ao terminar um projeto, abra cada entregável e remova os dados específicos do cliente. O que sobra é o template. Adicione comentários explicando a lógica de cada seção. Em 6 projetos você terá um kit completo que funciona como vantagem competitiva real.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Questionário de readiness</strong><span class="text-neutral-400"> — chega informado antes da reunião, demonstra profissionalismo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Matriz valor×viabilidade</strong><span class="text-neutral-400"> — priorização objetiva e visual que alinha equipes.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Roadmap por ondas + business case</strong><span class="text-neutral-400"> — plano sequencial com ROI que executivos aprovam.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">One-pager executivo</strong><span class="text-neutral-400"> — viaja sem você, lido em 2 minutos, decisão facilitada.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Registro de risco</strong><span class="text-neutral-400"> — documenta riscos antes, blinda consultor e cliente.</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Produtizar é a alavanca</strong><span class="text-neutral-400"> — primeiro cliente financia o template, todos os outros se beneficiam.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-teal-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">5.4 — Adoção, change management e escalar a prática: o gargalo real não é tecnologia, é gente</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-5-2.html">← Módulo Anterior</a> <a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="modulo-5-4.html">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Consultor de IA · Módulo 5.3 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">Arckhé.CLUB</a> · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -459,7 +42,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

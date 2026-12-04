@@ -1,589 +1,36 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Track 5 · Delivery &amp; Business | AI Consultant</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    .modal.hidden { display: none; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento teal (T5) */
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13,148,136,0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13,148,136,0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13,148,136,0.2); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-teal-400 { color: #0d9488; }
-    /* hover das outras trilhas no nav */
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    @keyframes t5-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .t5-a { animation: t5-pulse 2.8s ease-in-out infinite; }
-      .t5-a:nth-child(2){animation-delay:.4s} .t5-a:nth-child(3){animation-delay:.8s} .t5-a:nth-child(4){animation-delay:1.2s}
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </style>
-<link href="https://inematds.github.io/consultoria2k/curso/trilha5/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/" hreflang="es" rel="alternate"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha5/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<header class="relative overflow-hidden bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">TRACK 5</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🤝 Consulting Delivery &amp; Business</h1>
-<p class="text-lg text-neutral-400 max-w-3xl mb-8">Proposals, pricing, deliverables, and adoption. The path that turns a diagnosis into a contract, a contract into results, and results into a long-term relationship. Trust is the asset—everything here helps build it.</p>
-<!-- HERO SVG: escada de ofertas assessment → plano → execução → relacionamento -->
-<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden">
-<svg aria-label="Consultant’s offer ladder: paid assessment on the first step, plan on the second, execution on the third, and a long-term relationship at the top. Each step builds trust and prepares for the next." class="w-full h-auto" role="img" viewbox="0 0 760 260">
-<defs>
-<lineargradient id="t5-step" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient>
-<lineargradient id="t5-cyan" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#38bdf8"></stop><stop offset="1" stop-color="#0ea5e9"></stop></lineargradient>
-<filter height="180%" id="t5-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="t5-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="t5-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#2dd4bf"></path></marker>
-</defs>
-<rect fill="url(#t5-grid)" height="260" width="760" x="0" y="0"></rect>
-<!-- degrau 1: assessment -->
-<g class="t5-a" filter="url(#t5-glow)">
-<rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="60" y="180"></rect>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="130" y="207">Assessment</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="130" y="224">paid · low risk</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="130" y="240">builds trust</text>
-<!-- degrau 2: plano -->
-<g class="t5-a" filter="url(#t5-glow)">
-<rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="220" y="140"></rect>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="290" y="167">Plan / Roadmap</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="290" y="184">by project · clarity</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="290" y="200">fixed scope</text>
-<!-- degrau 3: execução -->
-<g class="t5-a" filter="url(#t5-glow)">
-<rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="380" y="100"></rect>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="450" y="127">Execution</text>
-<text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="450" y="144">package or retainer</text>
-<text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="450" y="160">measured result</text>
-<!-- degrau 4: relacionamento -->
-<g class="t5-a" filter="url(#t5-glow)">
-<rect fill="#0e1b26" height="60" rx="10" stroke="url(#t5-cyan)" stroke-width="2" width="150" x="540" y="56"></rect>
-</g>
-<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="615" y="83">Relationship</text>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="615" y="100">retainer / partner</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="615" y="116">from project to asset</text>
-<!-- setas conectando degraus -->
-<line marker-end="url(#t5-ah)" opacity="0.7" stroke="#2dd4bf" stroke-width="2" x1="200" x2="220" y1="205" y2="185"></line>
-<line marker-end="url(#t5-ah)" opacity="0.7" stroke="#2dd4bf" stroke-width="2" x1="360" x2="380" y1="165" y2="145"></line>
-<line marker-end="url(#t5-ah)" opacity="0.7" stroke="#38bdf8" stroke-width="2" x1="520" x2="540" y1="125" y2="105"></line>
-<!-- label confiança -->
-<text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11.5" x="80" y="30">trust grows with each delivery →</text>
-</svg>
-</div>
-<div class="grid grid-cols-4 gap-4 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">4</div><div class="text-xs text-neutral-400">Modules</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">24</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~3h</div><div class="text-xs text-neutral-400">Duration</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Business</div><div class="text-xs text-neutral-400">Level</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- MAPA DA TRILHA -->
-<section class="mb-12">
-<h2 class="text-2xl font-bold mb-6">Learning path map</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-1">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.1</span><span class="text-xs text-neutral-500">~45 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📄 Scope &amp; SOW</h3>
-<p class="text-xs text-neutral-400">The proposal sells outcomes, not hours</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-2">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.2</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">💵 Pricing</h3>
-<p class="text-xs text-neutral-400">Price is anchored to impact, not effort</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-3">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.3</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🧰 Deliverables kit</h3>
-<p class="text-xs text-neutral-400">Reusable templates = speed</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-4">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.4</span><span class="text-xs text-neutral-500">~45 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📈 Adoption &amp; Scale</h3>
-<p class="text-xs text-neutral-400">The bottleneck is people, not technology</p>
-</a>
-</div>
-</section>
-<h2 class="text-2xl font-bold mb-6">Detailed content</h2>
-<!-- MÓDULO 5.1 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-1">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.1</span><span class="text-xs text-neutral-500">~45 min</span></div>
-<h3 class="text-2xl font-bold mb-2">📄 Scope and Proposal: SOW and Expectations</h3>
-<p class="text-neutral-400 text-sm">A proposal that sells outcomes, not hours. How to define scope, deliverables, out-of-scope items, milestones, and acceptance criteria—and when to decline the project.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🧾</span>
-<div><span class="font-medium">Anatomy of a proposal that sells results</span><span class="text-neutral-500 text-sm ml-2">- not hours, not features</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">An effective proposal starts with the outcome the client wants — lower costs, more revenue, less risk — and only then describes how you’ll get there. It doesn’t start with hours or activities.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A proposal based on hours puts consultant and client in a cost game; a proposal based on outcomes puts them on the same side of the table.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Results first; hours are a consequence; the proposal is an alignment document, not a quote.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🎯</span>
-<div><span class="font-medium">Scope, deliverables, and out of scope</span><span class="text-neutral-500 text-sm ml-2">- avoid scope creep</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Scope is what you deliver; out of scope is what you explicitly don’t deliver. Both sections need to be in the proposal—out of scope is where most conflicts begin.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Silent scope creep is the biggest enemy of profitability. Clear boundaries protect you and the client.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A written scope protects you; explicitly define what’s out of scope; scope changes = new negotiation.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🗓️</span>
-<div><span class="font-medium">Phases and milestones — assessment, plan, execution</span><span class="text-neutral-500 text-sm ml-2">- progress visibility</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Dividing the engagement into phases with clear milestones creates natural checkpoints where the client and consultant assess whether continuing makes sense — and creates opportunities to expand the scope.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Phases reduce the client’s perceived risk, make project approval easier, and create opportunities to renew the relationship.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Assessment → plan → execution; milestones create visibility; a checkpoint is an opportunity to expand.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">🤝</span>
-<div><span class="font-medium">Expectations: what the client also needs to do</span><span class="text-neutral-500 text-sm ml-2">- responsibilities on both sides</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The proposal should list what the client needs to provide: data access, stakeholder participation, validation meetings, and timely decisions. The consultant delivers better when the client does their part.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Projects fail when the client disappears. Making client expectations clear upfront prevents delays and conflict.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Shared responsibilities; the client as an active partner; prerequisites listed in the proposal.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">📐</span>
-<div><span class="font-medium">SOW and acceptance criteria</span><span class="text-neutral-500 text-sm ml-2">- what “done” means</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The Statement of Work (SOW) formalizes what will be delivered, when, and how it will be accepted. Acceptance criteria are objective: “report approved at a review meeting” is clearer than “client satisfied.”</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without objective criteria, the project never ends—the client always has "one more thing." The SOW sets a clear endpoint.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">SOW as a lightweight contract; objective acceptance criteria; "done" has a written definition.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🚩</span>
-<div><span class="font-medium">Signs of a project or client to turn down</span><span class="text-neutral-500 text-sm ml-2">- when to say no</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">An impossible scope, an absent sponsor, a client who wants results without involvement, or a price that doesn’t cover the cost of the relationship are signs that turning down the project protects your reputation and energy.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Bad projects cost more than the money they bring in: they drain energy, send the wrong signals to the market, and block good projects.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Client red flags; hidden costs of a bad project; saying no also builds your reputation.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-1')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-1.html">View Full</a>
-</div>
-</div>
-<!-- MÓDULO 5.2 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-2">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.2</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="text-2xl font-bold mb-2">💵 Engagement Pricing</h3>
-<p class="text-neutral-400 text-sm">Pricing models, offer ladder, and how to charge for the assessment. Pricing anchored to impact, not effort — and turning the conversation from cost to value.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">⏱️</span>
-<div><span class="font-medium">Hourly pricing — when it makes sense and when it limits you</span><span class="text-neutral-500 text-sm ml-2">- the efficiency trap</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Hourly pricing is easy to calculate, but it penalizes consultants who get faster and more efficient. The better you get, the less you earn — the logic is backwards.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recognizing the natural ceiling of the hourly model motivates you to seek models that decouple income from hours worked.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Hourly cap; efficiency penalty; hourly billing makes sense for projects with undefined scope or ad hoc support.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">📦</span>
-<div><span class="font-medium">By project/package — predictability for both sides</span><span class="text-neutral-500 text-sm ml-2">- fixed scope, fixed price</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Fixed-scope package with a fixed price. The client knows what they pay; you know what you deliver. When you become more efficient, profits rise without needing to renegotiate.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the most common model for assessments and diagnostics—and the first step toward decoupling time from income.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Mutual predictability; fixed scope required; productivity becomes profit.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🔁</span>
-<div><span class="font-medium">Retainer/subscription—recurring revenue</span><span class="text-neutral-500 text-sm ml-2">- predictability and relationships</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A retainer is a fixed monthly fee for the consultant’s availability and ongoing attention. It creates predictable revenue, an ongoing relationship, and makes it easier to expand the scope over time.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recurring revenue is the long-term goal: you stop starting from scratch every month and have a foundation for planning your practice.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Availability, not hours; ongoing engagement; a foundation for natural scope expansion.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">💎</span>
-<div><span class="font-medium">Value-based pricing — anchoring on impact</span><span class="text-neutral-500 text-sm ml-2">- not based on effort</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The price is based on the value generated for the client, not the time spent. If you identify R$500k in savings, charging R$50k for that is reasonable — regardless of how many hours it took.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the model that best aligns incentives: you want the client to succeed because that’s what justifies the price.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Price × impact; ROI anchoring; requires a solid diagnostic to quantify value.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🪜</span>
-<div><span class="font-medium">Offer ladder: assessment → plan → execution</span><span class="text-neutral-500 text-sm ml-2">- natural progression</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Each step on the ladder solves a different problem and prepares the next engagement. The assessment diagnoses; the plan prioritizes; the execution delivers. It’s a natural progression of trust.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The ladder turns the first small contract into a gateway to larger contracts—without having to sell complex projects right away.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Start with low risk; build trust; each deliverable sells the next.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🧮</span>
-<div><span class="font-medium">How to charge for the assessment/diagnosis</span><span class="text-neutral-500 text-sm ml-2">- pay to find out what the problem is</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A paid assessment is an offering with a small scope, an accessible price, and a concrete deliverable — usually a priorities report. It filters for serious clients and funds the assessment that comes before every recommendation.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A free assessment creates the expectation that diagnosis has zero value — distorting the relationship before it even begins.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Assessment as a product; a seriousness filter; a concrete deliverable justifies the payment.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-2')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-2.html">View Full</a>
-</div>
-</div>
-<!-- MÓDULO 5.3 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-3">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.3</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="text-2xl font-bold mb-2">🧰 Consultant's deliverables kit</h3>
-<p class="text-neutral-400 text-sm">Reusable templates that professionalize delivery and speed up each new project. Productize what you already do—it’s the difference between being a craftsperson and having a scalable practice.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">📋</span>
-<div><span class="font-medium">Readiness questionnaire</span><span class="text-neutral-500 text-sm ml-2">- before entering the room</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A structured form sent before the first meeting to map data, process, and culture maturity. You arrive informed and save hours on basic discovery.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">You come into the conversation with formed hypotheses — and demonstrate a level of professionalism that already sets you apart from most consultants.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Pre-work; hypotheses before the meeting; template reused with all clients.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🗺️</span>
-<div><span class="font-medium">Opportunity map + value × feasibility matrix</span><span class="text-neutral-500 text-sm ml-2">- visual priority</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The map lists all identified use cases; the matrix places each one in a quadrant based on high/low value × high/low feasibility. The "high value, high feasibility" quadrant is where you start.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Shifts the conversation from “AI everywhere” to “we’ll start with the two or three cases with the most impact and the least friction.”</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Quick wins first; matrix as an alignment tool; shared visibility.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🌊</span>
-<div><span class="font-medium">Roadmap by waves + 1-page business case</span><span class="text-neutral-500 text-sm ml-2">- decision on one page</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Waves group cases by time frame—wave 1 (90 days), wave 2 (6 months), wave 3 (12 months). The one-page business case summarizes the problem, solution, ROI, and risks for each wave.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Executives approve projects that fit on one page. Anything more is bureaucracy that delays decisions.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Waves as a sequence; business case ≤ 1 page; ROI clear to non-technical readers.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">📊</span>
-<div><span class="font-medium">Executive one-pager</span><span class="text-neutral-500 text-sm ml-2">- the CEO reads it, the CTO approves</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A one-page document covering the current situation, identified opportunity, proposed approach, and expected outcome. It speaks the C-level’s language without needing to open a 40-slide presentation.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Decision-makers read at email speed. The one-pager increases the approval rate because it removes the friction of processing dense information.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Situation → opportunity → approach → result; business language; no more than one page.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🛡️</span>
-<div><span class="font-medium">Risk register and governance note</span><span class="text-neutral-500 text-sm ml-2">- protect the consultant and the client</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The risk register lists what could go wrong, the likelihood, the impact, and the mitigation. The governance note documents who decides what. Both protect the consultant and the client from surprises.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">AI projects have specific risks—bias, privacy, silent failures. Documenting them upfront is more professional and less expensive than dealing with them later.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Risk mapped in advance; clear governance; documented accountability.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">♻️</span>
-<div><span class="font-medium">Productize and reuse deliverables</span><span class="text-neutral-500 text-sm ml-2">- craftsperson vs. scalable practice</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Each deliverable you create from scratch for a client can become a template for the next one. Productizing means turning custom work into a reusable foundation that accelerates future projects.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The difference between a consultant who works hard and a scalable practice lies in reusable assets. Templates are the lever that multiplies your capacity without multiplying your hours.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Template as an asset; the first client funds the template; each project improves the collection.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-3')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-3.html">View Full</a>
-</div>
-</div>
-<!-- MÓDULO 5.4 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-4">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.4</span><span class="text-xs text-neutral-500">~45 min</span></div>
-<h3 class="text-2xl font-bold mb-2">📈 Adoption, Change Management, and Scaling the Practice</h3>
-<p class="text-neutral-400 text-sm">The real bottleneck isn’t technology—it’s people. How to ensure adoption, measure value after delivery, build a niche, and turn projects into lasting relationships.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🧠</span>
-<div><span class="font-medium">Adoption is the real bottleneck</span><span class="text-neutral-500 text-sm ml-2">- technology is ready, people aren’t</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Most AI projects fail in adoption, not development. The technology is ready, but people keep using the old processes—and the expected results never appear.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recognizing the real bottleneck changes the focus: you don’t just deliver the product—you deliver the outcome, which includes ensuring the product is used.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Adoption ≠ deployment; results require use; delivery includes behavior change.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">👤</span>
-<div><span class="font-medium">Sponsor, champions, and training in the workflow</span><span class="text-neutral-500 text-sm ml-2">- who sustains the change</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A sponsor is someone with the authority and interest to ensure success; champions are enthusiastic users who influence their peers. Training in the workflow means teaching the tool as part of the actual task, not in isolated classrooms.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without a sponsor, the change dies at the first priority conflict. Without champions, there’s no positive contagion across the team.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The trio: sponsor + champion + contextual training; internal momentum accelerates adoption.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">📊</span>
-<div><span class="font-medium">Measure adoption and value after delivery</span><span class="text-neutral-500 text-sm ml-2">- don’t disappear after deployment</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Define adoption metrics (usage rate, frequency, active users) and value metrics (time saved, errors reduced, revenue generated) before the project — and revisit them 30, 60, and 90 days after launch.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The post-delivery follow-up is the moment to demonstrate value, identify what didn’t stick, and start a conversation about the next step. It’s the seed of a long-term relationship.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Metrics defined in advance; revisit at 30/60/90 days; post-delivery follow-up opens the door to the next contract.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">🎯</span>
-<div><span class="font-medium">Niche — become a go-to expert in an industry or for a specific pain point</span><span class="text-neutral-500 text-sm ml-2">- specialization generates referrals</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Being an AI consultant for any company is hard to sell. Being the AI consultant for medical clinics or e-commerce logistics is specific enough to be remembered and recommended.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A niche lowers customer acquisition costs: people know each other within an industry, referrals spread quickly, and accumulated knowledge becomes a barrier to entry.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Specialization builds authority; referrals circulate within the niche; accumulated knowledge is an advantage.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🤝</span>
-<div><span class="font-medium">Partnerships and when to outsource execution</span><span class="text-neutral-500 text-sm ml-2">- scale without hiring</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibeful">What it is:</span><p class="text-neutral-300 text-sm">When a project requires technical execution beyond your focus, partnerships with implementers or subcontractors let you take on larger projects without expanding your internal team.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Orchestration matters more than execution. Knowing when to outsource and how to maintain quality is what distinguishes a consultant from a freelancer.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The consultant orchestrates; the partner executes; you remain responsible for quality control.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🔁</span>
-<div><span class="font-medium">From project to long-term relationship</span><span class="text-neutral-500 text-sm ml-2">- compound trust</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The project ends, but the relationship doesn’t. Clients who trust the consultant keep coming back — for new projects, to validate decisions, and to make referrals. The relationship is the real asset.</p></div>
-<div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Acquiring a new customer costs much more than retaining one who already trusts you. Sustainable practice is built on relationships, not constant prospecting.</p></div>
-<div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Compound trust; retention &gt; acquisition; the relationship is the long-term product.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-4')">View in Modal</button>
-<a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-4.html">View Full</a>
-</div>
-</div>
-<!-- NAVEGAÇÃO ENTRE TRILHAS -->
-<div class="flex flex-col sm:flex-row gap-4 mt-10">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../../index.html">← Back to start</a>
-<a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="../trilha4/index.html">← Previous track: Plans</a>
-</div>
-</main>
-<!-- MODAIS -->
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-1" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.1</span><span class="font-semibold">Scope and proposal</span></div>
-<button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-1.html"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-2" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.2</span><span class="font-semibold">Pricing</span></div>
-<button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-2.html"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-3" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.3</span><span class="font-semibold">Deliverables kit</span></div>
-<button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-3.html"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-4" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.4</span><span class="font-semibold">Adoption &amp; scale</span></div>
-<button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-4.html"></iframe>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>AI Consultant · Track 5 — Delivery &amp; Business · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> · 2026</p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button) {
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Track 5 · Delivery &amp; Business | AI Consultant</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}.modal.hidden{display:none}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.2)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .group:hover .group-hover\:text-teal-400{color:#0d9488}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#92400e}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.09)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#a16207}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#0369a1}html:not(.dark) .text-yellow-400{color:#a16207}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .hover\:text-sky-300:hover{color:#0284c7}html:not(.dark) .hover\:text-yellow-300:hover{color:#854d0e}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes t5-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.t5-a{animation:t5-pulse 2.8s ease-in-out infinite}.t5-a:nth-child(2){animation-delay:.4s}.t5-a:nth-child(3){animation-delay:.8s}.t5-a:nth-child(4){animation-delay:1.2s}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://inematds.github.io/consultoria2k/curso/trilha5/" hreflang="pt-BR" rel="alternate"><link href="https://inematds.github.io/consultoria2k/en/curso/trilha5/" hreflang="en" rel="alternate"><link href="https://inematds.github.io/consultoria2k/es/curso/trilha5/" hreflang="es" rel="alternate"></head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">EN</a><a href="../../../es/curso/trilha5/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10" href="index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <header class="relative overflow-hidden bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">TRACK 5</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🤝 Consulting Delivery &amp; Business</h1> <p class="text-lg text-neutral-400 max-w-3xl mb-8">Proposals, pricing, deliverables, and adoption. The path that turns a diagnosis into a contract, a contract into results, and results into a long-term relationship. Trust is the asset—everything here helps build it.</p> <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-8 overflow-hidden"> <svg aria-label="Consultant’s offer ladder: paid assessment on the first step, plan on the second, execution on the third, and a long-term relationship at the top. Each step builds trust and prepares for the next." class="w-full h-auto" role="img" viewbox="0 0 760 260"> <defs> <lineargradient id="t5-step" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2dd4bf"></stop><stop offset="1" stop-color="#14b8a6"></stop></lineargradient> <lineargradient id="t5-cyan" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#697B93"></stop><stop offset="1" stop-color="#0ea5e9"></stop></lineargradient> <filter height="180%" id="t5-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="t5-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#14b8a6" opacity="0.12" r="1.3"></circle></pattern> <marker id="t5-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#2dd4bf"></path></marker> </defs> <rect fill="url(#t5-grid)" height="260" width="760" x="0" y="0"></rect> <g class="t5-a" filter="url(#t5-glow)"> <rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="60" y="180"></rect> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="130" y="207">Assessment</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="130" y="224">paid · low risk</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="130" y="240">builds trust</text> <g class="t5-a" filter="url(#t5-glow)"> <rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="220" y="140"></rect> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="290" y="167">Plan / Roadmap</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="290" y="184">by project · clarity</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="290" y="200">fixed scope</text> <g class="t5-a" filter="url(#t5-glow)"> <rect fill="#0c1f1c" height="60" rx="10" stroke="url(#t5-step)" stroke-width="2" width="140" x="380" y="100"></rect> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="450" y="127">Execution</text> <text fill="#99f6e4" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="450" y="144">package or retainer</text> <text fill="#5eead4" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="450" y="160">measured result</text> <g class="t5-a" filter="url(#t5-glow)"> <rect fill="#0e1b26" height="60" rx="10" stroke="url(#t5-cyan)" stroke-width="2" width="150" x="540" y="56"></rect> </g> <text fill="#697B93" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="615" y="83">Relationship</text> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="615" y="100">retainer / partner</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="615" y="116">from project to asset</text> <line marker-end="url(#t5-ah)" opacity="0.7" stroke="#2dd4bf" stroke-width="2" x1="200" x2="220" y1="205" y2="185"></line> <line marker-end="url(#t5-ah)" opacity="0.7" stroke="#2dd4bf" stroke-width="2" x1="360" x2="380" y1="165" y2="145"></line> <line marker-end="url(#t5-ah)" opacity="0.7" stroke="#697B93" stroke-width="2" x1="520" x2="540" y1="125" y2="105"></line> <text fill="#94a3b8" font-family="Inter,sans-serif" font-size="11.5" x="80" y="30">trust grows with each delivery →</text> </svg> </div> <div class="grid grid-cols-4 gap-4 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">4</div><div class="text-xs text-neutral-400">Modules</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">24</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">~3h</div><div class="text-xs text-neutral-400">Duration</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Business</div><div class="text-xs text-neutral-400">Level</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Learning path map</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-1"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.1</span><span class="text-xs text-neutral-500">~45 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📄 Scope &amp; SOW</h3> <p class="text-xs text-neutral-400">The proposal sells outcomes, not hours</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-2"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.2</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">💵 Pricing</h3> <p class="text-xs text-neutral-400">Price is anchored to impact, not effort</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-3"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.3</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">🧰 Deliverables kit</h3> <p class="text-xs text-neutral-400">Reusable templates = speed</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-teal-500/30 p-5 transition-all" href="#modulo-5-4"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold text-sm">5.4</span><span class="text-xs text-neutral-500">~45 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-teal-400 transition-colors">📈 Adoption &amp; Scale</h3> <p class="text-xs text-neutral-400">The bottleneck is people, not technology</p> </a> </div> </section> <h2 class="text-2xl font-bold mb-6">Detailed content</h2> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-1"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.1</span><span class="text-xs text-neutral-500">~45 min</span></div> <h3 class="text-2xl font-bold mb-2">📄 Scope and Proposal: SOW and Expectations</h3> <p class="text-neutral-400 text-sm">A proposal that sells outcomes, not hours. How to define scope, deliverables, out-of-scope items, milestones, and acceptance criteria—and when to decline the project.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🧾</span> <div><span class="font-medium">Anatomy of a proposal that sells results</span><span class="text-neutral-500 text-sm ml-2">- not hours, not features</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">An effective proposal starts with the outcome the client wants — lower costs, more revenue, less risk — and only then describes how you’ll get there. It doesn’t start with hours or activities.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A proposal based on hours puts consultant and client in a cost game; a proposal based on outcomes puts them on the same side of the table.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Results first; hours are a consequence; the proposal is an alignment document, not a quote.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🎯</span> <div><span class="font-medium">Scope, deliverables, and out of scope</span><span class="text-neutral-500 text-sm ml-2">- avoid scope creep</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Scope is what you deliver; out of scope is what you explicitly don’t deliver. Both sections need to be in the proposal—out of scope is where most conflicts begin.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Silent scope creep is the biggest enemy of profitability. Clear boundaries protect you and the client.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">A written scope protects you; explicitly define what’s out of scope; scope changes = new negotiation.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🗓️</span> <div><span class="font-medium">Phases and milestones — assessment, plan, execution</span><span class="text-neutral-500 text-sm ml-2">- progress visibility</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Dividing the engagement into phases with clear milestones creates natural checkpoints where the client and consultant assess whether continuing makes sense — and creates opportunities to expand the scope.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Phases reduce the client’s perceived risk, make project approval easier, and create opportunities to renew the relationship.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Assessment → plan → execution; milestones create visibility; a checkpoint is an opportunity to expand.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🤝</span> <div><span class="font-medium">Expectations: what the client also needs to do</span><span class="text-neutral-500 text-sm ml-2">- responsibilities on both sides</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The proposal should list what the client needs to provide: data access, stakeholder participation, validation meetings, and timely decisions. The consultant delivers better when the client does their part.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Projects fail when the client disappears. Making client expectations clear upfront prevents delays and conflict.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Shared responsibilities; the client as an active partner; prerequisites listed in the proposal.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">📐</span> <div><span class="font-medium">SOW and acceptance criteria</span><span class="text-neutral-500 text-sm ml-2">- what “done” means</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The Statement of Work (SOW) formalizes what will be delivered, when, and how it will be accepted. Acceptance criteria are objective: “report approved at a review meeting” is clearer than “client satisfied.”</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without objective criteria, the project never ends—the client always has "one more thing." The SOW sets a clear endpoint.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">SOW as a lightweight contract; objective acceptance criteria; "done" has a written definition.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🚩</span> <div><span class="font-medium">Signs of a project or client to turn down</span><span class="text-neutral-500 text-sm ml-2">- when to say no</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">An impossible scope, an absent sponsor, a client who wants results without involvement, or a price that doesn’t cover the cost of the relationship are signs that turning down the project protects your reputation and energy.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Bad projects cost more than the money they bring in: they drain energy, send the wrong signals to the market, and block good projects.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Client red flags; hidden costs of a bad project; saying no also builds your reputation.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-1')">View in Modal</button> <a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-1.html">View Full</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-2"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.2</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="text-2xl font-bold mb-2">💵 Engagement Pricing</h3> <p class="text-neutral-400 text-sm">Pricing models, offer ladder, and how to charge for the assessment. Pricing anchored to impact, not effort — and turning the conversation from cost to value.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">⏱️</span> <div><span class="font-medium">Hourly pricing — when it makes sense and when it limits you</span><span class="text-neutral-500 text-sm ml-2">- the efficiency trap</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Hourly pricing is easy to calculate, but it penalizes consultants who get faster and more efficient. The better you get, the less you earn — the logic is backwards.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recognizing the natural ceiling of the hourly model motivates you to seek models that decouple income from hours worked.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Hourly cap; efficiency penalty; hourly billing makes sense for projects with undefined scope or ad hoc support.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">📦</span> <div><span class="font-medium">By project/package — predictability for both sides</span><span class="text-neutral-500 text-sm ml-2">- fixed scope, fixed price</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Fixed-scope package with a fixed price. The client knows what they pay; you know what you deliver. When you become more efficient, profits rise without needing to renegotiate.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the most common model for assessments and diagnostics—and the first step toward decoupling time from income.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Mutual predictability; fixed scope required; productivity becomes profit.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🔁</span> <div><span class="font-medium">Retainer/subscription—recurring revenue</span><span class="text-neutral-500 text-sm ml-2">- predictability and relationships</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A retainer is a fixed monthly fee for the consultant’s availability and ongoing attention. It creates predictable revenue, an ongoing relationship, and makes it easier to expand the scope over time.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recurring revenue is the long-term goal: you stop starting from scratch every month and have a foundation for planning your practice.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Availability, not hours; ongoing engagement; a foundation for natural scope expansion.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">💎</span> <div><span class="font-medium">Value-based pricing — anchoring on impact</span><span class="text-neutral-500 text-sm ml-2">- not based on effort</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The price is based on the value generated for the client, not the time spent. If you identify R$500k in savings, charging R$50k for that is reasonable — regardless of how many hours it took.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">It’s the model that best aligns incentives: you want the client to succeed because that’s what justifies the price.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Price × impact; ROI anchoring; requires a solid diagnostic to quantify value.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🪜</span> <div><span class="font-medium">Offer ladder: assessment → plan → execution</span><span class="text-neutral-500 text-sm ml-2">- natural progression</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Each step on the ladder solves a different problem and prepares the next engagement. The assessment diagnoses; the plan prioritizes; the execution delivers. It’s a natural progression of trust.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The ladder turns the first small contract into a gateway to larger contracts—without having to sell complex projects right away.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Start with low risk; build trust; each deliverable sells the next.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🧮</span> <div><span class="font-medium">How to charge for the assessment/diagnosis</span><span class="text-neutral-500 text-sm ml-2">- pay to find out what the problem is</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A paid assessment is an offering with a small scope, an accessible price, and a concrete deliverable — usually a priorities report. It filters for serious clients and funds the assessment that comes before every recommendation.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A free assessment creates the expectation that diagnosis has zero value — distorting the relationship before it even begins.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Assessment as a product; a seriousness filter; a concrete deliverable justifies the payment.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-2')">View in Modal</button> <a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-2.html">View Full</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-3"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.3</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="text-2xl font-bold mb-2">🧰 Consultant's deliverables kit</h3> <p class="text-neutral-400 text-sm">Reusable templates that professionalize delivery and speed up each new project. Productize what you already do—it’s the difference between being a craftsperson and having a scalable practice.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📋</span> <div><span class="font-medium">Readiness questionnaire</span><span class="text-neutral-500 text-sm ml-2">- before entering the room</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A structured form sent before the first meeting to map data, process, and culture maturity. You arrive informed and save hours on basic discovery.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">You come into the conversation with formed hypotheses — and demonstrate a level of professionalism that already sets you apart from most consultants.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Pre-work; hypotheses before the meeting; template reused with all clients.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🗺️</span> <div><span class="font-medium">Opportunity map + value × feasibility matrix</span><span class="text-neutral-500 text-sm ml-2">- visual priority</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The map lists all identified use cases; the matrix places each one in a quadrant based on high/low value × high/low feasibility. The "high value, high feasibility" quadrant is where you start.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Shifts the conversation from “AI everywhere” to “we’ll start with the two or three cases with the most impact and the least friction.”</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Quick wins first; matrix as an alignment tool; shared visibility.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🌊</span> <div><span class="font-medium">Roadmap by waves + 1-page business case</span><span class="text-neutral-500 text-sm ml-2">- decision on one page</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Waves group cases by time frame—wave 1 (90 days), wave 2 (6 months), wave 3 (12 months). The one-page business case summarizes the problem, solution, ROI, and risks for each wave.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Executives approve projects that fit on one page. Anything more is bureaucracy that delays decisions.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Waves as a sequence; business case ≤ 1 page; ROI clear to non-technical readers.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📊</span> <div><span class="font-medium">Executive one-pager</span><span class="text-neutral-500 text-sm ml-2">- the CEO reads it, the CTO approves</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A one-page document covering the current situation, identified opportunity, proposed approach, and expected outcome. It speaks the C-level’s language without needing to open a 40-slide presentation.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Decision-makers read at email speed. The one-pager increases the approval rate because it removes the friction of processing dense information.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Situation → opportunity → approach → result; business language; no more than one page.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🛡️</span> <div><span class="font-medium">Risk register and governance note</span><span class="text-neutral-500 text-sm ml-2">- protect the consultant and the client</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The risk register lists what could go wrong, the likelihood, the impact, and the mitigation. The governance note documents who decides what. Both protect the consultant and the client from surprises.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">AI projects have specific risks—bias, privacy, silent failures. Documenting them upfront is more professional and less expensive than dealing with them later.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Risk mapped in advance; clear governance; documented accountability.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">♻️</span> <div><span class="font-medium">Productize and reuse deliverables</span><span class="text-neutral-500 text-sm ml-2">- craftsperson vs. scalable practice</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Each deliverable you create from scratch for a client can become a template for the next one. Productizing means turning custom work into a reusable foundation that accelerates future projects.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The difference between a consultant who works hard and a scalable practice lies in reusable assets. Templates are the lever that multiplies your capacity without multiplying your hours.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Template as an asset; the first client funds the template; each project improves the collection.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-3')">View in Modal</button> <a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-3.html">View Full</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-5-4"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"><span class="text-teal-400 font-bold">5.4</span><span class="text-xs text-neutral-500">~45 min</span></div> <h3 class="text-2xl font-bold mb-2">📈 Adoption, Change Management, and Scaling the Practice</h3> <p class="text-neutral-400 text-sm">The real bottleneck isn’t technology—it’s people. How to ensure adoption, measure value after delivery, build a niche, and turn projects into lasting relationships.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🧠</span> <div><span class="font-medium">Adoption is the real bottleneck</span><span class="text-neutral-500 text-sm ml-2">- technology is ready, people aren’t</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Most AI projects fail in adoption, not development. The technology is ready, but people keep using the old processes—and the expected results never appear.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Recognizing the real bottleneck changes the focus: you don’t just deliver the product—you deliver the outcome, which includes ensuring the product is used.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Adoption ≠ deployment; results require use; delivery includes behavior change.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">👤</span> <div><span class="font-medium">Sponsor, champions, and training in the workflow</span><span class="text-neutral-500 text-sm ml-2">- who sustains the change</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">A sponsor is someone with the authority and interest to ensure success; champions are enthusiastic users who influence their peers. Training in the workflow means teaching the tool as part of the actual task, not in isolated classrooms.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Without a sponsor, the change dies at the first priority conflict. Without champions, there’s no positive contagion across the team.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The trio: sponsor + champion + contextual training; internal momentum accelerates adoption.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">📊</span> <div><span class="font-medium">Measure adoption and value after delivery</span><span class="text-neutral-500 text-sm ml-2">- don’t disappear after deployment</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Define adoption metrics (usage rate, frequency, active users) and value metrics (time saved, errors reduced, revenue generated) before the project — and revisit them 30, 60, and 90 days after launch.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">The post-delivery follow-up is the moment to demonstrate value, identify what didn’t stick, and start a conversation about the next step. It’s the seed of a long-term relationship.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Metrics defined in advance; revisit at 30/60/90 days; post-delivery follow-up opens the door to the next contract.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🎯</span> <div><span class="font-medium">Niche — become a go-to expert in an industry or for a specific pain point</span><span class="text-neutral-500 text-sm ml-2">- specialization generates referrals</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">Being an AI consultant for any company is hard to sell. Being the AI consultant for medical clinics or e-commerce logistics is specific enough to be remembered and recommended.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">A niche lowers customer acquisition costs: people know each other within an industry, referrals spread quickly, and accumulated knowledge becomes a barrier to entry.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Specialization builds authority; referrals circulate within the niche; accumulated knowledge is an advantage.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🤝</span> <div><span class="font-medium">Partnerships and when to outsource execution</span><span class="text-neutral-500 text-sm ml-2">- scale without hiring</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibeful">What it is:</span><p class="text-neutral-300 text-sm">When a project requires technical execution beyond your focus, partnerships with implementers or subcontractors let you take on larger projects without expanding your internal team.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Orchestration matters more than execution. Knowing when to outsource and how to maintain quality is what distinguishes a consultant from a freelancer.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">The consultant orchestrates; the partner executes; you remain responsible for quality control.</p></div> </div></div> </div> <div class="topic-item"> <button class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🔁</span> <div><span class="font-medium">From project to long-term relationship</span><span class="text-neutral-500 text-sm ml-2">- compound trust</span></div> </button> <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-teal-400 font-semibold">What it is:</span><p class="text-neutral-300 text-sm">The project ends, but the relationship doesn’t. Clients who trust the consultant keep coming back — for new projects, to validate decisions, and to make referrals. The relationship is the real asset.</p></div> <div><span class="text-teal-400 font-semibold">Why learn:</span><p class="text-neutral-300 text-sm">Acquiring a new customer costs much more than retaining one who already trusts you. Sustainable practice is built on relationships, not constant prospecting.</p></div> <div><span class="text-teal-400 font-semibold">Key concepts:</span><p class="text-neutral-300 text-sm">Compound trust; retention &gt; acquisition; the relationship is the long-term product.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-5-4')">View in Modal</button> <a class="px-4 py-2 text-sm bg-teal-600 hover:bg-teal-500 text-white rounded-lg transition-colors" href="modulo-5-4.html">View Full</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-10"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../../index.html">← Back to start</a> <a class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors" href="../trilha4/index.html">← Previous track: Plans</a> </div> </main> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-1" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.1</span><span class="font-semibold">Scope and proposal</span></div> <button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-1.html"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-2" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.2</span><span class="font-semibold">Pricing</span></div> <button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-2.html"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-3" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.3</span><span class="font-semibold">Deliverables kit</span></div> <button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-3.html"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-5-4" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-teal-400 font-bold">5.4</span><span class="font-semibold">Adoption &amp; scale</span></div> <button class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-5-4.html"></iframe> </div> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>AI Consultant · Track 5 — Delivery &amp; Business · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">Arckhé.CLUB</a> · 2026</p> </div> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       const explanation = topicItem.querySelector('.topic-explanation');
       const moduleCard = button.closest('.bg-dark-800');
@@ -606,7 +53,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

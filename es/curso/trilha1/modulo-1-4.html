@@ -1,382 +1,36 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.4 · Cuándo NO usar IA | Consultor de IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  </style>
-<link href="https://inematds.github.io/consultoria2k/curso/trilha1/modulo-1-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/en/curso/trilha1/modulo-1-4.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/consultoria2k/es/curso/trilha1/modulo-1-4.html" hreflang="es" rel="alternate"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Planes</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Inicio</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Ruta 1</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.4</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🚦 Cuándo NO usar IA — y cómo eso genera confianza</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Saber decir "esto no necesita IA" es la señal más clara de competencia. Los clientes que han sufrido promesas exageradas reconocen y valoran la moderación, y vuelven.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Temas</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Base</div><div class="text-xs text-neutral-400">Nivel</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Criterio</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- INTRO + SVG -->
-<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
-      El consultor que sabe cuándo <strong class="text-emerald-400">no usar IA</strong> es más valioso que quien sabe aplicarla a todo. Decir «no hace falta» cuando no hace falta es el acto que más construye credibilidad a largo plazo y lo que más diferencia al consultor de quien vende herramientas.
-    </p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
-<svg aria-label="Flujo de decisión: el problema llega al consultor, que evalúa tres criterios —volumen, variabilidad y riesgo—. Resultado: base determinista, workflow con IA o rechazo. El camino más común lleva a la base." class="w-full h-auto" role="img" viewbox="0 0 820 200">
-<defs>
-<lineargradient id="m14-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m14-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m14-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.10" r="1.3"></circle></pattern>
-<marker id="m14-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="m14-ahr" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"></path></marker>
-</defs>
-<rect fill="url(#m14-grid)" height="200" width="820" x="0" y="0"></rect>
-<!-- Problema -->
-<g filter="url(#m14-glow)">
-<rect fill="#0e2018" height="50" rx="10" stroke="url(#m14-grad)" stroke-width="2" width="110" x="20" y="75"></rect>
-</g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="75" y="96">Problema</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="75" y="114">del cliente</text>
-<line marker-end="url(#m14-ah)" stroke="#34d399" stroke-width="1.5" x1="132" x2="160" y1="100" y2="100"></line>
-<!-- Decisor -->
-<rect fill="#1a1a0e" height="70" rx="10" stroke="#fbbf24" stroke-width="2" width="130" x="162" y="65"></rect>
-<text fill="#fbbf24" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="227" y="88">Criterios</text>
-<text fill="#fde68a" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="227" y="105">¿volumen? ¿variabilidad?</text>
-<text fill="#fde68a" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="227" y="120">¿riesgo? ¿costo?</text>
-<!-- Seta para base (verde - resolve sem IA) -->
-<line marker-end="url(#m14-ah)" stroke="#34d399" stroke-width="1.5" x1="294" x2="370" y1="88" y2="58"></line>
-<text fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="63">simple</text>
-<!-- Seta para meio (azul - workflow com IA) -->
-<line marker-end="url(#m14-ah)" stroke="#38bdf8" stroke-width="1.5" x1="294" x2="370" y1="100" y2="100"></line>
-<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="96">lenguaje</text>
-<!-- Seta para topo (vermelho - não use IA ainda) -->
-<line marker-end="url(#m14-ahr)" stroke="#f87171" stroke-width="1.5" x1="294" x2="370" y1="115" y2="150"></line>
-<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="326" y="148">riesgo alto/escaso</text>
-<!-- Resultados -->
-<rect fill="#0e2018" height="46" rx="8" stroke="#34d399" stroke-width="2" width="160" x="373" y="35"></rect>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="56">🧱 Base determinista</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="72">rápido, barato, confiable</text>
-<rect fill="#0e1b26" height="46" rx="8" stroke="#38bdf8" stroke-width="2" width="160" x="373" y="77"></rect>
-<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="97">🤖 Workflow con IA</text>
-<text fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="113">cuando importa el lenguaje</text>
-<rect fill="#1f0707" height="46" rx="8" stroke="#f87171" stroke-width="2" width="160" x="373" y="127"></rect>
-<text fill="#f87171" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="147">🚫 No usar IA por ahora</text>
-<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="163">resolver el problema real</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="195">la mayoría de los casos cae en la base — y está bien así</text>
-</svg>
-<p class="text-center text-xs text-neutral-500 mt-2">Diagrama ilustrativo — el flujo de decisión: el camino más inteligente no siempre pasa por la IA.</p>
-</div>
-<!-- TÓPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🚫 Las señales de que la IA es la respuesta equivocada</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">¿Hay patrones confiables que indiquen que <strong class="text-emerald-400">La IA va a crear más problemas de los que va a resolver</strong>. Tres en particular se repiten: bajo volumen, regla fija y alto riesgo. Cualquiera de ellos por sí solo es motivo para bajar en la pirámide.</p>
-<div class="space-y-4 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Volumen bajo</h4>
-<p class="text-sm text-neutral-400 mb-2">Señal: menos de ~200 ocurrencias al mes</p>
-<p class="text-neutral-300 text-sm">El costo de construir y mantener la solución de IA supera el beneficio. Una hoja de cálculo o una regla manual es más rápida y más barata, y no aluci.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Regla fija</h4>
-<p class="text-sm text-neutral-400 mb-2">Señal: toda decisión cabe en un if/else</p>
-<p class="text-neutral-300 text-sm">Si la lógica de decisión es determinista y no cambia, la IA es una sobrecarga innecesaria. Usa código, no un LLM. Más rápido, más barato y sin alucinaciones.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Riesgo alto con error inaceptable</h4>
-<p class="text-sm text-neutral-400 mb-2">Señal: un error del sistema causa daños legales, financieros o de salud</p>
-<p class="text-neutral-300 text-sm">Los LLM alucinan. En una decisión médica, financiera o jurídica, el costo de un error de IA supera el beneficio de la automatización. Aquí la IA puede ser auxiliar, nunca quien toma la decisión final.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> La prueba rápida de campo</h3>
-<p class="text-neutral-300">Antes de cualquier propuesta de IA, responde: «Si esta IA se equivoca el 5% de las veces, ¿el impacto es tolerable?». Si la respuesta es no —o si las cifras de volumen no justifican el desarrollo—, baja un nivel de la pirámide.</p>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🗃️ A veces la respuesta es reestructurar la base de datos</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Uno de los hallazgos más frecuentes en el diagnóstico de operaciones: el problema que el cliente atribuye a la «falta de IA» en realidad <strong class="text-emerald-400">dato mal estructurado, disperso o inaccesible</strong>. Limpiar y centralizar los datos lo resuelve — sin IA, sin costo de LLM y con resultados inmediatos.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Diagnósticos que revelan un problema de datos</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Información duplicada en 3 hojas de cálculo con distintas versiones</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Informes preparados manualmente cada mes por falta de una consulta</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Búsqueda lenta porque los datos no tienen índice o están en PDF</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Decisión postergada porque nadie sabe cuál es la versión correcta</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Lo que ocurre cuando se ignoran los datos</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>La IA entrenada con datos incorrectos entrega resultados incorrectos</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>RAG con documentos desactualizados alucina con confianza</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>El costo del LLM se acumula; el problema de datos persiste</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un proyecto de IA se convierte en un proyecto de limpieza de datos mal planificado</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Datos deficientes, IA deficiente</h3>
-<p class="text-neutral-300">Los modelos de lenguaje amplifican lo que hay en los datos. Datos inconsistentes → resultados inconsistentes. La recomendación más honesta y valiosa que puede dar un consultor es: "antes de cualquier IA, vamos a ordenar los datos". Eso ahorra meses y mucho dinero.</p>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🧰 A veces es un SaaS o un flujo determinista simple</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">El mercado de SaaS resolvió muchos problemas operativos que hasta hace 5 años habrían requerido desarrollo a medida. <strong class="text-emerald-400">Recomendar el SaaS adecuado es tan valioso como implementar IA</strong> — y mucho más barato y rápido.</p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🛠️</span> El kit de alternativas a la IA</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Automatización low-code</strong> — Zapier, n8n, Make: integran sistemas y automatizan flujos sin LLM.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>SaaS especializado</strong> — para cada área de negocio existe un producto listo; úsalo antes de construir.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Dashboard y BI</strong> — Metabase, Power BI, Looker: visibilidad de los datos existentes sin modelos de ML.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Script simple</strong> — Python o SQL resuelven el 80% de los casos de transformación de datos sin IA.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Proceso rediseñado</strong> — a veces el problema está en el flujo de trabajo, no en la tecnología.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> El criterio de «construir vs. comprar»</h3>
-<p class="text-neutral-300">Pregunta siempre: "¿existe un SaaS que resuelva esto con funciones suficientes?" Si es así, configúralo antes de construir. Construir tiene costos de desarrollo, mantenimiento y evolución. Comprar tiene un costo previsible y soporte incluido, y libera tiempo para proyectos que realmente necesitan personalización.</p>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🤝 Decir «no necesitas IA» aumenta la confianza</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Los clientes con experiencia ya han salido perjudicados por consultores que impulsaron soluciones costosas para problemas simples. Cuando dices "esto no necesita IA", ellos <strong class="text-emerald-400">oyen «este tipo está de mi lado»</strong> — no "este tipo no sabe vender".</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Lo que piensa el cliente</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Me ahorró dinero que habría gastado mal"</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Si dijo que aquí no hace falta, cuando diga que sí, le creo"</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Volveré a llamar cuando tenga el próximo problema"</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Se lo recomendaré a otras personas que lo necesiten"</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Lo que ocurre con el "sí" automático</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un proyecto de IA para un problema simple ofrece resultados decepcionantes</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>El cliente asocia la IA con un costo alto y resultados bajos</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>La reputación del consultor queda ligada al fracaso del proyecto</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>No vuelve, no recomienda y puede convertirse en un detractor público</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">⚖️ Costo de mantenimiento y fragilidad de lo que tiene IA</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Todo sistema con IA tiene una característica que los sistemas deterministas no tienen: <strong class="text-emerald-400">puede degradarse silenciosamente</strong>. Los modelos quedan desactualizados, los prompts dejan de funcionar con los nuevos modelos y los datos de contexto envejecen. El costo total de propiedad de una solución con IA se subestima sistemáticamente.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> El costo total de propiedad (TCO) con IA</h3>
-<ul class="space-y-3 text-neutral-300">
-<li><strong>Costo de API:</strong> escala con el volumen; puede sorprender cuando aumenta el uso.</li>
-<li><strong>Supervisión humana:</strong> alguien debe monitorear los outputs y gestionar las excepciones.</li>
-<li><strong>Mantenimiento de prompts:</strong> los prompts deben revisarse cuando cambian el modelo o los datos.</li>
-<li><strong>Actualización de contexto:</strong> las bases de conocimiento (RAG) quedan desactualizadas y necesitan una ingesta recurrente.</li>
-<li><strong>Depuración:</strong> los errores de IA son más difíciles de diagnosticar que los errores de lógica determinística.</li>
-</ul>
-</div>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">💰</span> Cómo presentar el TCO al cliente</h3>
-<p class="text-neutral-300 mb-3">Muéstrale al cliente una estimación del costo mensual de operación, no solo del costo de desarrollo. Usa una tabla sencilla:</p>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><span class="text-emerald-400">→</span> Costo de API/mes (basado en el volumen estimado)</li>
-<li><span class="text-emerald-400">→</span> Horas de supervisión/mes × costo por hora</li>
-<li><span class="text-emerald-400">→</span> Horas de mantenimiento trimestral ÷ 3 meses</li>
-<li><span class="text-emerald-400">→</span> Total mensual: compáralo con la alternativa más sencilla</li>
-</ul>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">✅ Checklist: ¿este caso justifica subir la pirámide?</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Esta lista de verificación es la herramienta práctica que cierra el módulo. Úsala en cada diagnóstico antes de recomendar cualquier solución por encima de la base determinística. <strong class="text-emerald-400">Si la mayoría de las respuestas son "no", quédate en lo básico</strong>.</p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">✅</span> Checklist: ¿vale la pena avanzar a un workflow con IA?</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El problema implica lenguaje natural, imágenes o datos no estructurados?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El volumen es suficiente para amortizar el costo de build en ≤12 meses?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿Hay suficientes datos de calidad para entrenar o contextualizar el modelo?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El error tolerable es ≥ 5% (para la mayoría de los casos) o hay una persona en el ciclo?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿No existe ya un SaaS que resuelva esto con suficiente calidad?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿La organización tiene capacidad para monitorear y mantener la solución?</span></li>
-</ul>
-</div>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🛰️</span> Checklist adicional: ¿vale la pena avanzar a agentes?</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿La tarea tiene varios pasos cuyo orden no se conoce en tiempo de diseño?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El agente necesita llamar a herramientas externas (APIs, base de datos, búsqueda)?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El beneficio justifica 3-6 meses de desarrollo y mantenimiento continuo?</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿Hay un plan de contingencia para cuando el agente se equivoque o se bloquee?</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Usa la lista de verificación con el cliente</h3>
-<p class="text-neutral-300">Completar la lista de verificación junto con el cliente tiene dos beneficios: entiende los criterios (evita expectativas incorrectas) y tú dejas constancia de por qué elegiste el nivel X, algo esencial si alguien cuestiona la decisión después.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumen del módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Tres señales de que la IA no es la opción adecuada</strong><span class="text-neutral-400"> — volumen bajo, regla fija y riesgo demasiado alto para equivocarse con un modelo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Primero, datos deficientes</strong><span class="text-neutral-400"> — muchos "problemas de IA" son problemas de estructura de datos. Resuelve los datos antes de la IA.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">SaaS y determinístico son respuestas válidas</strong><span class="text-neutral-400"> — y con frecuencia son mejores que la IA personalizada.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">"No necesitas IA" genera confianza</strong><span class="text-neutral-400"> — el cliente al que ayudaste a ahorrar vuelve y te recomienda.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Usa la lista de verificación</strong><span class="text-neutral-400"> — criterios claros, decisión defendible, expectativas alineadas.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Siguiente etapa:</h3>
-<p class="text-neutral-300">Ruta 2 — Mapear: descubrir la restricción real en el terreno</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la ruta</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/index.html">Siguiente ruta: Mapear →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Consultor de IA · Módulo 1.4 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> · 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.4 · Cuándo NO usar IA | Consultor de IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#92400e}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.09)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#a16207}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#0369a1}html:not(.dark) .text-yellow-400{color:#a16207}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-sky-300:hover{color:#0284c7}html:not(.dark) .hover\:text-yellow-300:hover{color:#854d0e}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://inematds.github.io/consultoria2k/curso/trilha1/modulo-1-4.html" hreflang="pt-BR" rel="alternate"><link href="https://inematds.github.io/consultoria2k/en/curso/trilha1/modulo-1-4.html" hreflang="en" rel="alternate"><link href="https://inematds.github.io/consultoria2k/es/curso/trilha1/modulo-1-4.html" hreflang="es" rel="alternate"></head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#6C67BD">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧭</span><span class="font-bold text-lg hidden sm:inline">Consultor de IA</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">ARCKHÉ AI.CLUB</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Mapear</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Auditar</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Planes</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Entrega</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Inicio</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Ruta 1</a><span>/</span> <span class="text-emerald-400">Módulo 1.4</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.4</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚦 Cuándo NO usar IA — y cómo eso genera confianza</h1> <p class="text-lg text-neutral-400 max-w-3xl">Saber decir "esto no necesita IA" es la señal más clara de competencia. Los clientes que han sufrido promesas exageradas reconocen y valoran la moderación, y vuelven.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Temas</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Base</div><div class="text-xs text-neutral-400">Nivel</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Criterio</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <p class="text-neutral-300 mb-8 leading-relaxed text-lg"> El consultor que sabe cuándo <strong class="text-emerald-400">no usar IA</strong> es más valioso que quien sabe aplicarla a todo. Decir «no hace falta» cuando no hace falta es el acto que más construye credibilidad a largo plazo y lo que más diferencia al consultor de quien vende herramientas. </p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden"> <svg aria-label="Flujo de decisión: el problema llega al consultor, que evalúa tres criterios —volumen, variabilidad y riesgo—. Resultado: base determinista, workflow con IA o rechazo. El camino más común lleva a la base." class="w-full h-auto" role="img" viewbox="0 0 820 200"> <defs> <lineargradient id="m14-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m14-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m14-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.10" r="1.3"></circle></pattern> <marker id="m14-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> <marker id="m14-ahr" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"></path></marker> </defs> <rect fill="url(#m14-grid)" height="200" width="820" x="0" y="0"></rect> <g filter="url(#m14-glow)"> <rect fill="#0e2018" height="50" rx="10" stroke="url(#m14-grad)" stroke-width="2" width="110" x="20" y="75"></rect> </g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="75" y="96">Problema</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="75" y="114">del cliente</text> <line marker-end="url(#m14-ah)" stroke="#34d399" stroke-width="1.5" x1="132" x2="160" y1="100" y2="100"></line> <rect fill="#1a1a0e" height="70" rx="10" stroke="#AA85B1" stroke-width="2" width="130" x="162" y="65"></rect> <text fill="#AA85B1" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="227" y="88">Criterios</text> <text fill="#fde68a" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="227" y="105">¿volumen? ¿variabilidad?</text> <text fill="#fde68a" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="227" y="120">¿riesgo? ¿costo?</text> <line marker-end="url(#m14-ah)" stroke="#34d399" stroke-width="1.5" x1="294" x2="370" y1="88" y2="58"></line> <text fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="63">simple</text> <line marker-end="url(#m14-ah)" stroke="#697B93" stroke-width="1.5" x1="294" x2="370" y1="100" y2="100"></line> <text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="96">lenguaje</text> <line marker-end="url(#m14-ahr)" stroke="#f87171" stroke-width="1.5" x1="294" x2="370" y1="115" y2="150"></line> <text fill="#fca5a5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="326" y="148">riesgo alto/escaso</text> <rect fill="#0e2018" height="46" rx="8" stroke="#34d399" stroke-width="2" width="160" x="373" y="35"></rect> <text fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="56">🧱 Base determinista</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="72">rápido, barato, confiable</text> <rect fill="#0e1b26" height="46" rx="8" stroke="#697B93" stroke-width="2" width="160" x="373" y="77"></rect> <text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="97">🤖 Workflow con IA</text> <text fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="113">cuando importa el lenguaje</text> <rect fill="#1f0707" height="46" rx="8" stroke="#f87171" stroke-width="2" width="160" x="373" y="127"></rect> <text fill="#f87171" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="453" y="147">🚫 No usar IA por ahora</text> <text fill="#fca5a5" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="453" y="163">resolver el problema real</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="410" y="195">la mayoría de los casos cae en la base — y está bien así</text> </svg> <p class="text-center text-xs text-neutral-500 mt-2">Diagrama ilustrativo — el flujo de decisión: el camino más inteligente no siempre pasa por la IA.</p> </div> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🚫 Las señales de que la IA es la respuesta equivocada</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">¿Hay patrones confiables que indiquen que <strong class="text-emerald-400">La IA va a crear más problemas de los que va a resolver</strong>. Tres en particular se repiten: bajo volumen, regla fija y alto riesgo. Cualquiera de ellos por sí solo es motivo para bajar en la pirámide.</p> <div class="space-y-4 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Volumen bajo</h4> <p class="text-sm text-neutral-400 mb-2">Señal: menos de ~200 ocurrencias al mes</p> <p class="text-neutral-300 text-sm">El costo de construir y mantener la solución de IA supera el beneficio. Una hoja de cálculo o una regla manual es más rápida y más barata, y no aluci.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Regla fija</h4> <p class="text-sm text-neutral-400 mb-2">Señal: toda decisión cabe en un if/else</p> <p class="text-neutral-300 text-sm">Si la lógica de decisión es determinista y no cambia, la IA es una sobrecarga innecesaria. Usa código, no un LLM. Más rápido, más barato y sin alucinaciones.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center"><span class="text-red-400 font-bold">!</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Riesgo alto con error inaceptable</h4> <p class="text-sm text-neutral-400 mb-2">Señal: un error del sistema causa daños legales, financieros o de salud</p> <p class="text-neutral-300 text-sm">Los LLM alucinan. En una decisión médica, financiera o jurídica, el costo de un error de IA supera el beneficio de la automatización. Aquí la IA puede ser auxiliar, nunca quien toma la decisión final.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> La prueba rápida de campo</h3> <p class="text-neutral-300">Antes de cualquier propuesta de IA, responde: «Si esta IA se equivoca el 5% de las veces, ¿el impacto es tolerable?». Si la respuesta es no —o si las cifras de volumen no justifican el desarrollo—, baja un nivel de la pirámide.</p> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🗃️ A veces la respuesta es reestructurar la base de datos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Uno de los hallazgos más frecuentes en el diagnóstico de operaciones: el problema que el cliente atribuye a la «falta de IA» en realidad <strong class="text-emerald-400">dato mal estructurado, disperso o inaccesible</strong>. Limpiar y centralizar los datos lo resuelve — sin IA, sin costo de LLM y con resultados inmediatos.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Diagnósticos que revelan un problema de datos</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Información duplicada en 3 hojas de cálculo con distintas versiones</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Informes preparados manualmente cada mes por falta de una consulta</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Búsqueda lenta porque los datos no tienen índice o están en PDF</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Decisión postergada porque nadie sabe cuál es la versión correcta</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Lo que ocurre cuando se ignoran los datos</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>La IA entrenada con datos incorrectos entrega resultados incorrectos</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>RAG con documentos desactualizados alucina con confianza</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>El costo del LLM se acumula; el problema de datos persiste</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un proyecto de IA se convierte en un proyecto de limpieza de datos mal planificado</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Datos deficientes, IA deficiente</h3> <p class="text-neutral-300">Los modelos de lenguaje amplifican lo que hay en los datos. Datos inconsistentes → resultados inconsistentes. La recomendación más honesta y valiosa que puede dar un consultor es: "antes de cualquier IA, vamos a ordenar los datos". Eso ahorra meses y mucho dinero.</p> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🧰 A veces es un SaaS o un flujo determinista simple</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">El mercado de SaaS resolvió muchos problemas operativos que hasta hace 5 años habrían requerido desarrollo a medida. <strong class="text-emerald-400">Recomendar el SaaS adecuado es tan valioso como implementar IA</strong> — y mucho más barato y rápido.</p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🛠️</span> El kit de alternativas a la IA</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Automatización low-code</strong> — Zapier, n8n, Make: integran sistemas y automatizan flujos sin LLM.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>SaaS especializado</strong> — para cada área de negocio existe un producto listo; úsalo antes de construir.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Dashboard y BI</strong> — Metabase, Power BI, Looker: visibilidad de los datos existentes sin modelos de ML.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Script simple</strong> — Python o SQL resuelven el 80% de los casos de transformación de datos sin IA.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Proceso rediseñado</strong> — a veces el problema está en el flujo de trabajo, no en la tecnología.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> El criterio de «construir vs. comprar»</h3> <p class="text-neutral-300">Pregunta siempre: "¿existe un SaaS que resuelva esto con funciones suficientes?" Si es así, configúralo antes de construir. Construir tiene costos de desarrollo, mantenimiento y evolución. Comprar tiene un costo previsible y soporte incluido, y libera tiempo para proyectos que realmente necesitan personalización.</p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🤝 Decir «no necesitas IA» aumenta la confianza</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Los clientes con experiencia ya han salido perjudicados por consultores que impulsaron soluciones costosas para problemas simples. Cuando dices "esto no necesita IA", ellos <strong class="text-emerald-400">oyen «este tipo está de mi lado»</strong> — no "este tipo no sabe vender".</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Lo que piensa el cliente</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Me ahorró dinero que habría gastado mal"</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Si dijo que aquí no hace falta, cuando diga que sí, le creo"</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Volveré a llamar cuando tenga el próximo problema"</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Se lo recomendaré a otras personas que lo necesiten"</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Lo que ocurre con el "sí" automático</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un proyecto de IA para un problema simple ofrece resultados decepcionantes</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>El cliente asocia la IA con un costo alto y resultados bajos</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>La reputación del consultor queda ligada al fracaso del proyecto</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>No vuelve, no recomienda y puede convertirse en un detractor público</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">⚖️ Costo de mantenimiento y fragilidad de lo que tiene IA</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Todo sistema con IA tiene una característica que los sistemas deterministas no tienen: <strong class="text-emerald-400">puede degradarse silenciosamente</strong>. Los modelos quedan desactualizados, los prompts dejan de funcionar con los nuevos modelos y los datos de contexto envejecen. El costo total de propiedad de una solución con IA se subestima sistemáticamente.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> El costo total de propiedad (TCO) con IA</h3> <ul class="space-y-3 text-neutral-300"> <li><strong>Costo de API:</strong> escala con el volumen; puede sorprender cuando aumenta el uso.</li> <li><strong>Supervisión humana:</strong> alguien debe monitorear los outputs y gestionar las excepciones.</li> <li><strong>Mantenimiento de prompts:</strong> los prompts deben revisarse cuando cambian el modelo o los datos.</li> <li><strong>Actualización de contexto:</strong> las bases de conocimiento (RAG) quedan desactualizadas y necesitan una ingesta recurrente.</li> <li><strong>Depuración:</strong> los errores de IA son más difíciles de diagnosticar que los errores de lógica determinística.</li> </ul> </div> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">💰</span> Cómo presentar el TCO al cliente</h3> <p class="text-neutral-300 mb-3">Muéstrale al cliente una estimación del costo mensual de operación, no solo del costo de desarrollo. Usa una tabla sencilla:</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li><span class="text-emerald-400">→</span> Costo de API/mes (basado en el volumen estimado)</li> <li><span class="text-emerald-400">→</span> Horas de supervisión/mes × costo por hora</li> <li><span class="text-emerald-400">→</span> Horas de mantenimiento trimestral ÷ 3 meses</li> <li><span class="text-emerald-400">→</span> Total mensual: compáralo con la alternativa más sencilla</li> </ul> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">✅ Checklist: ¿este caso justifica subir la pirámide?</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Esta lista de verificación es la herramienta práctica que cierra el módulo. Úsala en cada diagnóstico antes de recomendar cualquier solución por encima de la base determinística. <strong class="text-emerald-400">Si la mayoría de las respuestas son "no", quédate en lo básico</strong>.</p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">✅</span> Checklist: ¿vale la pena avanzar a un workflow con IA?</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El problema implica lenguaje natural, imágenes o datos no estructurados?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El volumen es suficiente para amortizar el costo de build en ≤12 meses?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿Hay suficientes datos de calidad para entrenar o contextualizar el modelo?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El error tolerable es ≥ 5% (para la mayoría de los casos) o hay una persona en el ciclo?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿No existe ya un SaaS que resuelva esto con suficiente calidad?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿La organización tiene capacidad para monitorear y mantener la solución?</span></li> </ul> </div> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🛰️</span> Checklist adicional: ¿vale la pena avanzar a agentes?</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿La tarea tiene varios pasos cuyo orden no se conoce en tiempo de diseño?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El agente necesita llamar a herramientas externas (APIs, base de datos, búsqueda)?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿El beneficio justifica 3-6 meses de desarrollo y mantenimiento continuo?</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">□</span><span>¿Hay un plan de contingencia para cuando el agente se equivoque o se bloquee?</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Usa la lista de verificación con el cliente</h3> <p class="text-neutral-300">Completar la lista de verificación junto con el cliente tiene dos beneficios: entiende los criterios (evita expectativas incorrectas) y tú dejas constancia de por qué elegiste el nivel X, algo esencial si alguien cuestiona la decisión después.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎒</span> Resumen del módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Tres señales de que la IA no es la opción adecuada</strong><span class="text-neutral-400"> — volumen bajo, regla fija y riesgo demasiado alto para equivocarse con un modelo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Primero, datos deficientes</strong><span class="text-neutral-400"> — muchos "problemas de IA" son problemas de estructura de datos. Resuelve los datos antes de la IA.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">SaaS y determinístico son respuestas válidas</strong><span class="text-neutral-400"> — y con frecuencia son mejores que la IA personalizada.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">"No necesitas IA" genera confianza</strong><span class="text-neutral-400"> — el cliente al que ayudaste a ahorrar vuelve y te recomienda.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Usa la lista de verificación</strong><span class="text-neutral-400"> — criterios claros, decisión defendible, expectativas alineadas.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Siguiente etapa:</h3> <p class="text-neutral-300">Ruta 2 — Mapear: descubrir la restricción real en el terreno</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la ruta</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/index.html">Siguiente ruta: Mapear →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Consultor de IA · Módulo 1.4 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-consultoria2k" target="_blank">Arckhé.CLUB</a> · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -388,7 +42,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

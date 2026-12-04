@@ -1,436 +1,36 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Module 2.1 Â· Discovery | AI Consultant</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
-      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento blue (T2) */
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37,99,235,0.2); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.09); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* Intensidade contida: suaviza os diagramas SVG no tema claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-2-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha2/modulo-2-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">ðŸ§­</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-blue-400" href="index.html">Track 2</a><span>/</span>
-<span class="text-blue-400">Module 2.1</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULE 2.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸŽ™ï¸ Discovery: interview, listen, and observe the operation</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">A capable consultant comes in with questions, not answers. The discovery phase is the time to listen without an agenda, observe the actual work, and map who is affected by the problem and who has the power to solve it.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Mapping.</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Field</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<p class="text-neutral-300 mb-8 leading-relaxed text-lg">
-      Before making a single proposal slide, a competent consultant goes into the field. <strong class="text-blue-400">Interview, listen, and observe</strong> arenâ€™t formalitiesâ€”theyâ€™re the work that separates an accurate diagnosis from a well-presented guess.
-    </p>
-<!-- SVG: sequência SPIN de perguntas -->
-<div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
-<svg aria-label="SPIN framework: four stages of questioningâ€”Situation, Problem, Implication, and Needâ€”that form a progression from describing the context to articulating the solution needed." class="w-full h-auto" role="img" viewbox="0 0 820 200">
-<defs>
-<lineargradient id="m21-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient>
-<filter height="180%" id="m21-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m21-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m21-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
-</defs>
-<rect fill="url(#m21-grid)" height="200" width="820" x="0" y="0"></rect>
-<!-- S -->
-<rect fill="#0e1622" height="80" rx="12" stroke="#60a5fa" stroke-width="2" width="150" x="30" y="60"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="105" y="96">S</text>
-<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="105" y="116">Situation</text>
-<path d="M180,100 L218,100" marker-end="url(#m21-ah)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- P -->
-<rect fill="#0e1622" height="80" rx="12" stroke="#60a5fa" stroke-width="2" width="150" x="220" y="60"></rect>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="295" y="96">P</text>
-<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="295" y="116">Problem</text>
-<path d="M370,100 L408,100" marker-end="url(#m21-ah)" stroke="#60a5fa" stroke-width="2"></path>
-<!-- I -->
-<rect fill="#0e1622" height="80" rx="12" stroke="#697B93" stroke-width="2" width="150" x="410" y="60"></rect>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="485" y="96">I</text>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="485" y="116">Implication</text>
-<path d="M560,100 L598,100" marker-end="url(#m21-ah)" stroke="#697B93" stroke-width="2"></path>
-<!-- N (glow) -->
-<g filter="url(#m21-glow)"><rect fill="#0e1622" height="96" rx="12" stroke="url(#m21-grad)" stroke-width="2" width="190" x="600" y="52"></rect></g>
-<text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="695" y="94">N</text>
-<text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="695" y="114">Need</text>
-<text fill="#93c5fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="695" y="134">â†’ solution</text>
-<text fill="#9aa4b2" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="410" y="178">SPIN: the sequence that turns listening into diagnosis</text>
-</svg>
-</div>
-<!-- Tê“PICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">ðŸŽ¯ Discovery objective</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Discovery exists for one simple purpose: <strong class="text-blue-400">understand the operation before proposing anything</strong>. Itâ€™s the antidote to the consultant who arrives with the solution ready and looks for evidence to justify it.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">ðŸ”</span> What you need to find out</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>What the actual work is</strong> â€” not what the flowchart shows, but what people do.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Where is the pain most acute</strong> â€” frequency, cost, urgency, visibility.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Who has the problem</strong> and who has the budget to solve it â€” often, theyâ€™re different people.</span></li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">âœ“ Consultant who conducts discovery</h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Comes with hypotheses to validate, not ready-made answers</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Listens more than they speak in the first meetings</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Proposes after understanding, not before</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Validates the diagnosis with the people doing the work</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">âœ— Consultant who skips discovery</h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Proposes in the first meeting without listening to the context</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Treats the symptom, not the cause</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Discovers during implementation that the problem was something else</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Loses credibility when the solution doesn't work</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- Tê“PICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">â“ Questions that reveal the pain (SPIN)</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">SPIN is a framework by Neil Rackham, developed from an analysis of 35,000 sales calls. It works just as well for consultative diagnosis because <strong class="text-blue-400">the sequence matters</strong>: you canâ€™t talk about implications without understanding the problem.</p>
-<div class="space-y-4 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">S</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Situation â€” "Tell me the context"</h4>
-<p class="text-sm text-neutral-400 mb-2">Examples: How many people work on this process? What tool do you use today? How often does this happen?</p>
-<p class="text-neutral-300 text-sm">Objective: map the current state. Limit situation questionsâ€”theyâ€™re tedious for the person youâ€™re speaking with if there are too many.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">P</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Problem â€” "Where does it hurt?"</h4>
-<p class="text-sm text-neutral-400 mb-2">Examples: Which part takes the most time? What usually gets delayed? What are you most tired of correcting?</p>
-<p class="text-neutral-300 text-sm">Objective: identify explicit pain points. The person youâ€™re speaking with usually has a lot to say hereâ€”let them talk.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">I</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Implication â€” â€œWhat does this problem lead to?â€</h4>
-<p class="text-sm text-neutral-400 mb-2">Examples: Does this delay affect other departments? When an error happens, what needs to be redone? How much time is lost each week because of this?</p>
-<p class="text-neutral-300 text-sm">Objective: broaden awareness of the cost of the problem. The person youâ€™re speaking with often hasnâ€™t connected the dotsâ€”you help them do that.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">N</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Need â€” "What would change if you solved it?"</h4>
-<p class="text-sm text-neutral-400 mb-2">Examples: If this process took 10 minutes instead of 2 hours, what else could you do? What would be possible that isn't today?</p>
-<p class="text-neutral-300 text-sm">Objective: articulate the solutionâ€™s value before proposing it. The person youâ€™re speaking with starts to "buy into" the idea during the interview.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Practical tip</h3>
-<p class="text-neutral-300">Prepare 3 questions of each type before each interview. You don't need to follow the sequence rigidly â€” but make sure you cover all four dimensions before you finish.</p>
-</div>
-</section>
-<!-- Tê“PICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">ðŸ‘‚ Active listening and confirmation bias</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Confirmation bias is the human tendency to pay more attention to information that confirms what we already believe. For consultants, this shows up as <strong class="text-blue-400">"I already knew that was it"</strong> â€” what stalls the real diagnosis.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">Signs that youâ€™re falling into the bias</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You already have the solution in mind before the first interview</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You interrupt the other person when they say something unexpected</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>Your notes only record what confirms your hypothesis</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You dismiss data that contradicts you as an "outlier"</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">Active listening techniques</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<h4 class="font-semibold text-white mb-2">Paraphrase</h4>
-<p class="text-sm text-neutral-400">"So, if I understand correctly, the problem is Xâ€”is that right?" Confirms understanding and signals genuine attention.</p>
-</div>
-<div>
-<h4 class="font-semibold text-white mb-2">Intentional silence</h4>
-<p class="text-sm text-neutral-400">After an answer, wait 3-5 seconds before speaking. The other person will usually add the most important information during the silence.</p>
-</div>
-<div>
-<h4 class="font-semibold text-white mb-2">Note the unexpected</h4>
-<p class="text-sm text-neutral-400">Set aside a column in your notes for "surprised me." At the end of the interview, review this fieldâ€”it often contains the most valuable insights.</p>
-</div>
-<div>
-<h4 class="font-semibold text-white mb-2">Ask the opposite</h4>
-<p class="text-sm text-neutral-400">"Does anyone think this isn't the main problem?" â€” brings opposing perspectives to the surface.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Tê“PICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">ðŸš¶ Observe the actual work (gemba)</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Gemba is where the work happensâ€”the factory floor, the call center queue, the financial analystâ€™s screen. <strong class="text-blue-400">Go to the gemba</strong> itâ€™s the practice of observing directly instead of relying only on what people describe in meetings.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">ðŸ­</span> Why the actual process diverges from the documented one</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Accumulated workarounds</strong> â€” over time, people develop workarounds that were never documented.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Parallel tools</strong> â€” local spreadsheets, WhatsApp, and paper notes that the official system doesn't capture.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Informal stages</strong> â€” checks, approvals, and consultations that happen but no one "counts" in the process.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> How to conduct a gemba walk</h3>
-<ol class="space-y-2 text-neutral-300 list-decimal list-inside">
-<li>Ask to sit beside someone carrying out the process</li>
-<li>Observe without interrupting for the first 15 minutes</li>
-<li>Record each action, tool used, and wait time</li>
-<li>Ask about what wasn't clear at the end, not during</li>
-<li>Compare with the official flowchart â€” the differences are the diagnosis</li>
-</ol>
-</div>
-</section>
-<!-- Tê“PICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">ðŸ‘¥ Map stakeholders</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">A stakeholder map isnâ€™t bureaucratic red tapeâ€”itâ€™s <strong class="text-blue-400">essential political intelligence</strong>. The person who feels the pain rarely approves the budget, and the person who approves the budget rarely understands the operational pain.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-bold text-blue-400 mb-3">Who bears the burden (operations)</h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>â€¢ Knows the problem details</li>
-<li>â€¢ Thereâ€™s a lot to gain or lose from change</li>
-<li>â€¢ Will need to adopt the new solution in their day-to-day work</li>
-<li>â€¢ Can sabotage the project or champion it</li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-bold text-blue-400 mb-3">Who pays (executives)</h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>â€¢ Focuses on results, not technical details</li>
-<li>â€¢ Need to see ROI or reduced risk</li>
-<li>â€¢ Can approve or kill the project for political reasons</li>
-<li>â€¢ Executive sponsor is essential</li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Questions to map the political landscape</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>â€¢ Who loses power or relevance if this process changes?</li>
-<li>â€¢ Who has the most to gain and could champion the project?</li>
-<li>â€¢ Who can informally say â€œnoâ€ and stall implementation?</li>
-<li>â€¢ Are there departmental conflicts that affect the scope?</li>
-</ul>
-</div>
-</section>
-<!-- Tê“PICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">ðŸ“‹ Documenting and Synthesizing the Findings</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Interviews generate raw dataâ€”loose notes, observations, quotes. The <strong class="text-blue-400">synthesis is the intellectual work that turns data into a diagnosis</strong>. Without it, you have material but no deliverable.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">Discovery document structure</h3>
-<div class="space-y-3">
-<div class="flex items-start space-x-3">
-<span class="text-blue-400 font-bold text-sm mt-1">01</span>
-<div><strong class="text-white">Context and scope</strong><p class="text-neutral-400 text-sm">Who was interviewed, what was observed, discovery period.</p></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-blue-400 font-bold text-sm mt-1">02</span>
-<div><strong class="text-white">Top 3 constraints identified</strong><p class="text-neutral-400 text-sm">Ranked by impact. Each one includes collected evidence.</p></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-blue-400 font-bold text-sm mt-1">03</span>
-<div><strong class="text-white">Confirmed and refuted hypotheses</strong><p class="text-neutral-400 text-sm">Transparency about what you expected to find and what you actually found.</p></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-blue-400 font-bold text-sm mt-1">04</span>
-<div><strong class="text-white">Stakeholder map</strong><p class="text-neutral-400 text-sm">Who influences, who pays, who executes, who can block.</p></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-blue-400 font-bold text-sm mt-1">05</span>
-<div><strong class="text-white">Next steps</strong><p class="text-neutral-400 text-sm">What still needs to be validated before the proposal phase.</p></div>
-</div>
-</div>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">âš ï¸</span> Attention</h3>
-<p class="text-neutral-300">Donâ€™t deliver the discovery document as a â€œresearch reportâ€ â€” present it as an â€œinitial assessment with a recommendation for next steps.â€ Itâ€™s a matter of positioning: youâ€™re not a researcher; youâ€™re a consultant.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">ðŸŽ’</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Discovery first, proposal second</strong><span class="text-neutral-400"> â€” no recommendations without understanding the real operation.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">SPIN structures the interview</strong><span class="text-neutral-400"> â€” situation, problem, implication, and need in sequence.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Go to the gemba</strong><span class="text-neutral-400"> â€” the documented process is idealized; the real process is where the problem lives.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Map who feels the pain and who pays</strong><span class="text-neutral-400"> â€” internal policy determines the success of the implementation.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-blue-400 mb-2">Next module:</h3>
-<p class="text-neutral-300">2.2 â€” Process and bottleneck mapping</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">â† Back to Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-2.html">Next Module â†’</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>AI Consultant Â· Module 2.1 Â· <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> Â· 2026</p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Module 2.1 Â· Discovery | AI Consultant</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: {
+      primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.2)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.09)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-consultoria2k/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-2-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha2/modulo-2-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">ðŸ§­</span><span class="font-bold text-lg hidden sm:inline">AI Consultant</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Map</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Audit</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Plans</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Delivery</span></a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-blue-400" href="index.html">Track 2</a><span>/</span> <span class="text-blue-400">Module 2.1</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULE 2.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">ðŸŽ™ï¸ Discovery: interview, listen, and observe the operation</h1> <p class="text-lg text-neutral-400 max-w-3xl">A capable consultant comes in with questions, not answers. The discovery phase is the time to listen without an agenda, observe the actual work, and map who is affected by the problem and who has the power to solve it.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~45</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Mapping.</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Field</div><div class="text-xs text-neutral-400">Type</div></div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <p class="text-neutral-300 mb-8 leading-relaxed text-lg"> Before making a single proposal slide, a competent consultant goes into the field. <strong class="text-blue-400">Interview, listen, and observe</strong> arenâ€™t formalitiesâ€”theyâ€™re the work that separates an accurate diagnosis from a well-presented guess. </p> <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden"> <svg aria-label="SPIN framework: four stages of questioningâ€”Situation, Problem, Implication, and Needâ€”that form a progression from describing the context to articulating the solution needed." class="w-full h-auto" role="img" viewbox="0 0 820 200"> <defs> <lineargradient id="m21-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"></stop><stop offset="1" stop-color="#3b82f6"></stop></lineargradient> <filter height="180%" id="m21-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m21-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#3b82f6" opacity="0.12" r="1.3"></circle></pattern> <marker id="m21-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker> </defs> <rect fill="url(#m21-grid)" height="200" width="820" x="0" y="0"></rect> <rect fill="#0e1622" height="80" rx="12" stroke="#60a5fa" stroke-width="2" width="150" x="30" y="60"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="105" y="96">S</text> <text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="105" y="116">Situation</text> <path d="M180,100 L218,100" marker-end="url(#m21-ah)" stroke="#60a5fa" stroke-width="2"></path> <rect fill="#0e1622" height="80" rx="12" stroke="#60a5fa" stroke-width="2" width="150" x="220" y="60"></rect> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="295" y="96">P</text> <text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="295" y="116">Problem</text> <path d="M370,100 L408,100" marker-end="url(#m21-ah)" stroke="#60a5fa" stroke-width="2"></path> <rect fill="#0e1622" height="80" rx="12" stroke="#697B93" stroke-width="2" width="150" x="410" y="60"></rect> <text fill="#697B93" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="485" y="96">I</text> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="485" y="116">Implication</text> <path d="M560,100 L598,100" marker-end="url(#m21-ah)" stroke="#697B93" stroke-width="2"></path> <g filter="url(#m21-glow)"><rect fill="#0e1622" height="96" rx="12" stroke="url(#m21-grad)" stroke-width="2" width="190" x="600" y="52"></rect></g> <text fill="#60a5fa" font-family="Inter,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="695" y="94">N</text> <text fill="#bfdbfe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="695" y="114">Need</text> <text fill="#93c5fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="695" y="134">â†’ solution</text> <text fill="#9aa4b2" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="410" y="178">SPIN: the sequence that turns listening into diagnosis</text> </svg> </div> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">ðŸŽ¯ Discovery objective</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Discovery exists for one simple purpose: <strong class="text-blue-400">understand the operation before proposing anything</strong>. Itâ€™s the antidote to the consultant who arrives with the solution ready and looks for evidence to justify it.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">ðŸ”</span> What you need to find out</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>What the actual work is</strong> â€” not what the flowchart shows, but what people do.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Where is the pain most acute</strong> â€” frequency, cost, urgency, visibility.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Who has the problem</strong> and who has the budget to solve it â€” often, theyâ€™re different people.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">âœ“ Consultant who conducts discovery</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Comes with hypotheses to validate, not ready-made answers</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Listens more than they speak in the first meetings</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Proposes after understanding, not before</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">âœ“</span><span>Validates the diagnosis with the people doing the work</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">âœ— Consultant who skips discovery</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Proposes in the first meeting without listening to the context</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Treats the symptom, not the cause</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Discovers during implementation that the problem was something else</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">âœ—</span><span>Loses credibility when the solution doesn't work</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">â“ Questions that reveal the pain (SPIN)</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">SPIN is a framework by Neil Rackham, developed from an analysis of 35,000 sales calls. It works just as well for consultative diagnosis because <strong class="text-blue-400">the sequence matters</strong>: you canâ€™t talk about implications without understanding the problem.</p> <div class="space-y-4 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">S</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Situation â€” "Tell me the context"</h4> <p class="text-sm text-neutral-400 mb-2">Examples: How many people work on this process? What tool do you use today? How often does this happen?</p> <p class="text-neutral-300 text-sm">Objective: map the current state. Limit situation questionsâ€”theyâ€™re tedious for the person youâ€™re speaking with if there are too many.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">P</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Problem â€” "Where does it hurt?"</h4> <p class="text-sm text-neutral-400 mb-2">Examples: Which part takes the most time? What usually gets delayed? What are you most tired of correcting?</p> <p class="text-neutral-300 text-sm">Objective: identify explicit pain points. The person youâ€™re speaking with usually has a lot to say hereâ€”let them talk.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">I</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Implication â€” â€œWhat does this problem lead to?â€</h4> <p class="text-sm text-neutral-400 mb-2">Examples: Does this delay affect other departments? When an error happens, what needs to be redone? How much time is lost each week because of this?</p> <p class="text-neutral-300 text-sm">Objective: broaden awareness of the cost of the problem. The person youâ€™re speaking with often hasnâ€™t connected the dotsâ€”you help them do that.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">N</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Need â€” "What would change if you solved it?"</h4> <p class="text-sm text-neutral-400 mb-2">Examples: If this process took 10 minutes instead of 2 hours, what else could you do? What would be possible that isn't today?</p> <p class="text-neutral-300 text-sm">Objective: articulate the solutionâ€™s value before proposing it. The person youâ€™re speaking with starts to "buy into" the idea during the interview.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> Practical tip</h3> <p class="text-neutral-300">Prepare 3 questions of each type before each interview. You don't need to follow the sequence rigidly â€” but make sure you cover all four dimensions before you finish.</p> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">ðŸ‘‚ Active listening and confirmation bias</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Confirmation bias is the human tendency to pay more attention to information that confirms what we already believe. For consultants, this shows up as <strong class="text-blue-400">"I already knew that was it"</strong> â€” what stalls the real diagnosis.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">Signs that youâ€™re falling into the bias</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You already have the solution in mind before the first interview</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You interrupt the other person when they say something unexpected</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>Your notes only record what confirms your hypothesis</span></li> <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">âš </span><span>You dismiss data that contradicts you as an "outlier"</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">Active listening techniques</h3> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div> <h4 class="font-semibold text-white mb-2">Paraphrase</h4> <p class="text-sm text-neutral-400">"So, if I understand correctly, the problem is Xâ€”is that right?" Confirms understanding and signals genuine attention.</p> </div> <div> <h4 class="font-semibold text-white mb-2">Intentional silence</h4> <p class="text-sm text-neutral-400">After an answer, wait 3-5 seconds before speaking. The other person will usually add the most important information during the silence.</p> </div> <div> <h4 class="font-semibold text-white mb-2">Note the unexpected</h4> <p class="text-sm text-neutral-400">Set aside a column in your notes for "surprised me." At the end of the interview, review this fieldâ€”it often contains the most valuable insights.</p> </div> <div> <h4 class="font-semibold text-white mb-2">Ask the opposite</h4> <p class="text-sm text-neutral-400">"Does anyone think this isn't the main problem?" â€” brings opposing perspectives to the surface.</p> </div> </div> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">ðŸš¶ Observe the actual work (gemba)</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Gemba is where the work happensâ€”the factory floor, the call center queue, the financial analystâ€™s screen. <strong class="text-blue-400">Go to the gemba</strong> itâ€™s the practice of observing directly instead of relying only on what people describe in meetings.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">ðŸ­</span> Why the actual process diverges from the documented one</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Accumulated workarounds</strong> â€” over time, people develop workarounds that were never documented.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Parallel tools</strong> â€” local spreadsheets, WhatsApp, and paper notes that the official system doesn't capture.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">â€¢</span><span><strong>Informal stages</strong> â€” checks, approvals, and consultations that happen but no one "counts" in the process.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">ðŸ’¡</span> How to conduct a gemba walk</h3> <ol class="space-y-2 text-neutral-300 list-decimal list-inside"> <li>Ask to sit beside someone carrying out the process</li> <li>Observe without interrupting for the first 15 minutes</li> <li>Record each action, tool used, and wait time</li> <li>Ask about what wasn't clear at the end, not during</li> <li>Compare with the official flowchart â€” the differences are the diagnosis</li> </ol> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">ðŸ‘¥ Map stakeholders</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">A stakeholder map isnâ€™t bureaucratic red tapeâ€”itâ€™s <strong class="text-blue-400">essential political intelligence</strong>. The person who feels the pain rarely approves the budget, and the person who approves the budget rarely understands the operational pain.</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-blue-400 mb-3">Who bears the burden (operations)</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>â€¢ Knows the problem details</li> <li>â€¢ Thereâ€™s a lot to gain or lose from change</li> <li>â€¢ Will need to adopt the new solution in their day-to-day work</li> <li>â€¢ Can sabotage the project or champion it</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-blue-400 mb-3">Who pays (executives)</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>â€¢ Focuses on results, not technical details</li> <li>â€¢ Need to see ROI or reduced risk</li> <li>â€¢ Can approve or kill the project for political reasons</li> <li>â€¢ Executive sponsor is essential</li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3">Questions to map the political landscape</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>â€¢ Who loses power or relevance if this process changes?</li> <li>â€¢ Who has the most to gain and could champion the project?</li> <li>â€¢ Who can informally say â€œnoâ€ and stall implementation?</li> <li>â€¢ Are there departmental conflicts that affect the scope?</li> </ul> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">ðŸ“‹ Documenting and Synthesizing the Findings</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Interviews generate raw dataâ€”loose notes, observations, quotes. The <strong class="text-blue-400">synthesis is the intellectual work that turns data into a diagnosis</strong>. Without it, you have material but no deliverable.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">Discovery document structure</h3> <div class="space-y-3"> <div class="flex items-start space-x-3"> <span class="text-blue-400 font-bold text-sm mt-1">01</span> <div><strong class="text-white">Context and scope</strong><p class="text-neutral-400 text-sm">Who was interviewed, what was observed, discovery period.</p></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 font-bold text-sm mt-1">02</span> <div><strong class="text-white">Top 3 constraints identified</strong><p class="text-neutral-400 text-sm">Ranked by impact. Each one includes collected evidence.</p></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 font-bold text-sm mt-1">03</span> <div><strong class="text-white">Confirmed and refuted hypotheses</strong><p class="text-neutral-400 text-sm">Transparency about what you expected to find and what you actually found.</p></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 font-bold text-sm mt-1">04</span> <div><strong class="text-white">Stakeholder map</strong><p class="text-neutral-400 text-sm">Who influences, who pays, who executes, who can block.</p></div> </div> <div class="flex items-start space-x-3"> <span class="text-blue-400 font-bold text-sm mt-1">05</span> <div><strong class="text-white">Next steps</strong><p class="text-neutral-400 text-sm">What still needs to be validated before the proposal phase.</p></div> </div> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">âš ï¸</span> Attention</h3> <p class="text-neutral-300">Donâ€™t deliver the discovery document as a â€œresearch reportâ€ â€” present it as an â€œinitial assessment with a recommendation for next steps.â€ Itâ€™s a matter of positioning: youâ€™re not a researcher; youâ€™re a consultant.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">ðŸŽ’</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Discovery first, proposal second</strong><span class="text-neutral-400"> â€” no recommendations without understanding the real operation.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">SPIN structures the interview</strong><span class="text-neutral-400"> â€” situation, problem, implication, and need in sequence.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Go to the gemba</strong><span class="text-neutral-400"> â€” the documented process is idealized; the real process is where the problem lives.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">âœ“</span><div><strong class="text-white">Map who feels the pain and who pays</strong><span class="text-neutral-400"> â€” internal policy determines the success of the implementation.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">Next module:</h3> <p class="text-neutral-300">2.2 â€” Process and bottleneck mapping</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">â† Back to Track</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-2.html">Next Module â†’</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>AI Consultant Â· Module 2.1 Â· <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> Â· 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -442,7 +42,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
