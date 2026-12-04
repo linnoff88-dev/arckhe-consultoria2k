@@ -47,7 +47,7 @@ Publicado em **[https://linnoff88-dev.github.io/arckhe-consultoria2k/consultoria
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-consultoria2k/cursos/125-consultor-de-ia-do-rotulo-ao-resultado/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-consultoria2k/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-consultoria2k/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
 <!-- /arckhe-backlink:v1 -->
