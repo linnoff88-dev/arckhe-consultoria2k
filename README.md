@@ -1,4 +1,4 @@
-[![arckhe-consultoria2k — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
+[![arckhe-consultoria2k — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/)
 
 # 🧭 Consultor de IA — Do Rótulo ao Resultado
 
@@ -41,13 +41,13 @@ Ancorado em fontes verificadas: **Anthropic** (Building Effective Agents), **McK
 wrong thing"), **NIST AI RMF 1.0** (Govern/Map/Measure/Manage), **MITRE AI Maturity Model**, **Gartner**
 (7 pilares), **ISO/IEC 42001**, **EU AI Act** e frameworks de priorização por valor × viabilidade.
 
-Publicado em **[https://linnoff88-dev.github.io/arckhe-consultoria2k/](https://linnoff88-dev.github.io/arckhe-consultoria2k/)** ·
-[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-consultoria2k/) · 2026
+Publicado em **[https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/)** ·
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/) · 2026
 
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-consultoria2k/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-consultoria2k/guia/)
 <!-- /arckhe-backlink:v1 -->
